@@ -1,0 +1,102 @@
+import crypto from "crypto";
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY
+);
+
+function verifyTelegram(initData) {
+  const params = new URLSearchParams(initData);
+  const hash = params.get("hash");
+
+  if (!hash) return null;
+
+  params.delete("hash");
+
+  const dataCheckString = [...params.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, value]) => `${key}=${value}`)
+    .join("\n");
+
+  const secretKey = crypto
+    .createHmac("sha256", "WebAppData")
+    .update(process.env.TELEGRAM_BOT_TOKEN)
+    .digest();
+
+  const calculatedHash = crypto
+    .createHmac("sha256", secretKey)
+    .update(dataCheckString)
+    .digest("hex");
+
+  if (
+    !crypto.timingSafeEqual(
+      Buffer.from(hash, "hex"),
+      Buffer.from(calculatedHash, "hex")
+    )
+  ) {
+    return null;
+  }
+
+  const authDate = Number(params.get("auth_date"));
+
+  if (!authDate || Math.abs(Date.now() / 1000 - authDate) > 3600) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(params.get("user") || "null");
+  } catch {
+    return null;
+  }
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  try {
+    const { initData, requestId, action } = req.body || {};
+    const admin = verifyTelegram(initData || "");
+
+    if (!admin) {
+      return res.status(401).json({ error: "Invalid Telegram session" });
+    }
+
+    if (String(admin.id) !== process.env.ADMIN_TELEGRAM_ID) {
+      return res.status(403).json({ error: "Admin access denied" });
+    }
+
+    const id = Number(requestId);
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid request ID" });
+    }
+
+    if (!["approve", "reject"].includes(action)) {
+      return res.status(400).json({ error: "Invalid action" });
+    }
+
+    const { error } = await supabase.rpc("process_withdrawal", {
+      p_request_id: id,
+      p_action: action,
+    });
+
+    if (error) {
+      console.error("Withdrawal action failed:", error.message);
+      return res.status(400).json({ error: error.message });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message:
+        action === "approve"
+          ? "Withdrawal approved."
+          : "Withdrawal rejected and points refunded.",
+    });
+  } catch (error) {
+    console.error("Admin action error:", error.message);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+}
