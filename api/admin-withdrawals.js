@@ -1,3 +1,4 @@
+
 import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
 
@@ -40,10 +41,7 @@ function verifyTelegram(initData, botToken) {
 
   const authDate = Number(params.get("auth_date"));
 
-  if (
-    !authDate ||
-    Math.floor(Date.now() / 1000) - authDate > 86400
-  ) {
+  if (!authDate || Math.floor(Date.now() / 1000) - authDate > 86400) {
     return null;
   }
 
@@ -106,7 +104,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       success: true,
-      withdrawals: data || []
+      requests: data || []
     });
 
   } catch (error) {
