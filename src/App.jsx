@@ -1,16 +1,22 @@
-
 import React, { useState, useEffect } from "react";
 
 function App() {
   const [tab, setTab] = useState("Home");
   const [message, setMessage] = useState("");
   const [adLoading, setAdLoading] = useState(false);
+  const [withdrawLoading, setWithdrawLoading] = useState(false);
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
   const [qualifiedReferrals, setQualifiedReferrals] = useState(0);
+
+  const [withdrawPoints, setWithdrawPoints] = useState("2000");
+  const [bankName, setBankName] = useState("");
+  const [accountName, setAccountName] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  const [withdrawalResult, setWithdrawalResult] = useState(null);
 
   const updateReferralData = (result) => {
     setReferrals(result.referrals || []);
@@ -187,6 +193,91 @@ function App() {
     }
   };
 
+  const submitWithdrawal = async (event) => {
+    event.preventDefault();
+
+    if (withdrawLoading) return;
+
+    if (connectionStatus !== "Verified and connected") {
+      notify("Please wait until your account is verified.");
+      return;
+    }
+
+    const amount = Number(withdrawPoints);
+
+    if (!Number.isSafeInteger(amount) || amount < 2000) {
+      notify("The minimum withdrawal is 2,000 points.");
+      return;
+    }
+
+    if (amount > points) {
+      notify("You don't have enough points for this withdrawal.");
+      return;
+    }
+
+    if (
+      !bankName.trim() ||
+      !accountName.trim() ||
+      !/^\d{10}$/.test(accountNumber.trim())
+    ) {
+      notify("Enter a valid bank name, account name and 10-digit account number.");
+      return;
+    }
+
+    const tg = window.Telegram?.WebApp;
+
+    if (!tg?.initData) {
+      notify("Telegram verification is unavailable. Reopen Pocketly.");
+      return;
+    }
+
+    setWithdrawLoading(true);
+    setWithdrawalResult(null);
+    setMessage("Submitting your withdrawal request...");
+
+    try {
+      const response = await fetch("/api/withdraw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          initData: tg.initData,
+          points: amount,
+          payoutMethod: "Bank Transfer",
+          payoutDetails:
+            `Bank: ${bankName.trim()}\n` +
+            `Account Name: ${accountName.trim()}\n` +
+            `Account Number: ${accountNumber.trim()}`
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Withdrawal request failed.");
+      }
+
+      setWithdrawalResult({
+        requestId: result.requestId,
+        status: result.status || "pending",
+        points: amount
+      });
+
+      setWithdrawPoints("2000");
+      setBankName("");
+      setAccountName("");
+      setAccountNumber("");
+
+      await refreshBalance();
+
+      notify("Your withdrawal request has been submitted successfully.");
+    } catch (error) {
+      console.error("Pocketly withdrawal error:", error);
+      notify(error.message || "Unable to submit your withdrawal request.");
+    } finally {
+      setWithdrawLoading(false);
+    }
+  };
+
   const getInviteLink = () => {
     if (!telegramUser?.id) return "";
 
@@ -208,7 +299,7 @@ function App() {
         await navigator.clipboard.writeText(link);
         copied = true;
       }
-    } catch (error) {
+    } catch {
       console.log("Clipboard API unavailable.");
     }
 
@@ -326,6 +417,132 @@ function App() {
           >
             Explore daily rewards
           </button>
+
+          <button
+            className="action-button"
+            onClick={() => setTab("Withdraw")}
+            style={{ marginTop: "12px" }}
+          >
+            Withdraw points
+          </button>
+        </section>
+      );
+    }
+
+    if (tab === "Withdraw") {
+      return (
+        <section className="section">
+          <h3>Withdraw your points</h3>
+          <p>Submit a withdrawal request using your bank account details.</p>
+
+          <BalanceCard title="AVAILABLE BALANCE" />
+
+          <div className="notice" style={{ marginTop: "15px" }}>
+            <p>
+              Minimum withdrawal: 2,000 points. Requests are reviewed
+              manually and may take 24–72 hours to process.
+            </p>
+          </div>
+
+          {withdrawalResult && (
+            <div className="balance" style={{ marginTop: "16px" }}>
+              <p>WITHDRAWAL REQUEST SUBMITTED</p>
+              <h2 style={{ color: "#087b50" }}>
+                {withdrawalResult.points.toLocaleString()} PTS
+              </h2>
+              <small>
+                Request ID: {withdrawalResult.requestId}
+              </small>
+              <p style={{ marginTop: "10px" }}>
+                Status: <strong>Pending review</strong>
+              </p>
+            </div>
+          )}
+
+          <form
+            onSubmit={submitWithdrawal}
+            style={{
+              background: "#ffffff",
+              border: "1px solid #e9efeb",
+              borderRadius: "18px",
+              padding: "18px",
+              marginTop: "18px"
+            }}
+          >
+            <label style={formLabel}>Points to withdraw</label>
+            <input
+              type="number"
+              min="2000"
+              step="1"
+              value={withdrawPoints}
+              onChange={(e) => setWithdrawPoints(e.target.value)}
+              placeholder="Enter points"
+              required
+              style={formInput}
+            />
+
+            <label style={formLabel}>Payout method</label>
+            <input
+              value="Bank Transfer"
+              disabled
+              style={formInput}
+            />
+
+            <label style={formLabel}>Bank name</label>
+            <input
+              type="text"
+              value={bankName}
+              onChange={(e) => setBankName(e.target.value)}
+              placeholder="Enter your bank name"
+              maxLength="100"
+              required
+              style={formInput}
+            />
+
+            <label style={formLabel}>Account name</label>
+            <input
+              type="text"
+              value={accountName}
+              onChange={(e) => setAccountName(e.target.value)}
+              placeholder="Name on your bank account"
+              maxLength="150"
+              required
+              style={formInput}
+            />
+
+            <label style={formLabel}>Account number</label>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={accountNumber}
+              onChange={(e) =>
+                setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
+              }
+              placeholder="10-digit account number"
+              maxLength="10"
+              required
+              style={formInput}
+            />
+
+            <button
+              type="submit"
+              className="action-button"
+              disabled={withdrawLoading}
+              style={{
+                marginTop: "20px",
+                opacity: withdrawLoading ? 0.6 : 1
+              }}
+            >
+              {withdrawLoading
+                ? "Submitting request..."
+                : "Submit withdrawal request"}
+            </button>
+          </form>
+
+          <p style={{ fontSize: "12px", color: "#87958c", marginTop: "15px" }}>
+            Please check your bank details carefully. Your points will
+            be deducted when your request is successfully submitted.
+          </p>
         </section>
       );
     }
@@ -656,14 +873,45 @@ function App() {
             </div>
             <span>→</span>
           </button>
+
+          <button className="activity" onClick={() => setTab("Withdraw")}>
+            <div className="activity-icon">🏦</div>
+            <div className="activity-info">
+              <strong>Withdraw points</strong>
+              <small>Request a bank transfer.</small>
+            </div>
+            <span>→</span>
+          </button>
         </section>
       </>
     );
   };
 
+  const formLabel = {
+    display: "block",
+    fontSize: "13px",
+    fontWeight: 700,
+    color: "#192c22",
+    marginTop: "16px",
+    marginBottom: "8px"
+  };
+
+  const formInput = {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "14px",
+    border: "1px solid #dfe8e2",
+    borderRadius: "11px",
+    background: "#f9fbfa",
+    color: "#192c22",
+    fontSize: "14px",
+    outline: "none"
+  };
+
   const navigation = [
     { name: "Home", icon: "⌂" },
     { name: "Rewards", icon: "🎁" },
+    { name: "Withdraw", icon: "🏦" },
     { name: "Invite", icon: "♧" },
     { name: "Profile", icon: "👤" }
   ];
