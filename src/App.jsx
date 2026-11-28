@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 
 function App() {
@@ -18,10 +19,117 @@ function App() {
   const [accountNumber, setAccountNumber] = useState("");
   const [withdrawalResult, setWithdrawalResult] = useState(null);
 
+  const [adminRequests, setAdminRequests] = useState([]);
+  const [adminLoading, setAdminLoading] = useState(false);
+  const [adminActionLoading, setAdminActionLoading] = useState(false);
+
+  const isAdmin = String(telegramUser?.id) === "8746260958";
+
   const updateReferralData = (result) => {
     setReferrals(result.referrals || []);
     setReferralCount(Number(result.referralCount) || 0);
     setQualifiedReferrals(Number(result.qualifiedReferrals) || 0);
+  };
+
+  const notify = (text) => setMessage(text);
+
+  const refreshBalance = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return null;
+
+    try {
+      const response = await fetch("/api/me", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+
+      if (!response.ok) return null;
+
+      const result = await response.json();
+      if (!result.success) return null;
+
+      const latestPoints = Number(result.profile.points) || 0;
+      setPoints(latestPoints);
+      updateReferralData(result);
+      return latestPoints;
+    } catch (error) {
+      console.error("Pocketly refresh error:", error);
+      return null;
+    }
+  };
+
+  const loadAdminRequests = async () => {
+    const tg = window.Telegram?.WebApp;
+
+    if (!isAdmin || !tg?.initData) {
+      notify("Admin access is unavailable.");
+      return;
+    }
+
+    setAdminLoading(true);
+
+    try {
+      const response = await fetch("/api/admin-withdrawals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to load withdrawal requests.");
+      }
+
+      setAdminRequests(result.requests || []);
+    } catch (error) {
+      console.error("Admin request loading error:", error);
+      notify(error.message || "Unable to load withdrawal requests.");
+    } finally {
+      setAdminLoading(false);
+    }
+  };
+
+  const processAdminRequest = async (requestId, action) => {
+    const tg = window.Telegram?.WebApp;
+
+    if (!isAdmin || !tg?.initData || adminActionLoading) return;
+
+    const confirmation =
+      action === "approve"
+        ? "Confirm that you have already sent the bank transfer. Mark this request as approved?"
+        : "Reject this withdrawal? The user's points will be refunded automatically.";
+
+    if (!window.confirm(confirmation)) return;
+
+    setAdminActionLoading(true);
+
+    try {
+      const response = await fetch("/api/admin-withdrawal-action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          initData: tg.initData,
+          requestId,
+          action
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to process this request.");
+      }
+
+      notify(result.message || "Withdrawal request updated.");
+      await loadAdminRequests();
+    } catch (error) {
+      console.error("Admin withdrawal action error:", error);
+      notify(error.message || "Withdrawal action failed.");
+    } finally {
+      setAdminActionLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -46,7 +154,6 @@ function App() {
       }
 
       const user = tg.initDataUnsafe?.user || null;
-
       if (active) setTelegramUser(user);
 
       if (!tg.initData) {
@@ -91,37 +198,11 @@ function App() {
     };
   }, []);
 
-  const notify = (text) => setMessage(text);
-
-  const refreshBalance = async () => {
-    const tg = window.Telegram?.WebApp;
-
-    if (!tg?.initData) return null;
-
-    try {
-      const response = await fetch("/api/me", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
-      });
-
-      if (!response.ok) return null;
-
-      const result = await response.json();
-
-      if (!result.success) return null;
-
-      const latestPoints = Number(result.profile.points) || 0;
-
-      setPoints(latestPoints);
-      updateReferralData(result);
-
-      return latestPoints;
-    } catch (error) {
-      console.error("Pocketly refresh error:", error);
-      return null;
+  useEffect(() => {
+    if (tab === "Admin" && isAdmin) {
+      loadAdminRequests();
     }
-  };
+  }, [tab, isAdmin]);
 
   const watchAdvertisements = async () => {
     if (adLoading) return;
@@ -166,7 +247,6 @@ function App() {
 
       for (let attempt = 0; attempt < 12; attempt++) {
         await new Promise(resolve => setTimeout(resolve, 1500));
-
         const latestPoints = await refreshBalance();
 
         if (
@@ -178,13 +258,11 @@ function App() {
         }
       }
 
-      if (rewardReceived) {
-        notify("Success! Your 10-point reward has been added.");
-      } else {
-        notify(
-          "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
-        );
-      }
+      notify(
+        rewardReceived
+          ? "Success! Your 10-point reward has been added."
+          : "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
+      );
     } catch (error) {
       console.error("Pocketly ad error:", error);
       notify("Advertisement unavailable. Please try again later.");
@@ -268,7 +346,6 @@ function App() {
       setAccountNumber("");
 
       await refreshBalance();
-
       notify("Your withdrawal request has been submitted successfully.");
     } catch (error) {
       console.error("Pocketly withdrawal error:", error);
@@ -280,7 +357,6 @@ function App() {
 
   const getInviteLink = () => {
     if (!telegramUser?.id) return "";
-
     return `https://t.me/Pocketlyearnbot?start=ref_${telegramUser.id}`;
   };
 
@@ -321,16 +397,11 @@ function App() {
       document.body.removeChild(input);
     }
 
-    if (copied) {
-      notify("Referral link copied successfully!");
-
-      const tg = window.Telegram?.WebApp;
-      if (tg?.showAlert) {
-        tg.showAlert("Referral link copied successfully!");
-      }
-    } else {
-      notify("Copy this referral link manually: " + link);
-    }
+    notify(
+      copied
+        ? "Referral link copied successfully!"
+        : "Copy this referral link manually: " + link
+    );
   };
 
   const inviteFriends = async () => {
@@ -386,6 +457,27 @@ function App() {
   const telegramId = telegramUser?.id;
   const language = telegramUser?.language_code;
 
+  const formLabel = {
+    display: "block",
+    fontSize: "13px",
+    fontWeight: 700,
+    color: "#192c22",
+    marginTop: "16px",
+    marginBottom: "8px"
+  };
+
+  const formInput = {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "14px",
+    border: "1px solid #dfe8e2",
+    borderRadius: "11px",
+    background: "#f9fbfa",
+    color: "#192c22",
+    fontSize: "14px",
+    outline: "none"
+  };
+
   const ProfileRow = ({ icon, label, value }) => (
     <div className="activity">
       <div className="activity-icon">{icon}</div>
@@ -404,20 +496,108 @@ function App() {
     </div>
   );
 
+  const renderAdmin = () => (
+    <section className="section">
+      <h3>Admin dashboard</h3>
+      <p>Review and manage Pocketly withdrawal requests.</p>
+
+      <div className="balance" style={{ marginTop: "15px" }}>
+        <p>PENDING WITHDRAWALS</p>
+        <h1>{adminRequests.length}</h1>
+      </div>
+
+      <button
+        className="action-button"
+        onClick={loadAdminRequests}
+        disabled={adminLoading}
+        style={{ marginTop: "15px" }}
+      >
+        {adminLoading ? "Refreshing..." : "Refresh requests"}
+      </button>
+
+      {adminLoading && <p>Loading withdrawal requests...</p>}
+
+      {!adminLoading && adminRequests.length === 0 && (
+        <div className="notice" style={{ marginTop: "15px" }}>
+          <p>No pending withdrawal requests.</p>
+        </div>
+      )}
+
+      {adminRequests.map((request) => (
+        <div
+          key={request.id}
+          style={{
+            background: "#ffffff",
+            border: "1px solid #e9efeb",
+            borderRadius: "18px",
+            padding: "17px",
+            marginTop: "15px"
+          }}
+        >
+          <h3>Request #{request.id}</h3>
+          <p><strong>Telegram ID:</strong> {request.telegram_id}</p>
+          <p><strong>Points:</strong> {Number(request.points).toLocaleString()}</p>
+          <p><strong>Method:</strong> {request.payout_method}</p>
+          <p><strong>Bank details:</strong></p>
+
+          <pre style={{
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
+            background: "#f4f7f5",
+            padding: "12px",
+            borderRadius: "10px",
+            fontSize: "13px"
+          }}>
+            {request.payout_details}
+          </pre>
+
+          <small>
+            Submitted: {request.created_at
+              ? new Date(request.created_at).toLocaleString()
+              : "Unknown"}
+          </small>
+
+          <button
+            className="action-button"
+            disabled={adminActionLoading}
+            onClick={() => processAdminRequest(request.id, "approve")}
+            style={{ marginTop: "15px" }}
+          >
+            Confirm payment sent
+          </button>
+
+          <button
+            className="action-button"
+            disabled={adminActionLoading}
+            onClick={() => processAdminRequest(request.id, "reject")}
+            style={{
+              marginTop: "10px",
+              background: "#b42318"
+            }}
+          >
+            Reject and refund points
+          </button>
+        </div>
+      ))}
+    </section>
+  );
+
   const renderContent = () => {
+    if (tab === "Admin") {
+      return isAdmin ? renderAdmin() : null;
+    }
+
     if (tab === "Rewards") {
       return (
         <section className="section">
           <h3>Your rewards</h3>
           <BalanceCard title="AVAILABLE POINTS" />
-
           <button
             className="action-button"
             onClick={() => notify("Daily rewards are coming soon!")}
           >
             Explore daily rewards
           </button>
-
           <button
             className="action-button"
             onClick={() => setTab("Withdraw")}
@@ -434,7 +614,6 @@ function App() {
         <section className="section">
           <h3>Withdraw your points</h3>
           <p>Submit a withdrawal request using your bank account details.</p>
-
           <BalanceCard title="AVAILABLE BALANCE" />
 
           <div className="notice" style={{ marginTop: "15px" }}>
@@ -450,9 +629,7 @@ function App() {
               <h2 style={{ color: "#087b50" }}>
                 {withdrawalResult.points.toLocaleString()} PTS
               </h2>
-              <small>
-                Request ID: {withdrawalResult.requestId}
-              </small>
+              <small>Request ID: {withdrawalResult.requestId}</small>
               <p style={{ marginTop: "10px" }}>
                 Status: <strong>Pending review</strong>
               </p>
@@ -482,11 +659,7 @@ function App() {
             />
 
             <label style={formLabel}>Payout method</label>
-            <input
-              value="Bank Transfer"
-              disabled
-              style={formInput}
-            />
+            <input value="Bank Transfer" disabled style={formInput} />
 
             <label style={formLabel}>Bank name</label>
             <input
@@ -555,19 +728,16 @@ function App() {
 
           <div className="balance">
             <p>YOUR PERSONAL REFERRAL LINK</p>
-
-            <div
-              style={{
-                background: "#f4f7f5",
-                borderRadius: "12px",
-                padding: "13px",
-                marginTop: "12px",
-                wordBreak: "break-all",
-                fontSize: "13px",
-                color: "#087b50",
-                fontWeight: 700
-              }}
-            >
+            <div style={{
+              background: "#f4f7f5",
+              borderRadius: "12px",
+              padding: "13px",
+              marginTop: "12px",
+              wordBreak: "break-all",
+              fontSize: "13px",
+              color: "#087b50",
+              fontWeight: 700
+            }}>
               {getInviteLink() || "Loading your referral link..."}
             </div>
 
@@ -582,10 +752,7 @@ function App() {
             <button
               className="action-button"
               onClick={inviteFriends}
-              style={{
-                marginTop: "10px",
-                background: "#192c22"
-              }}
+              style={{ marginTop: "10px", background: "#192c22" }}
             >
               Invite friends
             </button>
@@ -598,19 +765,16 @@ function App() {
 
           <h3 style={{ marginTop: "25px" }}>Referral overview</h3>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "12px",
-              marginTop: "14px"
-            }}
-          >
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "12px",
+            marginTop: "14px"
+          }}>
             <div className="balance">
               <p>TOTAL REFERRALS</p>
               <h1>{referralCount}</h1>
             </div>
-
             <div className="balance">
               <p>QUALIFIED</p>
               <h1>{qualifiedReferrals}</h1>
@@ -619,9 +783,7 @@ function App() {
 
           <div className="balance" style={{ marginTop: "12px" }}>
             <p>TOTAL REFERRAL POINTS EARNED</p>
-            <h1>
-              {(qualifiedReferrals * 50).toLocaleString()} <span>PTS</span>
-            </h1>
+            <h1>{(qualifiedReferrals * 50).toLocaleString()} <span>PTS</span></h1>
           </div>
 
           <h3 style={{ marginTop: "25px" }}>People you've invited</h3>
@@ -642,40 +804,31 @@ function App() {
                   style={{ marginBottom: "10px" }}
                 >
                   <div className="activity-icon">👤</div>
-
                   <div className="activity-info">
                     <strong>{person.name}</strong>
                     <small>
                       {person.ads_completed} of 20 rewarded ads completed
                     </small>
-
-                    <div
-                      style={{
-                        height: "6px",
-                        background: "#e7eee9",
-                        borderRadius: "10px",
-                        overflow: "hidden",
-                        marginTop: "8px"
-                      }}
-                    >
-                      <div
-                        style={{
-                          height: "100%",
-                          width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`,
-                          background: "#087b50",
-                          borderRadius: "10px"
-                        }}
-                      />
+                    <div style={{
+                      height: "6px",
+                      background: "#e7eee9",
+                      borderRadius: "10px",
+                      overflow: "hidden",
+                      marginTop: "8px"
+                    }}>
+                      <div style={{
+                        height: "100%",
+                        width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`,
+                        background: "#087b50",
+                        borderRadius: "10px"
+                      }} />
                     </div>
-
-                    <small
-                      style={{
-                        display: "block",
-                        marginTop: "7px",
-                        color: person.qualified ? "#087b50" : "#87958c",
-                        fontWeight: 700
-                      }}
-                    >
+                    <small style={{
+                      display: "block",
+                      marginTop: "7px",
+                      color: person.qualified ? "#087b50" : "#87958c",
+                      fontWeight: 700
+                    }}>
                       {person.qualified
                         ? "Qualified · 50 points earned"
                         : "In progress"}
@@ -705,78 +858,64 @@ function App() {
         <section className="section">
           <h3>My profile</h3>
 
-          <div
-            style={{
-              background: "#ffffff",
-              border: "1px solid #e9efeb",
-              borderRadius: "22px",
-              padding: "25px 18px",
-              textAlign: "center",
-              marginBottom: "22px",
-              boxShadow: "0 4px 14px rgba(24,54,37,.035)"
-            }}
-          >
-            <div
-              style={{
-                width: "88px",
-                height: "88px",
-                margin: "0 auto 15px",
-                borderRadius: "50%",
-                overflow: "hidden",
-                display: "grid",
-                placeItems: "center",
-                background: "#e8f5ed",
-                border: "4px solid #dff3e7",
-                fontSize: "35px"
-              }}
-            >
+          <div style={{
+            background: "#ffffff",
+            border: "1px solid #e9efeb",
+            borderRadius: "22px",
+            padding: "25px 18px",
+            textAlign: "center",
+            marginBottom: "22px",
+            boxShadow: "0 4px 14px rgba(24,54,37,.035)"
+          }}>
+            <div style={{
+              width: "88px",
+              height: "88px",
+              margin: "0 auto 15px",
+              borderRadius: "50%",
+              overflow: "hidden",
+              display: "grid",
+              placeItems: "center",
+              background: "#e8f5ed",
+              border: "4px solid #dff3e7",
+              fontSize: "35px"
+            }}>
               {profilePhoto ? (
                 <img
                   src={profilePhoto}
                   alt="Telegram profile"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover"
-                  }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               ) : "👤"}
             </div>
 
-            <h2
-              style={{
-                fontFamily: "Manrope, sans-serif",
-                fontSize: "21px",
-                fontWeight: 800,
-                color: "#192c22"
-              }}
-            >
+            <h2 style={{
+              fontFamily: "Manrope, sans-serif",
+              fontSize: "21px",
+              fontWeight: 800,
+              color: "#192c22"
+            }}>
               {profileName}
             </h2>
 
-            <p
-              style={{
-                marginTop: "6px",
-                color: "#087b50",
-                fontSize: "13px",
-                fontWeight: 600
-              }}
-            >
+            <p style={{
+              marginTop: "6px",
+              color: "#087b50",
+              fontSize: "13px",
+              fontWeight: 600
+            }}>
               {username ? `@${username}` : "Telegram username unavailable"}
             </p>
 
-            <div
-              style={{
-                display: "inline-block",
-                marginTop: "16px",
-                padding: "7px 13px",
-                background: "#e8f6ed",
-                color: "#087b50",
-                borderRadius: "20px",
-                fontSize: "11px",
-                fontWeight: 700
-              }}
-            >
+            <div style={{
+              display: "inline-block",
+              marginTop: "16px",
+              padding: "7px 13px",
+              background: "#e8f6ed",
+              color: "#087b50",
+              borderRadius: "20px",
+              fontSize: "11px",
+              fontWeight: 700
+            }}>
               Pocketly member
             </div>
           </div>
@@ -786,26 +925,10 @@ function App() {
           </h3>
 
           <ProfileRow icon="👤" label="Full name" value={fullName} />
-          <ProfileRow
-            icon="✉️"
-            label="Username"
-            value={username ? `@${username}` : null}
-          />
-          <ProfileRow
-            icon="🆔"
-            label="Telegram ID"
-            value={telegramId ? String(telegramId) : null}
-          />
-          <ProfileRow
-            icon="🌍"
-            label="Language"
-            value={language ? language.toUpperCase() : null}
-          />
-          <ProfileRow
-            icon="🔐"
-            label="Verification"
-            value={connectionStatus}
-          />
+          <ProfileRow icon="✉️" label="Username" value={username ? `@${username}` : null} />
+          <ProfileRow icon="🆔" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
+          <ProfileRow icon="🌍" label="Language" value={language ? language.toUpperCase() : null} />
+          <ProfileRow icon="🔐" label="Verification" value={connectionStatus} />
 
           <div className="notice" style={{ marginTop: "20px" }}>
             <p>
@@ -825,12 +948,7 @@ function App() {
               ? `WELCOME, ${telegramUser.first_name.toUpperCase()}`
               : "WELCOME TO POCKETLY"}
           </p>
-
-          <h1>
-            Your rewards.<br />
-            Your possibilities.
-          </h1>
-
+          <h1>Your rewards.<br />Your possibilities.</h1>
           <p>
             Discover activities, explore opportunities and enjoy your Pocketly experience.
           </p>
@@ -887,40 +1005,19 @@ function App() {
     );
   };
 
-  const formLabel = {
-    display: "block",
-    fontSize: "13px",
-    fontWeight: 700,
-    color: "#192c22",
-    marginTop: "16px",
-    marginBottom: "8px"
-  };
-
-  const formInput = {
-    width: "100%",
-    boxSizing: "border-box",
-    padding: "14px",
-    border: "1px solid #dfe8e2",
-    borderRadius: "11px",
-    background: "#f9fbfa",
-    color: "#192c22",
-    fontSize: "14px",
-    outline: "none"
-  };
-
   const navigation = [
     { name: "Home", icon: "⌂" },
     { name: "Rewards", icon: "🎁" },
     { name: "Withdraw", icon: "🏦" },
     { name: "Invite", icon: "♧" },
-    { name: "Profile", icon: "👤" }
+    { name: "Profile", icon: "👤" },
+    ...(isAdmin ? [{ name: "Admin", icon: "⚙️" }] : [])
   ];
 
   return (
     <div className="app">
       <header className="topbar">
         <div className="logo">P</div>
-
         <div>
           <h2>Pocketly</h2>
           <small>Your rewards, your way.</small>
