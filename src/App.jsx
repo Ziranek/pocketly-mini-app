@@ -861,7 +861,7 @@ function App() {
                 <textarea value={taskProofs[task.id] || ""} onChange={e=>setTaskProofs(prev=>({...prev,[task.id]:e.target.value}))} placeholder="Add a link or explain what you completed" style={{...formInput,minHeight:85,resize:"vertical"}} />
                 <label style={formLabel}>Upload screenshot or photo (JPG, PNG, WEBP · max 2 MB)</label>
                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setTaskProofImages(prev=>({...prev,[task.id]:e.target.files?.[0]||null}))} style={{...formInput,minHeight:48}} />
-                {taskProofImages[task.id] && <small style={{display:"block",marginTop:6,color:"#66552c"}}>{taskProofImages[task.id].name}</small>
+                {taskProofImages[task.id] && <small style={{display:"block",marginTop:6,color:"#66552c"}}>{taskProofImages[task.id].name}</small>}
                 <button className="action-button" disabled={taskActionLoading} onClick={()=>submitTaskProof(task.id)} style={{marginTop:12}}>Submit for review</button>
               </>}
             </div>
