@@ -39,6 +39,10 @@ function App() {
   const [withdrawalResult, setWithdrawalResult] = useState(null);
 
   const [adminRequests, setAdminRequests] = useState([]);
+  const [walletOverview, setWalletOverview] = useState(null);
+  const [walletSearch, setWalletSearch] = useState("");
+  const [selectedWalletUser, setSelectedWalletUser] = useState(null);
+  const [walletLoading, setWalletLoading] = useState(false);
   const [adminFilter, setAdminFilter] = useState("all");
   const [adminSection, setAdminSection] = useState("overview");
   const [myWithdrawals, setMyWithdrawals] = useState([]);
@@ -289,6 +293,20 @@ function App() {
     }
   };
 
+  const loadWalletOverview = async (search = walletSearch, telegramId = null) => {
+    const tg = window.Telegram?.WebApp;
+    if (!isAdmin || !tg?.initData) return;
+    setWalletLoading(true);
+    try {
+      const response = await fetch("/api/admin-wallet", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,search,telegramId}) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load wallet overview.");
+      setWalletOverview(result);
+      if (telegramId) setSelectedWalletUser(result.users?.find(u=>String(u.telegram_id)===String(telegramId)) || selectedWalletUser);
+    } catch(error) { notify(error.message || "Unable to load wallet overview."); }
+    finally { setWalletLoading(false); }
+  };
+
   const processAdminRequest = async (requestId, action) => {
     const tg = window.Telegram?.WebApp;
 
@@ -397,7 +415,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (tab === "Admin" && isAdmin) loadAdminRequests();
+    if (tab === "Admin" && isAdmin) { loadAdminRequests(); loadWalletOverview(""); }
     if (tab === "Activity") loadActivity();
     if (tab === "Tasks") loadTasks();
     if (tab === "Admin" && isAdmin) { loadTaskSubmissions(); loadAdminTasks(); }
@@ -705,8 +723,33 @@ function App() {
     return (
     <section className="section admin-dashboard">
       <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
-      <div className="admin-tabs">{[["overview","Overview"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
+      <div className="admin-tabs">{[["overview","Overview"],["wallet","Wallet"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
       {adminSection === "overview" && <div className="admin-grid"><div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div><div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div><div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div></div>}
+      {adminSection === "wallet" && <div style={{marginTop:18}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>Wallet overview</h3><p style={{color:"#718078",fontSize:13}}>Read-only financial monitoring across Pocketly.</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
+        {walletOverview?.metrics && <div className="admin-grid" style={{marginTop:14}}>
+          <div><small>Points in circulation</small><strong>{Number(walletOverview.metrics.pointsInCirculation).toLocaleString()} PTS</strong></div>
+          <div><small>Total rewards credited</small><strong>{Number(walletOverview.metrics.rewardsCredited).toLocaleString()} PTS</strong></div>
+          <div><small>Pending withdrawals</small><strong>{walletOverview.metrics.pendingWithdrawals} · {Number(walletOverview.metrics.pendingPoints).toLocaleString()} PTS</strong></div>
+          <div><small>Approved withdrawals</small><strong>{walletOverview.metrics.approvedWithdrawals} · {Number(walletOverview.metrics.approvedPoints).toLocaleString()} PTS</strong></div>
+          <div><small>Paid withdrawals</small><strong>{walletOverview.metrics.paidWithdrawals} · {Number(walletOverview.metrics.paidPoints).toLocaleString()} PTS</strong></div>
+          <div style={{border:walletOverview.metrics.discrepancies?"1px solid #f0c36d":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
+        </div>}
+        <div className="balance" style={{marginTop:16}}>
+          <h3>Find a member wallet</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
+          <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search members</button>
+        </div>
+        {walletLoading && <p>Loading wallet records…</p>}
+        {(walletOverview?.users||[]).map(user=><button key={user.telegram_id} className="activity" onClick={()=>{setSelectedWalletUser(user);loadWalletOverview(walletSearch,user.telegram_id);}} style={{width:"100%",textAlign:"left",marginTop:8,border: user.difference!==0?"1px solid #e5a83b":undefined}}>
+          <div className="activity-info"><strong>{user.name} {user.username?("@"+user.username):""}</strong><small>ID: {user.telegram_id} · Balance: {user.points.toLocaleString()} PTS</small></div><b>{user.difference===0?"Balanced":(user.difference>0?"+":"")+user.difference.toLocaleString()+" PTS"}</b>
+        </button>)}
+        {selectedWalletUser && <div className="balance" style={{marginTop:14}}>
+          <h3>Wallet details</h3><p>{selectedWalletUser.name} · {selectedWalletUser.telegram_id}</p><p>Profile balance: <strong>{selectedWalletUser.points.toLocaleString()} PTS</strong></p><p>Ledger balance: <strong>{selectedWalletUser.ledger_balance.toLocaleString()} PTS</strong></p><p>Difference: <strong>{selectedWalletUser.difference.toLocaleString()} PTS</strong></p>
+          <h4 style={{marginTop:14}}>Recent transactions</h4>
+          {(walletOverview?.transactions||[]).length===0?<small>No ledger transactions found.</small>:(walletOverview.transactions||[]).map((tx,i)=><div key={tx.id||i} className="activity"><div className="activity-info"><strong>{tx.transaction_type.replace(/_/g," ")}</strong><small>{new Date(tx.created_at).toLocaleString()}</small></div><b>{Number(tx.points)>0?"+":""}{Number(tx.points).toLocaleString()} PTS</b></div>)}
+        </div>}
+        <p style={{fontSize:12,color:"#78867e",marginTop:12}}>This dashboard is read-only. It does not change member balances or transaction records.</p>
+      </div>}
       {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
         <h3>Publish a social task</h3>
