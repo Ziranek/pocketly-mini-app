@@ -82,6 +82,20 @@ export default async function handler(req,res) {
       const {data,error}=await db.from("tasks").update({is_active:false}).eq("id",id).select("id").single();if(error)throw error;
       return res.status(200).json({success:true,task:data});
     }
+    if(action==="permanent-delete"){
+      if(!admin)return res.status(403).json({error:"Admin access required"});
+      const id=Number(req.body?.taskId);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid task."});
+      const {data:task,error:taskError}=await db.from("tasks").select("id,is_active").eq("id",id).maybeSingle();
+      if(taskError)throw taskError;
+      if(!task)return res.status(404).json({error:"Task not found."});
+      if(task.is_active)return res.status(409).json({error:"Deactivate this task before permanently deleting it."});
+      const {count,error:countError}=await db.from("task_submissions").select("id",{count:"exact",head:true}).eq("task_id",id);
+      if(countError)throw countError;
+      if(count>0)return res.status(409).json({error:"This inactive task has submission history. It cannot be permanently deleted so user reward and approval records remain safe."});
+      const {data,error}=await db.from("tasks").delete().eq("id",id).select("id").single();
+      if(error)throw error;
+      return res.status(200).json({success:true,task:data});
+    }
     if(action==="review"){
       if(!admin)return res.status(403).json({error:"Admin access required"});
       const id=Number(req.body?.submissionId),decision=req.body?.decision;
