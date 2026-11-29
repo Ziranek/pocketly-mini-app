@@ -40,7 +40,7 @@ function App() {
 
   const [adminRequests, setAdminRequests] = useState([]);
   const [adminFilter, setAdminFilter] = useState("all");
-  const [adminSection, setAdminSection] = useState("withdrawals");
+  const [adminSection, setAdminSection] = useState("overview");
   const [myWithdrawals, setMyWithdrawals] = useState([]);
   const [myWithdrawalsLoading, setMyWithdrawalsLoading] = useState(false);
   const [activityItems, setActivityItems] = useState([]);
