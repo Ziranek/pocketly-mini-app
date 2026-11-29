@@ -33,7 +33,7 @@ export default async function handler(req,res){
       const ledgerBalance=ledgerByUser.get(String(p.telegram_id))||0;
       return {telegram_id:p.telegram_id,name:[p.first_name,p.last_name].filter(Boolean).join(" ")||"Pocketly member",username:p.username,points:Number(p.points)||0,ledger_balance:ledgerBalance,difference:(Number(p.points)||0)-ledgerBalance,created_at:p.created_at};
     }).sort((a,b)=>Math.abs(b.difference)-Math.abs(a.difference));
-    const rewardTypes=["ad_reward","task_reward","referral_reward"];
+    const rewardTypes=["ad_reward","task_reward","referral_reward","clixwall_reward","clixwall_reversal"];
     const rewardTotal=ledger.filter(t=>rewardTypes.includes(t.transaction_type)).reduce((s,t)=>s+Number(t.points||0),0);
     const sumStatus=(status)=>withdrawals.filter(w=>w.status===status).reduce((s,w)=>s+Number(w.points||0),0);
     const query=String(req.body?.search||"").trim().toLowerCase();
