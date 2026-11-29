@@ -818,12 +818,6 @@ function App() {
     </section>
     );
   };
-          </>}
-        </div>
-      ))}
-    </section>
-    );
-  };
 
   const renderContent = () => {
     if (tab === "Admin") {
