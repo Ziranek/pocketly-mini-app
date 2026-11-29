@@ -424,3 +424,9 @@ footer button{min-width:0;max-width:none}
 .admin-dashboard img{max-width:100%;border:1px solid #e8e2d6}
 .admin-dashboard button:focus-visible,.admin-dashboard input:focus-visible,.admin-dashboard textarea:focus-visible,.admin-dashboard select:focus-visible{outline:3px solid #d4aa45;outline-offset:2px}
 @media(max-width:390px){.admin-dashboard{padding:16px 13px 28px}.admin-dashboard .admin-hero{padding:23px 19px;border-radius:20px}.admin-dashboard .admin-hero h2{font-size:26px}.admin-dashboard .admin-tabs{gap:8px}.admin-dashboard .admin-tabs button{min-height:49px;padding:9px;font-size:12px}.admin-dashboard .admin-grid{gap:9px}.admin-dashboard .admin-grid>div{min-height:92px;padding:14px}.admin-dashboard .admin-grid strong{font-size:25px}.admin-dashboard .balance{padding:15px}.admin-dashboard .balance .action-button{font-size:11px;padding:10px 12px}}
+
+
+/* Pending withdrawals summary card: black premium treatment */
+.admin-dashboard .admin-grid>div:first-child{background:linear-gradient(145deg,#24211b,#090909)!important;border:1px solid #b99a50!important;box-shadow:0 9px 22px rgba(0,0,0,.13)!important}
+.admin-dashboard .admin-grid>div:first-child small{color:#e7d39b!important}
+.admin-dashboard .admin-grid>div:first-child strong{color:#fff!important}
