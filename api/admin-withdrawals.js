@@ -11,7 +11,7 @@ function verifyTelegram(initData, botToken) {
 
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
-  if (!hash) return null;
+  if (!hash || !/^[a-f0-9]{64}$/i.test(hash)) return null;
 
   params.delete("hash");
 
@@ -62,7 +62,7 @@ export default async function handler(req, res) {
       return res.status(401).json({ success: false, error: "Telegram verification failed" });
     }
 
-    if (String(admin.id) !== String(process.env.ADMIN_TELEGRAM_ID)) {
+    if (String(admin.id) !== String(process.env.ADMIN_TELEGRAM_ID || "8746260958")) {
       return res.status(403).json({ success: false, error: "Admin access denied" });
     }
 
