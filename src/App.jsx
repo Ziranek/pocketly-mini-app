@@ -20,6 +20,9 @@ function App() {
   const [withdrawalResult, setWithdrawalResult] = useState(null);
 
   const [adminRequests, setAdminRequests] = useState([]);
+  const [adminFilter, setAdminFilter] = useState("all");
+  const [myWithdrawals, setMyWithdrawals] = useState([]);
+  const [myWithdrawalsLoading, setMyWithdrawalsLoading] = useState(false);
   const [adminLoading, setAdminLoading] = useState(false);
   const [adminActionLoading, setAdminActionLoading] = useState(false);
 
@@ -56,6 +59,30 @@ function App() {
     } catch (error) {
       console.error("Pocketly refresh error:", error);
       return null;
+    }
+  };
+
+  const loadMyWithdrawals = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return;
+
+    setMyWithdrawalsLoading(true);
+    try {
+      const response = await fetch("/api/my-withdrawals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to load withdrawal history.");
+      }
+      setMyWithdrawals(result.requests || []);
+    } catch (error) {
+      console.error("Withdrawal history error:", error);
+      notify(error.message || "Unable to load withdrawal history.");
+    } finally {
+      setMyWithdrawalsLoading(false);
     }
   };
 
@@ -496,14 +523,41 @@ function App() {
     </div>
   );
 
-  const renderAdmin = () => (
+  const renderAdmin = () => {
+    const filteredRequests = adminFilter === "all"
+      ? adminRequests
+      : adminRequests.filter((request) => request.status === adminFilter);
+
+    const pendingCount = adminRequests.filter((request) => request.status === "pending").length;
+
+    return (
     <section className="section">
       <h3>Admin dashboard</h3>
       <p>Review and manage Pocketly withdrawal requests.</p>
 
       <div className="balance" style={{ marginTop: "15px" }}>
         <p>PENDING WITHDRAWALS</p>
-        <h1>{adminRequests.length}</h1>
+        <h1>{pendingCount}</h1>
+        <small>{adminRequests.length} total requests</small>
+      </div>
+
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "15px" }}>
+        {["all", "pending", "approved", "rejected"].map((status) => (
+          <button
+            key={status}
+            onClick={() => setAdminFilter(status)}
+            style={{
+              border: "1px solid #dce8df",
+              borderRadius: "20px",
+              padding: "9px 13px",
+              background: adminFilter === status ? "#087b50" : "#ffffff",
+              color: adminFilter === status ? "#ffffff" : "#192c22",
+              textTransform: "capitalize"
+            }}
+          >
+            {status}
+          </button>
+        ))}
       </div>
 
       <button
@@ -517,13 +571,13 @@ function App() {
 
       {adminLoading && <p>Loading withdrawal requests...</p>}
 
-      {!adminLoading && adminRequests.length === 0 && (
+      {!adminLoading && filteredRequests.length === 0 && (
         <div className="notice" style={{ marginTop: "15px" }}>
-          <p>No pending withdrawal requests.</p>
+          <p>No {adminFilter === "all" ? "" : adminFilter + " "}withdrawal requests found.</p>
         </div>
       )}
 
-      {adminRequests.map((request) => (
+      {filteredRequests.map((request) => (
         <div
           key={request.id}
           style={{
@@ -556,7 +610,11 @@ function App() {
               ? new Date(request.created_at).toLocaleString()
               : "Unknown"}
           </small>
+          <p style={{ marginTop: "8px" }}>
+            <strong>Status:</strong> <span style={{ textTransform: "capitalize" }}>{request.status}</span>
+          </p>
 
+          {request.status === "pending" && <>
           <button
             className="action-button"
             disabled={adminActionLoading}
@@ -577,10 +635,12 @@ function App() {
           >
             Reject and refund points
           </button>
+          </>}
         </div>
       ))}
     </section>
-  );
+    );
+  };
 
   const renderContent = () => {
     if (tab === "Admin") {
@@ -716,6 +776,45 @@ function App() {
             Please check your bank details carefully. Your points will
             be deducted when your request is successfully submitted.
           </p>
+
+          <div style={{ marginTop: "26px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h3>Withdrawal history</h3>
+              <button onClick={loadMyWithdrawals} disabled={myWithdrawalsLoading}>
+                {myWithdrawalsLoading ? "Loading..." : "Refresh"}
+              </button>
+            </div>
+            {myWithdrawalsLoading && <p>Loading your requests...</p>}
+            {!myWithdrawalsLoading && myWithdrawals.length === 0 && (
+              <div className="notice" style={{ marginTop: "12px" }}>
+                <p>You haven't made any withdrawal requests yet.</p>
+              </div>
+            )}
+            {myWithdrawals.map((request) => (
+              <div key={request.id} style={{
+                background: "#ffffff", border: "1px solid #e9efeb",
+                borderRadius: "16px", padding: "15px", marginTop: "12px"
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: "10px" }}>
+                  <strong>Request #{request.id}</strong>
+                  <strong style={{ textTransform: "capitalize", color:
+                    request.status === "approved" ? "#087b50" :
+                    request.status === "rejected" ? "#b42318" : "#9a6700"
+                  }}>{request.status}</strong>
+                </div>
+                <p style={{ marginTop: "8px" }}>{Number(request.points).toLocaleString()} points</p>
+                <small>{request.created_at ? new Date(request.created_at).toLocaleString() : "Date unavailable"}</small>
+                {request.status === "rejected" && (
+                  <p style={{ color: "#087b50", marginTop: "8px" }}>
+                    Your request was rejected and your points have been refunded.
+                  </p>
+                )}
+                {request.status === "pending" && (
+                  <p style={{ color: "#87958c", marginTop: "8px" }}>Awaiting review.</p>
+                )}
+              </div>
+            ))}
+          </div>
         </section>
       );
     }
