@@ -346,3 +346,23 @@ footer button{min-width:0;max-width:none}
 .admin-dashboard .balance h3,.admin-dashboard .balance strong{color:#fff}
 .admin-dashboard .balance p,.admin-dashboard .balance small{color:#eee4d2}
 .admin-dashboard .balance .action-button{color:#17140e}
+
+
+/* Task cards: clear contrast on the light member marketplace */
+.rewards-page .balance{background:linear-gradient(145deg,#fffdf8,#f7f2e7)!important;color:#211d16!important;border:1px solid #e9dcc0!important;box-shadow:0 10px 24px rgba(45,34,13,.07)!important}
+.rewards-page .balance h3,.rewards-page .balance p,.rewards-page .balance label,.rewards-page .balance small{color:#211d16!important}
+.rewards-page .balance .watch-kicker{color:#8a650b!important;background:#fbf4e2;border:1px solid #ead9ad;padding:7px 12px;border-radius:22px}
+.rewards-page .balance textarea,.rewards-page .balance input{background:#fff!important;color:#211d16!important;border:1px solid #d9d2c4!important}
+.rewards-page .balance textarea::placeholder{color:#777!important;opacity:1}
+.admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.admin-tabs button{min-height:46px;border:1px solid #d7c18b;border-radius:13px;background:#302a20;color:#fff;font-weight:800;padding:9px}
+.admin-tabs button.active{background:linear-gradient(110deg,#e5bd48,#c38e12);color:#17140e}
+.admin-dashboard,.section:has(.admin-tabs){color:#fff}
+.section:has(.admin-tabs)>h3,.section:has(.admin-tabs)>p{color:#fff}
+.section:has(.admin-tabs) .balance{color:#fff}
+.section:has(.admin-tabs) .balance h3,.section:has(.admin-tabs) .balance p,.section:has(.admin-tabs) .balance small,.section:has(.admin-tabs) .balance strong{color:#fff}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.admin-grid>div{padding:18px;border:1px solid #4c422f;border-radius:17px;background:linear-gradient(145deg,#29251e,#15130f);color:#fff}
+.admin-grid small,.admin-grid strong{display:block;color:#fff}
+.admin-grid strong{font-size:25px;margin-top:7px}
+.admin-task-item{margin-top:12px!important}
