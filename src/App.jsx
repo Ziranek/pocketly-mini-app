@@ -926,7 +926,7 @@ function App() {
           <div className="withdraw-heading">
             <span className="watch-kicker">YOUR POCKETLY RECORD</span>
             <h2>Activity & history</h2>
-            <p>A clear record of your credited rewards, referrals and withdrawals.</p>
+            <p>A complete record of wallet credits, withdrawals, refunds and referral activity.</p>
           </div>
           <div className="activity-filter-row">
             {[
