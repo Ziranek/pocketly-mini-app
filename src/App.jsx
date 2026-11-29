@@ -675,7 +675,11 @@ function App() {
     <div className="balance">
       <p>{title}</p>
       <h1>{points.toLocaleString()} <span>PTS</span></h1>
-      <small  const renderAdmin = () => {
+      <small>Available balance</small>
+    </div>
+  );
+
+  const renderAdmin = () => {
     const filteredRequests = adminFilter === "all"
       ? adminRequests
       : adminRequests.filter((request) => request.status === adminFilter);
