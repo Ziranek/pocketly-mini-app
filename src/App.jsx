@@ -282,7 +282,7 @@ function App() {
 
   useEffect(() => {
     if (tab === "Admin" && isAdmin) loadAdminRequests();
-    if (tab === "Activity") loadActivity();\n    if (tab === "Rewards") loadTasks();\n    if (tab === "Admin" && isAdmin) loadTaskSubmissions();
+    if (tab === "Activity") loadActivity();\n    if (tab === "Tasks") loadTasks();\n    if (tab === "Admin" && isAdmin) loadTaskSubmissions();
   }, [tab, isAdmin]);
 
   const watchAdvertisements = async () => {
@@ -721,7 +721,7 @@ function App() {
       );
     }
 
-    if (tab === "Rewards") {
+    if (tab === "Tasks") {
       return (
         <section className="section rewards-page">
           <div className="withdraw-heading">
@@ -805,6 +805,7 @@ function App() {
             {[
               { value: "all", label: "All" },
               { value: "ads", label: "Ads" },
+              { value: "tasks", label: "Tasks" },
               { value: "referrals", label: "Referrals" },
               { value: "withdrawals", label: "Withdrawals" }
             ].map(filter => (
@@ -822,7 +823,7 @@ function App() {
             <div className="activity-history-list">
               {visibleActivity.map(item => (
                 <div className="activity history-item" key={item.id}>
-                  <div className="activity-icon"><PocketIcon name={item.type === "ads" ? "play" : item.type === "referrals" ? "users" : "wallet"} size={20}/></div>
+                  <div className="activity-icon"><PocketIcon name={item.type === "ads" ? "play" : item.type === "tasks" ? "gift" : item.type === "referrals" ? "users" : "wallet"} size={20}/></div>
                   <div className="activity-info">
                     <strong>{item.title}</strong>
                     <small>{new Date(item.created_at).toLocaleString()}</small>
@@ -1180,7 +1181,7 @@ function App() {
             <span>→</span>
           </button>
 
-          <button className="activity" onClick={() => setTab("Rewards")}>
+          <button className="activity" onClick={() => setTab("Tasks")}>
             <div className="activity-icon"><PocketIcon name="gift" size={21} /></div>
             <div className="activity-info">
               <strong>My rewards</strong>
@@ -1214,7 +1215,7 @@ function App() {
   const navigation = [
     { name: "Home", icon: "home" },
     { name: "Watch", icon: "play" },
-    { name: "Rewards", icon: "gift" },
+    { name: "Tasks", icon: "gift" },
     { name: "Activity", icon: "mail" },
     { name: "Withdraw", icon: "wallet" },
     { name: "Invite", icon: "users" },
