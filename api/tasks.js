@@ -31,12 +31,23 @@ export default async function handler(req,res) {
       return res.status(200).json({success:true,tasks:(data||[]).map(t=>({...t,my_status:statuses.get(t.id)||null}))});
     }
     if(action==="submit"){
-      const taskId=Number(req.body?.taskId),proof=req.body?.proof;
-      if(!Number.isSafeInteger(taskId)||taskId<1||typeof proof!=="string"||proof.trim().length<3||proof.length>2000) return res.status(400).json({error:"Enter valid proof."});
+      const taskId=Number(req.body?.taskId),proof=typeof req.body?.proof==="string"?req.body.proof.trim():"",imageData=req.body?.imageData;
+      if(!Number.isSafeInteger(taskId)||taskId<1||(!proof && !imageData)||proof.length>2000) return res.status(400).json({error:"Add written proof or upload an image."});
+      let proofImagePath=null;
+      if(imageData){
+        const match=String(imageData).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+        if(!match) return res.status(400).json({error:"Use a JPG, PNG or WEBP image."});
+        const bytes=Buffer.from(match[2],"base64");
+        if(bytes.length>2*1024*1024) return res.status(413).json({error:"Image must be 2 MB or smaller."});
+        const ext=match[1].split("/")[1].replace("jpeg","jpg"),path=`${user.id}/${taskId}-${Date.now()}.${ext}`;
+        const {error:uploadError}=await db.storage.from("task-proofs").upload(path,bytes,{contentType:match[1],upsert:false});
+        if(uploadError) throw uploadError;
+        proofImagePath=path;
+      }
       const {data:t,error:te}=await db.from("tasks").select("id,is_active,task_limit").eq("id",taskId).maybeSingle();
       if(te) throw te; if(!t?.is_active) return res.status(404).json({error:"Task unavailable."});
       if(t.task_limit>0){const {count,error}=await db.from("task_submissions").select("id",{count:"exact",head:true}).eq("task_id",taskId).in("status",["pending","approved"]);if(error)throw error;if(count>=t.task_limit)return res.status(409).json({error:"Task limit reached."});}
-      const {data,error}=await db.from("task_submissions").insert({task_id:taskId,telegram_id:user.id,proof:proof.trim()}).select("id,status").single();
+      const {data,error}=await db.from("task_submissions").insert({task_id:taskId,telegram_id:user.id,proof:proof||null,proof_image_path:proofImagePath}).select("id,status").single();
       if(error?.code==="23505") return res.status(409).json({error:"You already submitted this task."}); if(error)throw error;
       return res.status(200).json({success:true,submission:data});
     }
@@ -49,8 +60,27 @@ export default async function handler(req,res) {
     }
     if(action==="admin-list"){
       if(!admin)return res.status(403).json({error:"Admin access required"});
-      const {data,error}=await db.from("task_submissions").select("id,task_id,telegram_id,proof,status,created_at,tasks(title,platform,reward_points)").order("created_at",{ascending:false}).limit(200);if(error)throw error;
-      return res.status(200).json({success:true,submissions:data||[]});
+      const {data,error}=await db.from("task_submissions").select("id,task_id,telegram_id,proof,proof_image_path,status,created_at,tasks(title,platform,reward_points)").order("created_at",{ascending:false}).limit(200);if(error)throw error;
+      const submissions=await Promise.all((data||[]).map(async s=>{if(!s.proof_image_path)return s;const {data:signed}=await db.storage.from("task-proofs").createSignedUrl(s.proof_image_path,3600);return {...s,proof_image_url:signed?.signedUrl||null};}));
+      return res.status(200).json({success:true,submissions});
+    }
+    if(action==="admin-tasks"){
+      if(!admin)return res.status(403).json({error:"Admin access required"});
+      const {data,error}=await db.from("tasks").select("*").order("created_at",{ascending:false});if(error)throw error;
+      return res.status(200).json({success:true,tasks:data||[]});
+    }
+    if(action==="update"){
+      if(!admin)return res.status(403).json({error:"Admin access required"});
+      const id=Number(req.body?.taskId),{title,platform,description,taskUrl,rewardPoints,taskLimit,isActive}=req.body||{},pts=Number(rewardPoints),limit=Number(taskLimit||0);
+      if(!Number.isSafeInteger(id)||id<1||typeof title!=="string"||title.trim().length<3||title.length>120||typeof platform!=="string"||platform.length>40||typeof description!=="string"||description.trim().length<5||description.length>2000||!Number.isSafeInteger(pts)||pts<1||pts>100000||!Number.isSafeInteger(limit)||limit<0||(taskUrl&&(!/^https:\/\//i.test(taskUrl))))return res.status(400).json({error:"Check the task details."});
+      const {data,error}=await db.from("tasks").update({title:title.trim(),platform:platform.trim(),description:description.trim(),task_url:taskUrl||null,reward_points:pts,task_limit:limit,is_active:isActive!==false}).eq("id",id).select().single();if(error)throw error;
+      return res.status(200).json({success:true,task:data});
+    }
+    if(action==="delete"){
+      if(!admin)return res.status(403).json({error:"Admin access required"});
+      const id=Number(req.body?.taskId);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid task."});
+      const {data,error}=await db.from("tasks").update({is_active:false}).eq("id",id).select("id").single();if(error)throw error;
+      return res.status(200).json({success:true,task:data});
     }
     if(action==="review"){
       if(!admin)return res.status(403).json({error:"Admin access required"});
