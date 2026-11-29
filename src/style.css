@@ -178,3 +178,85 @@ footer small { font-size: 10px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Pocketly motion layer */
+.app::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  width: 260px;
+  height: 260px;
+  top: 105px;
+  left: calc(50% + 135px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(76, 174, 119, .075), transparent 68%);
+  animation: ambientDrift 11s ease-in-out infinite alternate;
+}
+@keyframes ambientDrift {
+  from { transform: translate3d(-12px, 0, 0) scale(.92); opacity: .55; }
+  to { transform: translate3d(12px, 25px, 0) scale(1.12); opacity: 1; }
+}
+.topbar, main, footer { position: relative; }
+.logo {
+  position: relative;
+  overflow: hidden;
+  animation: logoArrive .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.logo::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -85%;
+  width: 55%;
+  height: 220%;
+  transform: rotate(28deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+  animation: logoShine 5.5s ease-in-out 1s infinite;
+}
+@keyframes logoArrive {
+  from { opacity: 0; transform: translateY(8px) rotate(-8deg) scale(.88); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes logoShine {
+  0%, 65% { left: -85%; }
+  100% { left: 145%; }
+}
+.welcome { animation: welcomeIn .65s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes welcomeIn {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.balance {
+  animation: balanceIn .7s cubic-bezier(.2,.8,.2,1) .08s both;
+}
+.balance::before { animation: ringFloat 8s ease-in-out infinite alternate; }
+@keyframes balanceIn {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ringFloat {
+  from { transform: translate(0, 0) scale(.96); }
+  to { transform: translate(-10px, 9px) scale(1.06); }
+}
+.section .activity {
+  animation: cardEnter .45s cubic-bezier(.2,.8,.2,1) both;
+}
+.section .activity:nth-of-type(1) { animation-delay: .04s; }
+.section .activity:nth-of-type(2) { animation-delay: .09s; }
+.section .activity:nth-of-type(3) { animation-delay: .14s; }
+.section .activity:nth-of-type(4) { animation-delay: .19s; }
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+footer button:focus-visible { outline-offset: -3px; }
+footer button:active span { transform: scale(.86); }
+footer span { transition: transform .18s ease; }
+.action-button:active { transform: translateY(1px) scale(.985); }
+@media (prefers-reduced-motion: reduce) {
+  .app::before, .logo, .logo::after, .welcome, .balance,
+  .balance::before, .section, .section .activity {
+    animation: none !important;
+  }
+}
