@@ -40,6 +40,7 @@ function App() {
 
   const [adminRequests, setAdminRequests] = useState([]);
   const [adminFilter, setAdminFilter] = useState("all");
+  const [adminSection, setAdminSection] = useState("withdrawals");
   const [myWithdrawals, setMyWithdrawals] = useState([]);
   const [myWithdrawalsLoading, setMyWithdrawalsLoading] = useState(false);
   const [activityItems, setActivityItems] = useState([]);
@@ -674,12 +675,7 @@ function App() {
     <div className="balance">
       <p>{title}</p>
       <h1>{points.toLocaleString()} <span>PTS</span></h1>
-      <small>Your verified rewards will appear here.</small>
-    </div>
-  );
-
-
-  const renderAdmin = () => {
+      <small  const renderAdmin = () => {
     const filteredRequests = adminFilter === "all"
       ? adminRequests
       : adminRequests.filter((request) => request.status === adminFilter);
@@ -689,7 +685,12 @@ function App() {
     return (
     <section className="section">
       <h3>Admin dashboard</h3>
-      <p>Review and manage Pocketly withdrawal requests.</p>
+      <p>Manage Pocketly tasks and withdrawal requests separately.</p>
+      <div style={{display:"flex",gap:10,marginTop:18,marginBottom:18}}>
+        <button className="action-button" onClick={()=>setAdminSection("withdrawals")} style={{flex:1,background:adminSection==="withdrawals"?"#087b50":"#eaf1ec",color:adminSection==="withdrawals"?"#fff":"#192c22"}}>Withdrawals</button>
+        <button className="action-button" onClick={()=>setAdminSection("tasks")} style={{flex:1,background:adminSection==="tasks"?"#087b50":"#eaf1ec",color:adminSection==="tasks"?"#fff":"#192c22"}}>Task management</button>
+      </div>
+      {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
         <h3>Publish a social task</h3>
         <form onSubmit={createTask}>
@@ -708,6 +709,8 @@ function App() {
         {s.status==="pending" && <div style={{display:"flex",gap:8,marginTop:12}}><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"approve")}>Approve & credit</button><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"reject")} style={{background:"#b42318"}}>Reject</button></div>}
       </div>)}</div>
 
+      </>}
+      {adminSection === "withdrawals" && <>
       <div className="balance" style={{ marginTop: "15px" }}>
         <p>PENDING WITHDRAWALS</p>
         <h1>{pendingCount}</h1>
@@ -808,6 +811,13 @@ function App() {
           >
             Reject and refund points
           </button>
+          </>}
+        </div>
+      ))}
+      </>}
+    </section>
+    );
+  };
           </>}
         </div>
       ))}
