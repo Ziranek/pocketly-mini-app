@@ -70,6 +70,105 @@ function App() {
 
   const notify = (text) => setMessage(text);
 
+  const taskRequest = async (action, extra = {}) => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) throw new Error("Telegram verification is unavailable. Reopen Pocketly.");
+    const response = await fetch("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: tg.initData, action, ...extra })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Task request failed.");
+    return result;
+  };
+
+  const loadTasks = async () => {
+    setTaskLoading(true);
+    try {
+      const result = await taskRequest("list");
+      setTasks(result.tasks || []);
+    } catch (error) {
+      console.error("Pocketly task loading error:", error);
+      notify(error.message || "Unable to load tasks.");
+    } finally {
+      setTaskLoading(false);
+    }
+  };
+
+  const loadTaskSubmissions = async () => {
+    setTaskLoading(true);
+    try {
+      const result = await taskRequest("admin-list");
+      setTaskSubmissions(result.submissions || []);
+    } catch (error) {
+      console.error("Pocketly submission loading error:", error);
+      notify(error.message || "Unable to load task submissions.");
+    } finally {
+      setTaskLoading(false);
+    }
+  };
+
+  const createTask = async (event) => {
+    event.preventDefault();
+    if (taskActionLoading) return;
+    setTaskActionLoading(true);
+    try {
+      await taskRequest("create", {
+        title: taskTitle,
+        platform: taskPlatform,
+        description: taskDescription,
+        taskUrl: taskUrl.trim(),
+        rewardPoints: taskReward,
+        taskLimit: taskLimit
+      });
+      setTaskTitle("");
+      setTaskDescription("");
+      setTaskUrl("");
+      setTaskReward("50");
+      setTaskLimit("0");
+      notify("Task published successfully.");
+      await loadTaskSubmissions();
+    } catch (error) {
+      console.error("Pocketly task creation error:", error);
+      notify(error.message || "Unable to publish task.");
+    } finally {
+      setTaskActionLoading(false);
+    }
+  };
+
+  const submitTaskProof = async (taskId) => {
+    if (taskActionLoading) return;
+    setTaskActionLoading(true);
+    try {
+      await taskRequest("submit", { taskId, proof: taskProofs[taskId] || "" });
+      setTaskProofs(previous => ({ ...previous, [taskId]: "" }));
+      notify("Proof submitted. Your task is waiting for admin review.");
+      await loadTasks();
+    } catch (error) {
+      console.error("Pocketly task submission error:", error);
+      notify(error.message || "Unable to submit task proof.");
+    } finally {
+      setTaskActionLoading(false);
+    }
+  };
+
+  const reviewTask = async (submissionId, decision) => {
+    if (taskActionLoading) return;
+    setTaskActionLoading(true);
+    try {
+      await taskRequest("review", { submissionId, decision });
+      notify(decision === "approve" ? "Task approved and points credited." : "Task submission rejected.");
+      await loadTaskSubmissions();
+      await refreshBalance();
+    } catch (error) {
+      console.error("Pocketly task review error:", error);
+      notify(error.message || "Unable to review task submission.");
+    } finally {
+      setTaskActionLoading(false);
+    }
+  };
+
   const refreshBalance = async () => {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) return null;
