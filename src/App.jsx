@@ -686,6 +686,46 @@ function App() {
   };
 
   const renderContent = () => {
+    if (tab === "Watch") {
+      return (
+        <section className="section watch-page">
+          <div className="watch-intro">
+            <span className="watch-kicker">POCKETLY REWARDS</span>
+            <h2>Turn a moment into points.</h2>
+            <p>Watch a sponsored advertisement. When the provider confirms a valued completion, your points are credited to your balance.</p>
+            <div className="watch-stats">
+              <div><small>Reward per verified ad</small><strong>+10 <em>PTS</em></strong></div>
+              <div><small>Daily earning limit</small><strong>20 <em>ADS</em></strong></div>
+            </div>
+          </div>
+
+          <div className="watch-action-card">
+            <div className="watch-orbit watch-orbit-one"></div>
+            <div className="watch-orbit watch-orbit-two"></div>
+            <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
+              onClick={watchAdvertisements} disabled={adLoading || connectionStatus !== "Verified and connected"}>
+              <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
+              <strong>{adLoading ? "Preparing ad…" : "Watch an ad"}</strong>
+              <small>{adLoading ? "Please keep this screen open" : "Earn 10 points after verification"}</small>
+            </button>
+            <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
+          </div>
+
+          <div className="watch-how">
+            <h3>How earning works</h3>
+            <div className="watch-step"><span>01</span><div><strong>Start an advertisement</strong><small>Tap the gold button to load an available sponsored ad.</small></div></div>
+            <div className="watch-step"><span>02</span><div><strong>Complete the ad</strong><small>Follow the ad provider's instructions until it finishes.</small></div></div>
+            <div className="watch-step"><span>03</span><div><strong>Get verified</strong><small>Pocketly checks the provider's reward event before adding points.</small></div></div>
+          </div>
+
+          <div className="watch-balance-row">
+            <div><small>Your current balance</small><strong>{points.toLocaleString()} PTS</strong></div>
+            <button onClick={refreshBalance}>Refresh balance</button>
+          </div>
+        </section>
+      );
+    }
+
     if (tab === "Activity") {
       const visibleActivity = activityFilter === "all"
         ? activityItems
