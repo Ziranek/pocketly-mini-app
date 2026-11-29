@@ -85,10 +85,10 @@ export default async function handler(req, res) {
     const referrals = (referralsResult.data || []).map(row => ({
       id: `referral-${row.referred_telegram_id}`,
       type: "referrals",
-      title: "Referral bonus",
-      points: 50,
+      title: "Referral joined",
+      points: 0,
       created_at: row.created_at,
-      statusLabel: "Qualified · Bonus recorded"
+      statusLabel: "Joined · Qualification in progress"
     }));
 
     const withdrawals = (withdrawalsResult.data || []).map(row => ({
