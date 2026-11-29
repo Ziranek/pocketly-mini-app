@@ -282,7 +282,9 @@ function App() {
 
   useEffect(() => {
     if (tab === "Admin" && isAdmin) loadAdminRequests();
-    if (tab === "Activity") loadActivity();\n    if (tab === "Tasks") loadTasks();\n    if (tab === "Admin" && isAdmin) loadTaskSubmissions();
+    if (tab === "Activity") loadActivity();
+    if (tab === "Tasks") loadTasks();
+    if (tab === "Admin" && isAdmin) loadTaskSubmissions();
   }, [tab, isAdmin]);
 
   const watchAdvertisements = async () => {
