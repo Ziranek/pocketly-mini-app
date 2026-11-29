@@ -299,8 +299,8 @@ function App() {
     setWalletLoading(true);
     try {
       const response = await fetch("/api/admin-wallet", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,search,telegramId}) });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load wallet overview.");
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error([result.error || "Wallet API request failed", result.diagnostic || `HTTP ${response.status}`].join(": "));
       setWalletOverview(result);
       if (telegramId) setSelectedWalletUser(result.users?.find(u=>String(u.telegram_id)===String(telegramId)) || selectedWalletUser);
     } catch(error) { notify(error.message || "Unable to load wallet overview."); }
