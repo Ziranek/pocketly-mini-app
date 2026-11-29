@@ -74,3 +74,62 @@ main{padding-left:clamp(14px,5vw,21px);padding-right:clamp(14px,5vw,21px)}
 footer{padding-left:max(5px,env(safe-area-inset-left));padding-right:max(5px,env(safe-area-inset-right));padding-bottom:calc(7px + env(safe-area-inset-bottom));min-height:calc(70px + env(safe-area-inset-bottom))}
 @media(max-width:380px){footer small{font-size:8px}footer .nav-icon{width:31px;height:26px}.activity{gap:11px;padding:12px}.activity-icon{width:42px;height:42px;min-width:42px}.activity-info strong{font-size:12px}.activity-info small{font-size:10px}}
 @media(min-width:520px){.app,footer{max-width:520px}}
+
+
+/* Chain Earn-inspired Pocketly visual refresh — preserve Pocketly functionality */
+:root{
+  --ink:#191713;--muted:#817969;--line:#eadfc9;--gold:#c99718;--gold2:#e4b83f;
+  --paper:#fbfaf7;--card:#fff;--soft:#f8f5ed;
+  font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--paper);
+}
+html,body{background:var(--paper);color:var(--ink)}
+.app{background:var(--paper);color:var(--ink);max-width:560px}
+.topbar{background:#fffdf9;border-bottom:1px solid var(--line);box-shadow:none}
+.logo{background:linear-gradient(145deg,#e9c45d,#b78208);color:#191713;box-shadow:0 6px 16px #b7820829}
+.logo:after{border-color:#fff8}
+.topbar h2{color:var(--ink)}
+.topbar small{color:var(--muted)}
+.avatar{background:#f7f2e6;border-color:#eadfc9;box-shadow:0 0 0 1px #eadfc9}
+main{padding-top:20px}
+.welcome{background:linear-gradient(135deg,#fff,#faf5e9);border:1px solid var(--line);border-radius:24px;box-shadow:none}
+.welcome:before{border-color:#d9c18a;box-shadow:0 0 0 18px #d9c18a16,0 0 0 38px #d9c18a0d}
+.welcome:after{background:#c99718;box-shadow:0 0 0 7px #c997181c,0 0 20px #c9971840}
+.welcome>p:first-child{color:#9a6e00;background:#faf5e9;border-color:#eadfc9}
+.welcome h1{color:var(--ink)}
+.welcome p:last-child{color:var(--muted)}
+.balance{background:radial-gradient(ellipse at 100% 0%,#ffffff24,transparent 38%),linear-gradient(135deg,#24211b,#11100d);border:1px solid #3a3326;border-radius:24px;box-shadow:0 15px 30px #1a160f20}
+.balance:before{border-color:#e4bd5d42;box-shadow:0 0 0 17px #e4bd5d0d,0 0 0 36px #e4bd5d08}
+.balance:after{border-color:#e4bd5d2b}
+.balance p,.balance small{color:#e8dcc0}
+.balance h1{color:#fff;font-variant-numeric:tabular-nums}
+.balance h1 span{color:#e7bd4c;background:#ffffff12;border-color:#e7bd4c45}
+.section h3{color:var(--ink)}
+.section>p{color:var(--muted)}
+.activity{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:none;color:var(--ink)}
+.activity-icon{background:#faf6ec;border:1px solid #eadfc9;box-shadow:none}
+.activity-icon svg{color:#a97905}
+.activity-info strong{color:var(--ink)}
+.activity-info small{color:var(--muted)}
+.activity>span{background:#faf4e5;color:#a97905}
+.action-button{background:linear-gradient(110deg,#e5bd48,#c38e12);color:#17140e;border:1px solid #d6a62d;border-radius:15px;box-shadow:0 7px 16px #c38e1226}
+.notice{background:#faf6ec;border:1px solid var(--line);box-shadow:none}
+.notice p{color:#635a49}
+.notice button{color:#9a6e00}
+input:focus{border-color:#d4aa42!important;box-shadow:0 0 0 4px #d4aa421c}
+input{background:#faf8f2!important;border-color:#eadfc9!important;color:var(--ink)!important}
+footer{background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 22px #1a160f0a;backdrop-filter:blur(18px)}
+footer button{color:#837966}
+footer button[style*="8b50"]{background:transparent;color:#a97905}
+footer button[style*="8b50"] .nav-icon{background:#fbf3df;color:#a97905;border:1px solid #ead8a7}
+footer .nav-icon svg{stroke-width:1.9}
+footer button[style*="8b50"] .nav-icon svg{stroke-width:2.25}
+@media(hover:hover){
+ .activity:hover{border-color:#d8c28f;box-shadow:0 8px 20px #241d0d0b;transform:translateY(-2px)}
+ .action-button:hover{filter:brightness(1.035)}
+ footer button:hover{background:#faf6ec}
+}
+@media(max-width:380px){
+ .welcome{padding:18px 15px 22px}
+ .balance{padding:22px 18px}
+ .activity{border-radius:17px}
+}
