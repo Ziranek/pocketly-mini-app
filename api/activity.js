@@ -85,10 +85,11 @@ export default async function handler(req, res) {
     const ads = (adsResult.data || []).map(row => {
       const status = String(row.status || "pending").toLowerCase();
       const credited = status === "credited";
+      const isTask = String(row.event_id || "").startsWith("task_");
       return {
-        id: `ad-${row.event_id}`,
-        type: "ads",
-        title: "Advertisement reward",
+        id: `reward-${row.event_id}`,
+        type: isTask ? "tasks" : "ads",
+        title: isTask ? "Task completion reward" : "Advertisement reward",
         points: credited ? (Number(row.points) || 0) : 0,
         created_at: row.created_at,
         statusLabel: credited ? "Credited" : status.replace(/_/g, " ")
