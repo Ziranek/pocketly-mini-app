@@ -316,3 +316,21 @@ footer button{min-width:0;max-width:none}
 .withdraw-history-date{display:block;margin-top:4px;color:#817969;font-size:9px}
 .withdraw-history-item>p{margin-top:9px;color:#817969;font-size:10px;line-height:1.5}
 @media(max-width:360px){.withdraw-balance-card{padding:18px 15px}.withdraw-form{padding:16px 13px}.withdraw-heading h2{font-size:27px}.withdraw-form input{font-size:12px}}
+
+
+/* Pocketly activity history */
+.activity-filter-row{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 12px;margin:12px 0 8px;scrollbar-width:none}
+.activity-filter-row::-webkit-scrollbar{display:none}
+.activity-filter{flex:0 0 auto;border:1px solid #e7e9df;background:#fff;color:#737c72;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:700}
+.activity-filter.active{background:#171914;color:#e8c77b;border-color:#171914}
+.activity-history-list{display:grid;gap:10px}
+.history-item{align-items:center;gap:11px;padding:14px 12px}
+.history-item .activity-info{min-width:0}
+.history-item .activity-info strong{display:block;font-size:13px}
+.history-item .activity-info small{display:block;margin-top:4px;color:#8a9187;font-size:10px;line-height:1.35}
+.history-item .history-status{text-transform:capitalize;color:#8b7650}
+.history-item> b{font-size:11px;white-space:nowrap}
+.history-positive{color:#087b50}
+.history-neutral{color:#a47b36}
+.activity-page .withdraw-heading h2{font-size:25px}
+@media(max-width:380px){.activity-filter{padding:9px 12px;font-size:11px}.history-item{padding:12px 9px;gap:8px}.history-item> b{font-size:10px}}
