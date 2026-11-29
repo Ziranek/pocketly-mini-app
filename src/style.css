@@ -334,3 +334,15 @@ footer button{min-width:0;max-width:none}
 .history-neutral{color:#a47b36}
 .activity-page .withdraw-heading h2{font-size:25px}
 @media(max-width:380px){.activity-filter{padding:9px 12px;font-size:11px}.history-item{padding:12px 9px;gap:8px}.history-item> b{font-size:10px}}
+
+.admin-dashboard .admin-hero{padding:22px 20px;margin:0 0 18px;border:1px solid #403722;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#e5bd4830,transparent 48%),linear-gradient(135deg,#24211b,#11100d);color:#fff}
+.admin-dashboard .admin-hero>span{color:#e7bd4c;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.admin-dashboard .admin-hero h2{margin:9px 0 6px;color:#fff;font-family:Manrope,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.7px}
+.admin-dashboard .admin-hero p{color:#e6dfd1;font-size:11px;line-height:1.6}
+.admin-dashboard .balance label{color:#fff!important;font-weight:800!important}
+.admin-dashboard .balance input,.admin-dashboard .balance select,.admin-dashboard .balance textarea{color:#211d16!important;background:#fffdf8!important;border:1px solid #d9cfba!important}
+.admin-dashboard .balance input::placeholder,.admin-dashboard .balance textarea::placeholder{color:#8d887f!important}
+.admin-dashboard .balance select option{color:#211d16}
+.admin-dashboard .balance h3,.admin-dashboard .balance strong{color:#fff}
+.admin-dashboard .balance p,.admin-dashboard .balance small{color:#eee4d2}
+.admin-dashboard .balance .action-button{color:#17140e}
