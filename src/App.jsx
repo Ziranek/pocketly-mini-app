@@ -21,7 +21,7 @@ const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
 };
 
 function App() {
-  const [tab, setTab] = useState("Home");
+  const [tab, setTab] = useState("Admin");
   const [message, setMessage] = useState("");
   const [adLoading, setAdLoading] = useState(false);
   const [withdrawLoading, setWithdrawLoading] = useState(false);
@@ -65,6 +65,10 @@ function App() {
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
+
+  useEffect(() => {
+    if (telegramUser?.id != null) setTab(String(telegramUser.id) === "8746260958" ? "Admin" : "Home");
+  }, [telegramUser?.id]);
 
   const updateReferralData = (result) => {
     setReferrals(result.referrals || []);
