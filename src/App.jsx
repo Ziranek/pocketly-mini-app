@@ -249,674 +249,83 @@ function App() {
       loadAdminRequests();
     }
     if (tab === "Withdraw") {
-      loadMyWithdrawals();
-    }
-  }, [tab, isAdmin]);
-
-  const watchAdvertisements = async () => {
-    if (adLoading) return;
-
-    if (connectionStatus !== "Verified and connected") {
-      notify("Please wait until your Telegram account is verified.");
-      return;
-    }
-
-    const showAd = window.show_12353520;
-
-    if (typeof showAd !== "function") {
-      notify("The advertisement service is unavailable. Please try again.");
-      return;
-    }
-
-    if (!telegramUser?.id) {
-      notify("Telegram user information is unavailable.");
-      return;
-    }
-
-    setAdLoading(true);
-    setMessage("Preparing your advertisement...");
-
-    try {
-      const startingPoints = points;
-      const ymid = `${telegramUser.id}_${crypto.randomUUID()}`;
-
-      const result = await showAd({
-        ymid,
-        requestVar: "home_watch_ad"
-      });
-
-      if (result?.reward_event_type !== "valued") {
-        notify("No paid reward was confirmed. No points were added.");
-        return;
-      }
-
-      notify("Ad completed. Waiting for your reward confirmation...");
-
-      let rewardReceived = false;
-
-      for (let attempt = 0; attempt < 12; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        const latestPoints = await refreshBalance();
-
-        if (
-          latestPoints !== null &&
-          latestPoints >= startingPoints + 10
-        ) {
-          rewardReceived = true;
-          break;
-        }
-      }
-
-      notify(
-        rewardReceived
-          ? "Success! Your 10-point reward has been added."
-          : "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
-      );
-    } catch (error) {
-      console.error("Pocketly ad error:", error);
-      notify("Advertisement unavailable. Please try again later.");
-    } finally {
-      setAdLoading(false);
-    }
-  };
-
-  const submitWithdrawal = async (event) => {
-    event.preventDefault();
-
-    if (withdrawLoading) return;
-
-    if (connectionStatus !== "Verified and connected") {
-      notify("Please wait until your account is verified.");
-      return;
-    }
-
-    const amount = Number(withdrawPoints);
-
-    if (!Number.isSafeInteger(amount) || amount < 2000) {
-      notify("The minimum withdrawal is 2,000 points.");
-      return;
-    }
-
-    if (amount > points) {
-      notify("You don't have enough points for this withdrawal.");
-      return;
-    }
-
-    if (
-      !bankName.trim() ||
-      !accountName.trim() ||
-      !/^\d{10}$/.test(accountNumber.trim())
-    ) {
-      notify("Enter a valid bank name, account name and 10-digit account number.");
-      return;
-    }
-
-    const tg = window.Telegram?.WebApp;
-
-    if (!tg?.initData) {
-      notify("Telegram verification is unavailable. Reopen Pocketly.");
-      return;
-    }
-
-    setWithdrawLoading(true);
-    setWithdrawalResult(null);
-    setMessage("Submitting your withdrawal request...");
-
-    try {
-      const response = await fetch("/api/withdraw", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          initData: tg.initData,
-          points: amount,
-          payoutMethod: "Bank Transfer",
-          payoutDetails:
-            `Bank: ${bankName.trim()}\n` +
-            `Account Name: ${accountName.trim()}\n` +
-            `Account Number: ${accountNumber.trim()}`
-        })
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || "Withdrawal request failed.");
-      }
-
-      setWithdrawalResult({
-        requestId: result.requestId,
-        status: result.status || "pending",
-        points: amount
-      });
-
-      setWithdrawPoints("2000");
-      setBankName("");
-      setAccountName("");
-      setAccountNumber("");
-
-      await refreshBalance();
-      notify("Your withdrawal request has been submitted successfully.");
-    } catch (error) {
-      console.error("Pocketly withdrawal error:", error);
-      notify(error.message || "Unable to submit your withdrawal request.");
-    } finally {
-      setWithdrawLoading(false);
-    }
-  };
-
-  const getInviteLink = () => {
-    if (!telegramUser?.id) return "";
-    return `https://t.me/Pocketlyearnbot?start=ref_${telegramUser.id}`;
-  };
-
-  const copyInviteLink = async () => {
-    const link = getInviteLink();
-
-    if (!link) {
-      notify("Your referral link is not ready yet.");
-      return;
-    }
-
-    let copied = false;
-
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(link);
-        copied = true;
-      }
-    } catch {
-      console.log("Clipboard API unavailable.");
-    }
-
-    if (!copied) {
-      const input = document.createElement("textarea");
-      input.value = link;
-      input.setAttribute("readonly", "");
-      input.style.position = "fixed";
-      input.style.left = "-9999px";
-      document.body.appendChild(input);
-      input.select();
-
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-
-      document.body.removeChild(input);
-    }
-
-    notify(
-      copied
-        ? "Referral link copied successfully!"
-        : "Copy this referral link manually: " + link
-    );
-  };
-
-  const inviteFriends = async () => {
-    const link = getInviteLink();
-
-    if (!link) {
-      notify("Your referral link is not ready yet.");
-      return;
-    }
-
-    const shareText =
-      "Join me on Pocketly! Complete rewarded ads and explore rewards.";
-
-    const shareUrl =
-      "https://t.me/share/url?url=" +
-      encodeURIComponent(link) +
-      "&text=" +
-      encodeURIComponent(shareText);
-
-    const tg = window.Telegram?.WebApp;
-
-    try {
-      if (tg?.openTelegramLink) {
-        tg.openTelegramLink(shareUrl);
-        return;
-      }
-
-      if (navigator.share) {
-        await navigator.share({
-          title: "Join Pocketly",
-          text: shareText,
-          url: link
-        });
-        return;
-      }
-
-      await copyInviteLink();
-    } catch (error) {
-      console.error("Pocketly sharing error:", error);
-      notify("Your referral link is: " + link);
-    }
-  };
-
-  const fullName = telegramUser
-    ? [telegramUser.first_name, telegramUser.last_name]
-        .filter(Boolean)
-        .join(" ")
-    : "";
-
-  const profileName = fullName || "Pocketly Member";
-  const profilePhoto = telegramUser?.photo_url;
-  const username = telegramUser?.username;
-  const telegramId = telegramUser?.id;
-  const language = telegramUser?.language_code;
-
-  const formLabel = {
-    display: "block",
-    fontSize: "13px",
-    fontWeight: 700,
-    color: "#192c22",
-    marginTop: "16px",
-    marginBottom: "8px"
-  };
-
-  const formInput = {
-    width: "100%",
-    boxSizing: "border-box",
-    padding: "14px",
-    border: "1px solid #dfe8e2",
-    borderRadius: "11px",
-    background: "#f9fbfa",
-    color: "#192c22",
-    fontSize: "14px",
-    outline: "none"
-  };
-
-  const ProfileRow = ({ icon, label, value }) => (
-    <div className="activity">
-      <div className="activity-icon"><PocketIcon name={icon} size={20} /></div>
-      <div className="activity-info">
-        <small>{label}</small>
-        <strong>{value || "Not available"}</strong>
-      </div>
-    </div>
-  );
-
-  const BalanceCard = ({ title }) => (
-    <div className="balance">
-      <p>{title}</p>
-      <h1>{points.toLocaleString()} <span>PTS</span></h1>
-      <small>Your verified rewards will appear here.</small>
-    </div>
-  );
-
-
-  const renderAdmin = () => {
-    const filteredRequests = adminFilter === "all"
-      ? adminRequests
-      : adminRequests.filter((request) => request.status === adminFilter);
-
-    const pendingCount = adminRequests.filter((request) => request.status === "pending").length;
-
-    return (
-    <section className="section">
-      <h3>Admin dashboard</h3>
-      <p>Review and manage Pocketly withdrawal requests.</p>
-
-      <div className="balance" style={{ marginTop: "15px" }}>
-        <p>PENDING WITHDRAWALS</p>
-        <h1>{pendingCount}</h1>
-        <small>{adminRequests.length} total requests</small>
-      </div>
-
-      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "15px" }}>
-        {["all", "pending", "approved", "rejected"].map((status) => (
-          <button
-            key={status}
-            onClick={() => setAdminFilter(status)}
-            style={{
-              border: "1px solid #dce8df",
-              borderRadius: "20px",
-              padding: "9px 13px",
-              background: adminFilter === status ? "#087b50" : "#ffffff",
-              color: adminFilter === status ? "#ffffff" : "#192c22",
-              textTransform: "capitalize"
-            }}
-          >
-            {status}
-          </button>
-        ))}
-      </div>
-
-      <button
-        className="action-button"
-        onClick={loadAdminRequests}
-        disabled={adminLoading}
-        style={{ marginTop: "15px" }}
-      >
-        {adminLoading ? "Refreshing..." : "Refresh requests"}
-      </button>
-
-      {adminLoading && <p>Loading withdrawal requests...</p>}
-
-      {!adminLoading && filteredRequests.length === 0 && (
-        <div className="notice" style={{ marginTop: "15px" }}>
-          <p>No {adminFilter === "all" ? "" : adminFilter + " "}withdrawal requests found.</p>
-        </div>
-      )}
-
-      {filteredRequests.map((request) => (
-        <div
-          key={request.id}
-          style={{
-            background: "#ffffff",
-            border: "1px solid #e9efeb",
-            borderRadius: "18px",
-            padding: "17px",
-            marginTop: "15px"
-          }}
-        >
-          <h3>Request #{request.id}</h3>
-          <p><strong>Telegram ID:</strong> {request.telegram_id}</p>
-          <p><strong>Points:</strong> {Number(request.points).toLocaleString()}</p>
-          <p><strong>Method:</strong> {request.payout_method}</p>
-          <p><strong>Bank details:</strong></p>
-
-          <pre style={{
-            whiteSpace: "pre-wrap",
-            overflowWrap: "anywhere",
-            background: "#f4f7f5",
-            padding: "12px",
-            borderRadius: "10px",
-            fontSize: "13px"
-          }}>
-            {request.payout_details}
-          </pre>
-
-          <small>
-            Submitted: {request.created_at
-              ? new Date(request.created_at).toLocaleString()
-              : "Unknown"}
-          </small>
-          <p style={{ marginTop: "8px" }}>
-            <strong>Status:</strong> <span style={{ textTransform: "capitalize" }}>{request.status}</span>
-          </p>
-
-          {request.status === "pending" && <>
-          <button
-            className="action-button"
-            disabled={adminActionLoading}
-            onClick={() => processAdminRequest(request.id, "approve")}
-            style={{ marginTop: "15px" }}
-          >
-            Confirm payment sent
-          </button>
-
-          <button
-            className="action-button"
-            disabled={adminActionLoading}
-            onClick={() => processAdminRequest(request.id, "reject")}
-            style={{
-              marginTop: "10px",
-              background: "#b42318"
-            }}
-          >
-            Reject and refund points
-          </button>
-          </>}
-        </div>
-      ))}
-    </section>
-    );
-  };
-
-  const renderContent = () => {
-    if (tab === "Watch") {
+      const progress = Math.min((points / 2000) * 100, 100);
       return (
-        <section className="section watch-page">
-          <div className="watch-intro">
-            <span className="watch-kicker">POCKETLY REWARDS</span>
-            <h2>Turn a moment into points.</h2>
-            <p>Watch a sponsored advertisement. When the provider confirms a valued completion, your points are credited to your balance.</p>
-            <div className="watch-stats">
-              <div><small>Reward per verified ad</small><strong>+10 <em>PTS</em></strong></div>
-              <div><small>Daily earning limit</small><strong>20 <em>ADS</em></strong></div>
-            </div>
+        <section className="section withdraw-page">
+          <div className="withdraw-heading">
+            <span className="watch-kicker">POCKETLY CASHOUT</span>
+            <h2>Withdraw with confidence.</h2>
+            <p>Request a bank transfer using your verified Pocketly points.</p>
           </div>
 
-          <div className="watch-action-card">
-            <div className="watch-orbit watch-orbit-one"></div>
-            <div className="watch-orbit watch-orbit-two"></div>
-            <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
-              onClick={watchAdvertisements} disabled={adLoading || connectionStatus !== "Verified and connected"}>
-              <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
-              <strong>{adLoading ? "Preparing ad…" : "Watch an ad"}</strong>
-              <small>{adLoading ? "Please keep this screen open" : "Earn 10 points after verification"}</small>
-            </button>
-            <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
-          </div>
-
-          <div className="watch-how">
-            <h3>How earning works</h3>
-            <div className="watch-step"><span>01</span><div><strong>Start an advertisement</strong><small>Tap the gold button to load an available sponsored ad.</small></div></div>
-            <div className="watch-step"><span>02</span><div><strong>Complete the ad</strong><small>Follow the ad provider's instructions until it finishes.</small></div></div>
-            <div className="watch-step"><span>03</span><div><strong>Get verified</strong><small>Pocketly checks the provider's reward event before adding points.</small></div></div>
-          </div>
-
-          <div className="watch-balance-row">
-            <div><small>Your current balance</small><strong>{points.toLocaleString()} PTS</strong></div>
-            <button onClick={refreshBalance}>Refresh balance</button>
-          </div>
-        </section>
-      );
-    }
-
-    if (tab === "Admin") {
-      return isAdmin ? renderAdmin() : null;
-    }
-
-    if (tab === "Rewards") {
-      const referralPoints = qualifiedReferrals * 50;
-      const withdrawalTarget = 2000;
-      const withdrawalProgress = Math.min((points / withdrawalTarget) * 100, 100);
-      return (
-        <section className="section rewards-page">
-          <div className="rewards-heading">
-            <span className="watch-kicker">POCKETLY REWARDS</span>
-            <h2>Your points, your progress.</h2>
-            <p>Keep track of your available points and the referral bonuses you've unlocked.</p>
-          </div>
-
-          <div className="rewards-total-card">
-            <small>AVAILABLE POINTS</small>
+          <div className="withdraw-balance-card">
+            <small>AVAILABLE BALANCE</small>
             <strong>{points.toLocaleString()} <em>PTS</em></strong>
-            <span>Verified rewards are added to your balance.</span>
-            <button onClick={refreshBalance}>Refresh balance</button>
-          </div>
-
-          <div className="rewards-metrics">
-            <div><small>Referral bonuses</small><strong>{referralPoints.toLocaleString()} <em>PTS</em></strong></div>
-            <div><small>Qualified invites</small><strong>{qualifiedReferrals} <em>/ {referralCount}</em></strong></div>
-          </div>
-
-          <div className="rewards-progress-card">
-            <div className="rewards-progress-title">
-              <div><small>WITHDRAWAL MILESTONE</small><strong>2,000 points</strong></div>
-              <b>{Math.round(withdrawalProgress)}%</b>
+            <div className="withdraw-minimum">
+              <div><span>Minimum cashout</span><b>2,000 PTS</b></div>
+              <div className="rewards-progress-track"><span style={{width: `${progress}%`}} /></div>
+              <small>{Math.max(0, 2000-points).toLocaleString()} points remaining to reach the minimum</small>
             </div>
-            <div className="rewards-progress-track"><span style={{width: `${withdrawalProgress}%`}} /></div>
-            <p>{Math.max(0, withdrawalTarget - points).toLocaleString()} more points to reach the minimum withdrawal amount.</p>
-            <button onClick={() => setTab("Withdraw")}>View withdrawal options <span>→</span></button>
           </div>
 
-          <div className="rewards-referrals">
-            <div className="rewards-section-title"><h3>Referral rewards</h3><span>{qualifiedReferrals} qualified</span></div>
-            <p>Earn 50 points when an invited friend completes 20 valued advertisements.</p>
-            {referrals.length === 0 ? (
-              <div className="rewards-empty">No referral rewards yet. Invite friends to start earning bonuses.</div>
-            ) : referrals.map(person => {
-              const progress = Math.min((Number(person.ads_completed) || 0) / 20 * 100, 100);
-              return (
-                <div className="rewards-referral-row" key={person.telegram_id}>
-                  <div className="rewards-referral-top">
-                    <strong>{person.name}</strong>
-                    <b className={person.qualified ? "is-qualified" : ""}>{person.qualified ? "+50 PTS" : `${person.ads_completed || 0}/20 ads`}</b>
-                  </div>
-                  <div className="rewards-progress-track"><span style={{width: `${progress}%`}} /></div>
-                  <small>{person.qualified ? "Bonus unlocked" : "Progress towards your 50-point bonus"}</small>
-                </div>
-              );
-            })}
-            <button className="rewards-invite-button" onClick={inviteFriends}>Invite friends <span>→</span></button>
-          </div>
-
-          <div className="rewards-note">
-            <PocketIcon name="shield" size={18}/>
-            <p>Only provider-confirmed valued ad completions and qualified referral bonuses count as rewards. Your balance is the official amount available in Pocketly.</p>
-          </div>
-          <button className="action-button" onClick={() => setTab("Watch")}>Earn more points</button>
-        </section>
-      );
-    }
-
-    if (tab === "Withdraw") {
-      return (
-        <section className="section">
-          <h3>Withdraw your points</h3>
-          <p>Submit a withdrawal request using your bank account details.</p>
-          <BalanceCard title="AVAILABLE BALANCE" />
-
-          <div className="notice" style={{ marginTop: "15px" }}>
-            <p>
-              Minimum withdrawal: 2,000 points. Requests are reviewed
-              manually and may take 24–72 hours to process.
-            </p>
+          <div className="withdraw-info-strip">
+            <PocketIcon name="shield" size={19}/>
+            <p>Requests are reviewed manually. Processing usually takes 24–72 hours.</p>
           </div>
 
           {withdrawalResult && (
-            <div className="balance" style={{ marginTop: "16px" }}>
-              <p>WITHDRAWAL REQUEST SUBMITTED</p>
-              <h2 style={{ color: "#087b50" }}>
-                {withdrawalResult.points.toLocaleString()} PTS
-              </h2>
-              <small>Request ID: {withdrawalResult.requestId}</small>
-              <p style={{ marginTop: "10px" }}>
-                Status: <strong>Pending review</strong>
-              </p>
+            <div className="withdraw-success">
+              <div className="withdraw-success-icon">✓</div>
+              <div><strong>Request submitted</strong><small>{withdrawalResult.points.toLocaleString()} points · Request #{withdrawalResult.requestId}</small><span>Pending review</span></div>
             </div>
           )}
 
-          <form
-            onSubmit={submitWithdrawal}
-            style={{
-              background: "#ffffff",
-              border: "1px solid #e9efeb",
-              borderRadius: "18px",
-              padding: "18px",
-              marginTop: "18px"
-            }}
-          >
-            <label style={formLabel}>Points to withdraw</label>
-            <input
-              type="number"
-              min="2000"
-              step="1"
-              value={withdrawPoints}
-              onChange={(e) => setWithdrawPoints(e.target.value)}
-              placeholder="Enter points"
-              required
-              style={formInput}
-            />
+          <form className="withdraw-form" onSubmit={submitWithdrawal}>
+            <div className="withdraw-form-heading"><h3>Withdrawal details</h3><small>Bank transfer</small></div>
 
-            <label style={formLabel}>Payout method</label>
-            <input value="Bank Transfer" disabled style={formInput} />
+            <label>Points to withdraw</label>
+            <input type="number" min="2000" max={points} step="1" value={withdrawPoints}
+              onChange={(e) => setWithdrawPoints(e.target.value)} placeholder="Enter points" required />
+            <div className="withdraw-quick-amounts">
+              <button type="button" onClick={() => setWithdrawPoints("2000")}>2,000</button>
+              <button type="button" onClick={() => setWithdrawPoints(String(points))} disabled={points < 2000}>Max balance</button>
+            </div>
 
-            <label style={formLabel}>Bank name</label>
-            <input
-              type="text"
-              value={bankName}
-              onChange={(e) => setBankName(e.target.value)}
-              placeholder="Enter your bank name"
-              maxLength="100"
-              required
-              style={formInput}
-            />
+            <label>Payout method</label>
+            <div className="withdraw-method"><span className="withdraw-method-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>Bank transfer</strong><small>Nigerian bank account</small></span><b>Selected</b></div>
 
-            <label style={formLabel}>Account name</label>
-            <input
-              type="text"
-              value={accountName}
-              onChange={(e) => setAccountName(e.target.value)}
-              placeholder="Name on your bank account"
-              maxLength="150"
-              required
-              style={formInput}
-            />
+            <label>Bank name</label>
+            <input type="text" value={bankName} onChange={(e) => setBankName(e.target.value)}
+              placeholder="e.g. Access Bank" maxLength="100" autoComplete="off" required />
 
-            <label style={formLabel}>Account number</label>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={accountNumber}
-              onChange={(e) =>
-                setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
-              }
-              placeholder="10-digit account number"
-              maxLength="10"
-              required
-              style={formInput}
-            />
+            <label>Account name</label>
+            <input type="text" value={accountName} onChange={(e) => setAccountName(e.target.value)}
+              placeholder="Name on your bank account" maxLength="150" autoComplete="name" required />
 
-            <button
-              type="submit"
-              className="action-button"
-              disabled={withdrawLoading}
-              style={{
-                marginTop: "20px",
-                opacity: withdrawLoading ? 0.6 : 1
-              }}
-            >
-              {withdrawLoading
-                ? "Submitting request..."
-                : "Submit withdrawal request"}
+            <label>Account number</label>
+            <input type="text" inputMode="numeric" value={accountNumber}
+              onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0,10))}
+              placeholder="10-digit account number" maxLength="10" autoComplete="off" required />
+
+            <button type="submit" className="action-button withdraw-submit" disabled={withdrawLoading || points < 2000}>
+              {withdrawLoading ? "Submitting request..." : points < 2000 ? "Minimum 2,000 points required" : "Submit withdrawal request"}
             </button>
+            <small className="withdraw-secure-note"><PocketIcon name="shield" size={14}/> Check your bank details carefully before submitting.</small>
           </form>
 
-          <p style={{ fontSize: "12px", color: "#87958c", marginTop: "15px" }}>
-            Please check your bank details carefully. Your points will
-            be deducted when your request is successfully submitted.
-          </p>
-
-          <div style={{ marginTop: "26px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3>Withdrawal history</h3>
-              <button onClick={loadMyWithdrawals} disabled={myWithdrawalsLoading}>
-                {myWithdrawalsLoading ? "Loading..." : "Refresh"}
-              </button>
+          <div className="withdraw-history">
+            <div className="withdraw-history-heading"><div><h3>Withdrawal history</h3><small>Track your previous requests</small></div>
+              <button onClick={loadMyWithdrawals} disabled={myWithdrawalsLoading}>{myWithdrawalsLoading ? "Loading…" : "Refresh"}</button>
             </div>
-            {myWithdrawalsLoading && <p>Loading your requests...</p>}
-            {!myWithdrawalsLoading && myWithdrawals.length === 0 && (
-              <div className="notice" style={{ marginTop: "12px" }}>
-                <p>You haven't made any withdrawal requests yet.</p>
-              </div>
-            )}
+            {myWithdrawalsLoading && <div className="rewards-empty">Loading your requests…</div>}
+            {!myWithdrawalsLoading && myWithdrawals.length === 0 && <div className="rewards-empty">You haven't made any withdrawal requests yet.</div>}
             {myWithdrawals.map((request) => (
-              <div key={request.id} style={{
-                background: "#ffffff", border: "1px solid #e9efeb",
-                borderRadius: "16px", padding: "15px", marginTop: "12px"
-              }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: "10px" }}>
-                  <strong>Request #{request.id}</strong>
-                  <strong style={{ textTransform: "capitalize", color:
-                    request.status === "approved" ? "#087b50" :
-                    request.status === "rejected" ? "#b42318" : "#9a6700"
-                  }}>{request.status}</strong>
-                </div>
-                <p style={{ marginTop: "8px" }}>{Number(request.points).toLocaleString()} points</p>
-                <small>{request.created_at ? new Date(request.created_at).toLocaleString() : "Date unavailable"}</small>
-                {request.status === "rejected" && (
-                  <p style={{ color: "#087b50", marginTop: "8px" }}>
-                    Your request was rejected and your points have been refunded.
-                  </p>
-                )}
-                {request.status === "pending" && (
-                  <p style={{ color: "#87958c", marginTop: "8px" }}>Awaiting review.</p>
-                )}
+              <div className="withdraw-history-item" key={request.id}>
+                <div className="withdraw-history-top"><strong>Request #{request.id}</strong><span className={`withdraw-status status-${request.status}`}>{request.status}</span></div>
+                <strong className="withdraw-history-amount">{Number(request.points).toLocaleString()} <small>PTS</small></strong>
+                <small className="withdraw-history-date">{request.created_at ? new Date(request.created_at).toLocaleString() : "Date unavailable"}</small>
+                {request.status === "rejected" && <p>Your request was rejected and your points have been refunded.</p>}
+                {request.status === "pending" && <p>Awaiting review. Processing usually takes 24–72 hours.</p>}
               </div>
             ))}
           </div>
