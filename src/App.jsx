@@ -1,6 +1,25 @@
 
 import React, { useState, useEffect } from "react";
 
+
+const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round" };
+  const paths = {
+    home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></>,
+    gift: <><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18"/><path d="M12 9H7.5a2.5 2.5 0 1 1 2.5-2.5V9Zm0 0h4.5A2.5 2.5 0 1 0 14 6.5V9Z"/></>,
+    wallet: <><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18"/><path d="M16 14h.01"/></>,
+    users: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,
+    user: <><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
+    settings: <><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></>,
+    play: <><path d="m8 5 11 7-11 7V5Z"/></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>,
+    id: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16c.8-2 5.2-2 6 0m3-5h3m-3 3h3"/></>,
+    globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></>,
+    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...common}>{paths[name] || paths.home}</svg>;
+};
+
 function App() {
   const [tab, setTab] = useState("Home");
   const [message, setMessage] = useState("");
@@ -510,7 +529,7 @@ function App() {
 
   const ProfileRow = ({ icon, label, value }) => (
     <div className="activity">
-      <div className="activity-icon">{icon}</div>
+      <div className="activity-icon"><PocketIcon name={icon} size={20} /></div>
       <div className="activity-info">
         <small>{label}</small>
         <strong>{value || "Not available"}</strong>
@@ -906,7 +925,7 @@ function App() {
                   key={person.telegram_id}
                   style={{ marginBottom: "10px" }}
                 >
-                  <div className="activity-icon">👤</div>
+                  <div className="activity-icon"><PocketIcon name="user" size={21} /></div>
                   <div className="activity-info">
                     <strong>{person.name}</strong>
                     <small>
@@ -1027,11 +1046,11 @@ function App() {
             Account information
           </h3>
 
-          <ProfileRow icon="👤" label="Full name" value={fullName} />
-          <ProfileRow icon="✉️" label="Username" value={username ? `@${username}` : null} />
-          <ProfileRow icon="🆔" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
-          <ProfileRow icon="🌍" label="Language" value={language ? language.toUpperCase() : null} />
-          <ProfileRow icon="🔐" label="Verification" value={connectionStatus} />
+          <ProfileRow icon="user" label="Full name" value={fullName} />
+          <ProfileRow icon="mail" label="Username" value={username ? `@${username}` : null} />
+          <ProfileRow icon="id" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
+          <ProfileRow icon="globe" label="Language" value={language ? language.toUpperCase() : null} />
+          <ProfileRow icon="shield" label="Verification" value={connectionStatus} />
 
           <div className="notice" style={{ marginTop: "20px" }}>
             <p>
@@ -1066,7 +1085,7 @@ function App() {
             onClick={watchAdvertisements}
             disabled={adLoading}
           >
-            <div className="activity-icon">▶️</div>
+            <div className="activity-icon"><PocketIcon name="play" size={21} /></div>
             <div className="activity-info">
               <strong>
                 {adLoading ? "Loading advertisement..." : "Watch advertisements"}
@@ -1077,7 +1096,7 @@ function App() {
           </button>
 
           <button className="activity" onClick={() => setTab("Rewards")}>
-            <div className="activity-icon">🎁</div>
+            <div className="activity-icon"><PocketIcon name="gift" size={21} /></div>
             <div className="activity-info">
               <strong>My rewards</strong>
               <small>Explore your rewards and points.</small>
@@ -1086,7 +1105,7 @@ function App() {
           </button>
 
           <button className="activity" onClick={() => setTab("Invite")}>
-            <div className="activity-icon">👥</div>
+            <div className="activity-icon"><PocketIcon name="users" size={21} /></div>
             <div className="activity-info">
               <strong>Invite friends</strong>
               <small>Share your personal Pocketly referral link.</small>
@@ -1095,7 +1114,7 @@ function App() {
           </button>
 
           <button className="activity" onClick={() => setTab("Withdraw")}>
-            <div className="activity-icon">🏦</div>
+            <div className="activity-icon"><PocketIcon name="wallet" size={21} /></div>
             <div className="activity-info">
               <strong>Withdraw points</strong>
               <small>Request a bank transfer.</small>
@@ -1108,12 +1127,12 @@ function App() {
   };
 
   const navigation = [
-    { name: "Home", icon: "⌂" },
-    { name: "Rewards", icon: "🎁" },
-    { name: "Withdraw", icon: "🏦" },
-    { name: "Invite", icon: "♧" },
-    { name: "Profile", icon: "👤" },
-    ...(isAdmin ? [{ name: "Admin", icon: "⚙️" }] : [])
+    { name: "Home", icon: "home" },
+    { name: "Rewards", icon: "gift" },
+    { name: "Withdraw", icon: "wallet" },
+    { name: "Invite", icon: "users" },
+    { name: "Profile", icon: "user" },
+    ...(isAdmin ? [{ name: "Admin", icon: "settings" }] : [])
   ];
 
   return (
@@ -1178,7 +1197,7 @@ function App() {
               background: "transparent"
             }}
           >
-            <span>{item.icon}</span>
+            <span className="nav-icon"><PocketIcon name={item.icon} size={20} /></span>
             <small>{item.name}</small>
           </button>
         ))}
