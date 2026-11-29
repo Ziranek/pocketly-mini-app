@@ -700,9 +700,8 @@ function App() {
     const pendingCount = adminRequests.filter((request) => request.status === "pending").length;
 
     return (
-    <section className="section">
-      <h3>Admin dashboard</h3>
-      <p>Manage Pocketly tasks and withdrawal requests separately.</p>
+    <section className="section admin-dashboard">
+      <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
       <div className="admin-tabs">{[["overview","Overview"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
       {adminSection === "overview" && <div className="admin-grid"><div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div><div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div><div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div></div>}
       {adminSection === "tasks" && <>
