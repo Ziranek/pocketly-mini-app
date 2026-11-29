@@ -52,7 +52,6 @@ export default async function handler(req, res) {
       supabase.from("reward_events")
         .select("event_id, points, status, created_at")
         .eq("telegram_id", user.id)
-        .eq("status", "credited")
         .order("created_at", { ascending: false })
         .limit(100),
       supabase.from("referrals")
@@ -73,14 +72,18 @@ export default async function handler(req, res) {
       return res.status(500).json({ success: false, error: "Unable to retrieve your activity" });
     }
 
-    const ads = (adsResult.data || []).map(row => ({
-      id: `ad-${row.event_id}`,
-      type: "ads",
-      title: "Advertisement reward",
-      points: Number(row.points) || 0,
-      created_at: row.created_at,
-      statusLabel: "Credited"
-    }));
+    const ads = (adsResult.data || []).map(row => {
+      const status = String(row.status || "pending").toLowerCase();
+      const credited = status === "credited";
+      return {
+        id: `ad-${row.event_id}`,
+        type: "ads",
+        title: "Advertisement reward",
+        points: credited ? (Number(row.points) || 0) : 0,
+        created_at: row.created_at,
+        statusLabel: credited ? "Credited" : status.replace(/_/g, " ")
+      };
+    });
 
     const referrals = (referralsResult.data || []).map(row => ({
       id: `referral-${row.referred_telegram_id}`,
