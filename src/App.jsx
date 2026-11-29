@@ -1321,16 +1321,23 @@ function App() {
     );
   };
 
-  const navigation = [
-    { name: "Home", icon: "home" },
-    { name: "Watch", icon: "play" },
-    { name: "Tasks", icon: "gift" },
-    { name: "Activity", icon: "mail" },
-    { name: "Withdraw", icon: "wallet" },
-    { name: "Invite", icon: "users" },
-    { name: "Profile", icon: "user" },
-    ...(isAdmin ? [{ name: "Admin", icon: "settings" }] : [])
-  ];
+  const navigation = isAdmin
+    ? [
+        { name: "Home", icon: "home" },
+        { name: "Watch", icon: "play" },
+        { name: "Invite", icon: "users" },
+        { name: "Profile", icon: "user" },
+        { name: "Admin", icon: "settings" }
+      ]
+    : [
+        { name: "Home", icon: "home" },
+        { name: "Watch", icon: "play" },
+        { name: "Tasks", icon: "gift" },
+        { name: "Activity", icon: "mail" },
+        { name: "Withdraw", icon: "wallet" },
+        { name: "Invite", icon: "users" },
+        { name: "Profile", icon: "user" }
+      ];
 
   return (
     <div className="app">
