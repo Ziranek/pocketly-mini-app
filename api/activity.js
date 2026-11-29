@@ -62,7 +62,7 @@ export default async function handler(req, res) {
         id: `wallet-${row.id}`, type, title,
         points: Number(row.points) || 0,
         created_at: row.created_at,
-        statusLabel: status ? status.replace(/_/g, " ") : "Completed"
+        statusLabel: row.transaction_type === "withdrawal_refund" ? "Refunded" : (status ? status.replace(/_/g, " ") : "Completed")
       };
     });
 
