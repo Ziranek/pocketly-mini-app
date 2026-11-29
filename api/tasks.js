@@ -23,7 +23,7 @@ export default async function handler(req,res) {
     const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
     const {action}=req.body||{};
     if(action==="list"){
-      const {data,error}=await db.from("tasks").select("id,title,platform,description,task_url,reward_points,task_limit,created_at").eq("is_active",true).order("created_at",{ascending:false});
+      const {data,error}=await db.from("tasks").select("id,title,platform,description,task_url,reward_points,task_limit,created_at").eq("is_active",true).eq("is_archived",false).order("created_at",{ascending:false});
       if(error) throw error;
       const {data:mine,error:e}=await db.from("task_submissions").select("task_id,status").eq("telegram_id",user.id);
       if(e) throw e;
@@ -80,6 +80,17 @@ export default async function handler(req,res) {
       if(!admin)return res.status(403).json({error:"Admin access required"});
       const id=Number(req.body?.taskId);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid task."});
       const {data,error}=await db.from("tasks").update({is_active:false}).eq("id",id).select("id").single();if(error)throw error;
+      return res.status(200).json({success:true,task:data});
+    }
+    if(action==="archive" || action==="unarchive"){
+      if(!admin)return res.status(403).json({error:"Admin access required"});
+      const id=Number(req.body?.taskId);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid task."});
+      const {data:task,error:taskError}=await db.from("tasks").select("id,is_active,is_archived").eq("id",id).maybeSingle();
+      if(taskError)throw taskError;
+      if(!task)return res.status(404).json({error:"Task not found."});
+      if(action==="archive" && task.is_active)return res.status(409).json({error:"Deactivate this task before archiving it."});
+      const {data,error}=await db.from("tasks").update({is_archived:action==="archive"}).eq("id",id).select("id,is_archived").single();
+      if(error)throw error;
       return res.status(200).json({success:true,task:data});
     }
     if(action==="permanent-delete"){
