@@ -47,6 +47,18 @@ function App() {
   const [activityFilter, setActivityFilter] = useState("all");
   const [adminLoading, setAdminLoading] = useState(false);
   const [adminActionLoading, setAdminActionLoading] = useState(false);
+  const [tasks, setTasks] = useState([]);
+  const [taskSubmissions, setTaskSubmissions] = useState([]);
+  const [taskLoading, setTaskLoading] = useState(false);
+  const [taskActionLoading, setTaskActionLoading] = useState(false);
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskPlatform, setTaskPlatform] = useState("Instagram");
+  const [taskDescription, setTaskDescription] = useState("");
+  const [taskUrl, setTaskUrl] = useState("");
+  const [taskReward, setTaskReward] = useState("50");
+  const [taskLimit, setTaskLimit] = useState("0");
+  const [taskProofs, setTaskProofs] = useState({});
+
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
@@ -270,7 +282,7 @@ function App() {
 
   useEffect(() => {
     if (tab === "Admin" && isAdmin) loadAdminRequests();
-    if (tab === "Activity") loadActivity();
+    if (tab === "Activity") loadActivity();\n    if (tab === "Rewards") loadTasks();\n    if (tab === "Admin" && isAdmin) loadTaskSubmissions();
   }, [tab, isAdmin]);
 
   const watchAdvertisements = async () => {
@@ -577,6 +589,23 @@ function App() {
     <section className="section">
       <h3>Admin dashboard</h3>
       <p>Review and manage Pocketly withdrawal requests.</p>
+      <div className="balance" style={{marginTop:18}}>
+        <h3>Publish a social task</h3>
+        <form onSubmit={createTask}>
+          <label style={formLabel}>Task title</label><input style={formInput} value={taskTitle} onChange={e=>setTaskTitle(e.target.value)} placeholder="e.g. Follow our Instagram page" required maxLength="120"/>
+          <label style={formLabel}>Platform</label><select style={formInput} value={taskPlatform} onChange={e=>setTaskPlatform(e.target.value)}><option>Instagram</option><option>X (Twitter)</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Telegram</option><option>Other</option></select>
+          <label style={formLabel}>Instructions</label><textarea style={{...formInput,minHeight:90}} value={taskDescription} onChange={e=>setTaskDescription(e.target.value)} placeholder="Explain exactly what members must do." required maxLength="2000"/>
+          <label style={formLabel}>Task URL (optional)</label><input style={formInput} type="url" value={taskUrl} onChange={e=>setTaskUrl(e.target.value)} placeholder="https://..."/>
+          <label style={formLabel}>Reward points</label><input style={formInput} type="number" min="1" max="100000" step="1" value={taskReward} onChange={e=>setTaskReward(e.target.value)} required/>
+          <label style={formLabel}>Submission limit (0 = unlimited)</label><input style={formInput} type="number" min="0" step="1" value={taskLimit} onChange={e=>setTaskLimit(e.target.value)} required/>
+          <button className="action-button" type="submit" disabled={taskActionLoading} style={{marginTop:16}}>{taskActionLoading ? "Publishing…" : "Publish task"}</button>
+        </form>
+      </div>
+      <div style={{marginTop:22}}><h3>Task submissions</h3><button className="action-button" onClick={loadTaskSubmissions} disabled={taskLoading} style={{marginTop:10}}>Refresh submissions</button>
+      {taskSubmissions.length===0 ? <div className="notice"><p>No task submissions yet.</p></div> : taskSubmissions.map(s=><div className="balance" key={s.id} style={{marginTop:12}}>
+        <strong>{s.tasks?.title || "Task"} · {s.tasks?.platform || ""}</strong><p>Member Telegram ID: {s.telegram_id}</p><p>Proof: <span style={{overflowWrap:"anywhere"}}>{s.proof}</span></p><small>{new Date(s.created_at).toLocaleString()} · {s.status}</small>
+        {s.status==="pending" && <div style={{display:"flex",gap:8,marginTop:12}}><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"approve")}>Approve & credit</button><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"reject")} style={{background:"#b42318"}}>Reject</button></div>}
+      </div>)}</div>
 
       <div className="balance" style={{ marginTop: "15px" }}>
         <p>PENDING WITHDRAWALS</p>
@@ -693,47 +722,30 @@ function App() {
     }
 
     if (tab === "Rewards") {
-      const progress = Math.min((points / 2000) * 100, 100);
       return (
         <section className="section rewards-page">
           <div className="withdraw-heading">
-            <span className="watch-kicker">YOUR POCKETLY BENEFITS</span>
-            <h2>Your rewards</h2>
-            <p>Track your points and referral progress in one place.</p>
+            <span className="watch-kicker">POCKETLY TASK MARKETPLACE</span>
+            <h2>Complete tasks. Earn points.</h2>
+            <p>Choose a social task, follow the instructions and submit proof for review.</p>
           </div>
-          <div className="withdraw-balance-card">
-            <small>AVAILABLE POINTS</small>
-            <strong>{points.toLocaleString()} <em>PTS</em></strong>
-            <div className="withdraw-minimum">
-              <div><span>Withdrawal target</span><b>2,000 PTS</b></div>
-              <div className="rewards-progress-track"><span style={{width: `${progress}%`}} /></div>
-              <small>{Math.max(0, 2000 - points).toLocaleString()} points remaining to reach the minimum</small>
-            </div>
-          </div>
-          <div className="rewards-stats-grid">
-            <div className="balance"><p>TOTAL REFERRALS</p><h1>{referralCount}</h1></div>
-            <div className="balance"><p>QUALIFIED</p><h1>{qualifiedReferrals}</h1></div>
-          </div>
-          <div className="balance" style={{marginTop: "12px"}}>
-            <p>REFERRAL POINTS EARNED</p>
-            <h1>{(qualifiedReferrals * 50).toLocaleString()} <span>PTS</span></h1>
-            <small>50 points for each friend who completes 20 valued ads.</small>
-          </div>
-          <h3 style={{marginTop: "24px"}}>Referral progress</h3>
-          {referrals.length === 0 ? (
-            <div className="notice"><p>No referrals yet. Invite friends to start earning referral rewards.</p></div>
-          ) : referrals.map(person => (
-            <div className="activity" key={person.telegram_id} style={{marginTop: "10px"}}>
-              <div className="activity-icon"><PocketIcon name="user" size={20}/></div>
-              <div className="activity-info">
-                <strong>{person.name}</strong>
-                <small>{person.ads_completed} of 20 valued ads completed</small>
-                <div className="rewards-progress-track"><span style={{width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`}} /></div>
-                <small>{person.qualified ? "Qualified · 50 points earned" : "In progress"}</small>
+          <div className="withdraw-balance-card"><small>YOUR POINT BALANCE</small><strong>{points.toLocaleString()} <em>PTS</em></strong></div>
+          {taskLoading ? <div className="notice"><p>Loading available tasks…</p></div> : tasks.length === 0 ? <div className="notice"><p>No tasks are available right now. Check back soon.</p></div> : tasks.map(task => (
+            <div className="balance" key={task.id} style={{marginTop:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center"}}>
+                <span className="watch-kicker">{task.platform}</span><strong style={{color:"#087b50"}}>+{Number(task.reward_points).toLocaleString()} PTS</strong>
               </div>
+              <h3 style={{marginTop:10}}>{task.title}</h3>
+              <p>{task.description}</p>
+              {task.task_url && <a href={task.task_url} target="_blank" rel="noreferrer" style={{color:"#087b50",fontWeight:700,display:"inline-block",marginTop:8}}>Open task link ↗</a>}
+              {task.my_status ? <div className="notice" style={{marginTop:12}}><p>Status: <strong style={{textTransform:"capitalize"}}>{task.my_status}</strong>{task.my_status==="approved" ? " · Points credited" : task.my_status==="pending" ? " · Waiting for review" : " · You have already submitted this task"}</p></div> : <>
+                <label style={formLabel}>Proof of completion (link or explanation)</label>
+                <textarea value={taskProofs[task.id] || ""} onChange={e=>setTaskProofs(prev=>({...prev,[task.id]:e.target.value}))} placeholder="Paste your post/profile link or describe your completed task" style={{...formInput,minHeight:85,resize:"vertical"}} />
+                <button className="action-button" disabled={taskActionLoading} onClick={()=>submitTaskProof(task.id)} style={{marginTop:12}}>Submit for review</button>
+              </>}
             </div>
           ))}
-          <button className="action-button" onClick={refreshBalance} style={{marginTop: "18px"}}>Refresh rewards</button>
+          <button className="action-button" onClick={loadTasks} disabled={taskLoading} style={{marginTop:16}}>Refresh tasks</button>
         </section>
       );
     }
