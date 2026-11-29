@@ -711,23 +711,65 @@ function App() {
     }
 
     if (tab === "Rewards") {
+      const referralPoints = qualifiedReferrals * 50;
+      const withdrawalTarget = 2000;
+      const withdrawalProgress = Math.min((points / withdrawalTarget) * 100, 100);
       return (
-        <section className="section">
-          <h3>Your rewards</h3>
-          <BalanceCard title="AVAILABLE POINTS" />
-          <button
-            className="action-button"
-            onClick={() => notify("Daily rewards are coming soon!")}
-          >
-            Explore daily rewards
-          </button>
-          <button
-            className="action-button"
-            onClick={() => setTab("Withdraw")}
-            style={{ marginTop: "12px" }}
-          >
-            Withdraw points
-          </button>
+        <section className="section rewards-page">
+          <div className="rewards-heading">
+            <span className="watch-kicker">POCKETLY REWARDS</span>
+            <h2>Your points, your progress.</h2>
+            <p>Keep track of your available points and the referral bonuses you've unlocked.</p>
+          </div>
+
+          <div className="rewards-total-card">
+            <small>AVAILABLE POINTS</small>
+            <strong>{points.toLocaleString()} <em>PTS</em></strong>
+            <span>Verified rewards are added to your balance.</span>
+            <button onClick={refreshBalance}>Refresh balance</button>
+          </div>
+
+          <div className="rewards-metrics">
+            <div><small>Referral bonuses</small><strong>{referralPoints.toLocaleString()} <em>PTS</em></strong></div>
+            <div><small>Qualified invites</small><strong>{qualifiedReferrals} <em>/ {referralCount}</em></strong></div>
+          </div>
+
+          <div className="rewards-progress-card">
+            <div className="rewards-progress-title">
+              <div><small>WITHDRAWAL MILESTONE</small><strong>2,000 points</strong></div>
+              <b>{Math.round(withdrawalProgress)}%</b>
+            </div>
+            <div className="rewards-progress-track"><span style={{width: `${withdrawalProgress}%`}} /></div>
+            <p>{Math.max(0, withdrawalTarget - points).toLocaleString()} more points to reach the minimum withdrawal amount.</p>
+            <button onClick={() => setTab("Withdraw")}>View withdrawal options <span>→</span></button>
+          </div>
+
+          <div className="rewards-referrals">
+            <div className="rewards-section-title"><h3>Referral rewards</h3><span>{qualifiedReferrals} qualified</span></div>
+            <p>Earn 50 points when an invited friend completes 20 valued advertisements.</p>
+            {referrals.length === 0 ? (
+              <div className="rewards-empty">No referral rewards yet. Invite friends to start earning bonuses.</div>
+            ) : referrals.map(person => {
+              const progress = Math.min((Number(person.ads_completed) || 0) / 20 * 100, 100);
+              return (
+                <div className="rewards-referral-row" key={person.telegram_id}>
+                  <div className="rewards-referral-top">
+                    <strong>{person.name}</strong>
+                    <b className={person.qualified ? "is-qualified" : ""}>{person.qualified ? "+50 PTS" : `${person.ads_completed || 0}/20 ads`}</b>
+                  </div>
+                  <div className="rewards-progress-track"><span style={{width: `${progress}%`}} /></div>
+                  <small>{person.qualified ? "Bonus unlocked" : "Progress towards your 50-point bonus"}</small>
+                </div>
+              );
+            })}
+            <button className="rewards-invite-button" onClick={inviteFriends}>Invite friends <span>→</span></button>
+          </div>
+
+          <div className="rewards-note">
+            <PocketIcon name="shield" size={18}/>
+            <p>Only provider-confirmed valued ad completions and qualified referral bonuses count as rewards. Your balance is the official amount available in Pocketly.</p>
+          </div>
+          <button className="action-button" onClick={() => setTab("Watch")}>Earn more points</button>
         </section>
       );
     }
