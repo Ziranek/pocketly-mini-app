@@ -57,3 +57,20 @@ footer span{font-size:20px}
 .section input{min-height:48px;border-radius:14px!important}
 @media(hover:hover){.activity:hover{transform:translateY(-3px);border-color:#cce7d4;box-shadow:0 13px 26px rgba(24,74,43,.09)}footer button:hover{background:#f0f8f2}}
 @media(max-width:360px){.welcome{padding:19px 16px 23px}.balance{padding:23px 20px}}
+
+/* Telegram Mini App sizing and icon alignment */
+.activity-icon{display:grid;place-items:center;width:44px;height:44px;min-width:44px;border-radius:14px}
+.activity-icon svg{display:block;width:21px;height:21px;color:#087b50}
+.nav-icon{width:34px;height:28px;display:grid;place-items:center;border-radius:10px;line-height:1}
+footer button{flex:1;min-width:0;max-width:76px;gap:4px;padding:4px 2px}
+footer .nav-icon svg{width:20px;height:20px;stroke-width:1.9}
+footer small{font-size:9px;line-height:1.15;white-space:nowrap;letter-spacing:-.1px}
+footer button[style*="8b50"] .nav-icon{background:#e8f6ed;color:#087b50}
+footer button[style*="8b50"] .nav-icon svg{stroke-width:2.25}
+button, .activity, .action-button{min-height:44px}
+.topbar{min-height:70px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
+main{padding-left:clamp(14px,5vw,21px);padding-right:clamp(14px,5vw,21px)}
+.app{max-width:100%;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+footer{padding-left:max(5px,env(safe-area-inset-left));padding-right:max(5px,env(safe-area-inset-right));padding-bottom:calc(7px + env(safe-area-inset-bottom));min-height:calc(70px + env(safe-area-inset-bottom))}
+@media(max-width:380px){footer small{font-size:8px}footer .nav-icon{width:31px;height:26px}.activity{gap:11px;padding:12px}.activity-icon{width:42px;height:42px;min-width:42px}.activity-info strong{font-size:12px}.activity-info small{font-size:10px}}
+@media(min-width:520px){.app,footer{max-width:520px}}
