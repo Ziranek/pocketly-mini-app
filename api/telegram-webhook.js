@@ -43,7 +43,10 @@ export default async function handler(req, res) {
           chat_id: chatId,
           text: welcome,
           reply_markup: {
-            inline_keyboard: [[{ text: "🚀 Open Pocketly", web_app: { url: APP_URL } }]]
+            inline_keyboard: [
+              [{ text: "🚀 Open Pocketly", web_app: { url: APP_URL } }],
+              [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
+            ]
           },
           disable_web_page_preview: true
         })
