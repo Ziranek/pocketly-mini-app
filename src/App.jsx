@@ -42,6 +42,9 @@ function App() {
   const [adminFilter, setAdminFilter] = useState("all");
   const [myWithdrawals, setMyWithdrawals] = useState([]);
   const [myWithdrawalsLoading, setMyWithdrawalsLoading] = useState(false);
+  const [activityItems, setActivityItems] = useState([]);
+  const [activityLoading, setActivityLoading] = useState(false);
+  const [activityFilter, setActivityFilter] = useState("all");
   const [adminLoading, setAdminLoading] = useState(false);
   const [adminActionLoading, setAdminActionLoading] = useState(false);
 
@@ -78,6 +81,27 @@ function App() {
     } catch (error) {
       console.error("Pocketly refresh error:", error);
       return null;
+    }
+  };
+
+  const loadActivity = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return;
+    setActivityLoading(true);
+    try {
+      const response = await fetch("/api/activity", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load activity.");
+      setActivityItems(result.activity || []);
+    } catch (error) {
+      console.error("Pocketly activity error:", error);
+      notify(error.message || "Unable to load your activity.");
+    } finally {
+      setActivityLoading(false);
     }
   };
 
@@ -245,9 +269,63 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (tab === "Admin" && isAdmin) {
-      loadAdminRequests();
+    if (tab === "Admin" && isAdmin) loadAdminRequests();
+    if (tab === "Activity") loadActivity();
+  }, [tab, isAdmin]);
+
+  const renderContent = () => {
+    if (tab === "Activity") {
+      const visibleActivity = activityFilter === "all"
+        ? activityItems
+        : activityItems.filter(item => item.type === activityFilter);
+      return (
+        <section className="section activity-page">
+          <div className="withdraw-heading">
+            <span className="watch-kicker">YOUR POCKETLY RECORD</span>
+            <h2>Activity & history</h2>
+            <p>A clear record of your credited rewards, referrals and withdrawals.</p>
+          </div>
+          <div className="activity-filter-row">
+            {[
+              { value: "all", label: "All" },
+              { value: "ads", label: "Ads" },
+              { value: "referrals", label: "Referrals" },
+              { value: "withdrawals", label: "Withdrawals" }
+            ].map(filter => (
+              <button key={filter.value} onClick={() => setActivityFilter(filter.value)}
+                className={activityFilter === filter.value ? "activity-filter active" : "activity-filter"}>
+                {filter.label}
+              </button>
+            ))}
+          </div>
+          {activityLoading ? (
+            <div className="notice"><p>Loading your activity…</p></div>
+          ) : visibleActivity.length === 0 ? (
+            <div className="notice"><p>No activity in this category yet. Completed and verified records will appear here.</p></div>
+          ) : (
+            <div className="activity-history-list">
+              {visibleActivity.map(item => (
+                <div className="activity history-item" key={item.id}>
+                  <div className="activity-icon"><PocketIcon name={item.type === "ads" ? "play" : item.type === "referrals" ? "users" : "wallet"} size={20}/></div>
+                  <div className="activity-info">
+                    <strong>{item.title}</strong>
+                    <small>{new Date(item.created_at).toLocaleString()}</small>
+                    <small className="history-status">{item.statusLabel}</small>
+                  </div>
+                  <b className={item.points > 0 ? "history-positive" : "history-neutral"}>
+                    {item.points > 0 ? "+" : ""}{item.points ? item.points.toLocaleString() + " PTS" : item.amountLabel || "—"}
+                  </b>
+                </div>
+              ))}
+            </div>
+          )}
+          <button className="action-button" onClick={loadActivity} disabled={activityLoading} style={{marginTop:16}}>
+            {activityLoading ? "Refreshing…" : "Refresh activity"}
+          </button>
+        </section>
+      );
     }
+
     if (tab === "Withdraw") {
       const progress = Math.min((points / 2000) * 100, 100);
       return (
@@ -621,6 +699,7 @@ function App() {
     { name: "Home", icon: "home" },
     { name: "Watch", icon: "play" },
     { name: "Rewards", icon: "gift" },
+    { name: "Activity", icon: "mail" },
     { name: "Withdraw", icon: "wallet" },
     { name: "Invite", icon: "users" },
     { name: "Profile", icon: "user" },
