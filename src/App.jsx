@@ -59,6 +59,9 @@ function App() {
   const [taskReward, setTaskReward] = useState("50");
   const [taskLimit, setTaskLimit] = useState("0");
   const [taskProofs, setTaskProofs] = useState({});
+  const [taskProofImages, setTaskProofImages] = useState({});
+  const [adminTasks, setAdminTasks] = useState([]);
+  const [editingTaskId, setEditingTaskId] = useState(null);
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
@@ -138,12 +141,18 @@ function App() {
     }
   };
 
+  const loadAdminTasks = async () => { try { const result=await taskRequest("admin-tasks"); setAdminTasks(result.tasks||[]); } catch(error) { notify(error.message||"Unable to load tasks."); } };
+
+  const saveTaskChanges = async (task) => { try { await taskRequest("update",{taskId:task.id,title:task.title,platform:task.platform,description:task.description,taskUrl:task.task_url||"",rewardPoints:task.reward_points,taskLimit:task.task_limit,isActive:task.is_active}); notify("Task updated."); await loadAdminTasks(); } catch(error) { notify(error.message||"Unable to update task."); } };
+  const removeTask = async (taskId) => { if(!window.confirm("Remove this task from the member task list?")) return; try { await taskRequest("delete",{taskId}); notify("Task removed."); await loadAdminTasks(); } catch(error) { notify(error.message||"Unable to remove task."); } };
+
   const submitTaskProof = async (taskId) => {
     if (taskActionLoading) return;
     setTaskActionLoading(true);
     try {
-      await taskRequest("submit", { taskId, proof: taskProofs[taskId] || "" });
-      setTaskProofs(previous => ({ ...previous, [taskId]: "" }));
+      const file=taskProofImages[taskId]; let imageData=null; if(file){ imageData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);}); }
+      await taskRequest("submit", { taskId, proof: taskProofs[taskId] || "", imageData });
+      setTaskProofs(previous => ({ ...previous, [taskId]: "" })); setTaskProofImages(previous=>({...previous,[taskId]:null}));
       notify("Proof submitted. Your task is waiting for admin review.");
       await loadTasks();
     } catch (error) {
@@ -384,7 +393,7 @@ function App() {
     if (tab === "Admin" && isAdmin) loadAdminRequests();
     if (tab === "Activity") loadActivity();
     if (tab === "Tasks") loadTasks();
-    if (tab === "Admin" && isAdmin) loadTaskSubmissions();
+    if (tab === "Admin" && isAdmin) { loadTaskSubmissions(); loadAdminTasks(); }
   }, [tab, isAdmin]);
 
   const watchAdvertisements = async () => {
@@ -690,10 +699,8 @@ function App() {
     <section className="section">
       <h3>Admin dashboard</h3>
       <p>Manage Pocketly tasks and withdrawal requests separately.</p>
-      <div style={{display:"flex",gap:10,marginTop:18,marginBottom:18}}>
-        <button className="action-button" onClick={()=>setAdminSection("withdrawals")} style={{flex:1,background:adminSection==="withdrawals"?"#087b50":"#eaf1ec",color:adminSection==="withdrawals"?"#fff":"#192c22"}}>Withdrawals</button>
-        <button className="action-button" onClick={()=>setAdminSection("tasks")} style={{flex:1,background:adminSection==="tasks"?"#087b50":"#eaf1ec",color:adminSection==="tasks"?"#fff":"#192c22"}}>Task management</button>
-      </div>
+      <div className="admin-tabs">{[["overview","Overview"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
+      {adminSection === "overview" && <div className="admin-grid"><div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div><div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div><div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div></div>}
       {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
         <h3>Publish a social task</h3>
@@ -707,13 +714,15 @@ function App() {
           <button className="action-button" type="submit" disabled={taskActionLoading} style={{marginTop:16}}>{taskActionLoading ? "Publishing…" : "Publish task"}</button>
         </form>
       </div>
+      <div style={{marginTop:22}}><h3>Manage published tasks</h3><button className="action-button" onClick={loadAdminTasks} style={{marginTop:10}}>Refresh task list</button>{adminTasks.map(task=><div className="balance admin-task-item" key={task.id}><strong>{task.title}</strong><p>{task.platform} · {Number(task.reward_points).toLocaleString()} PTS · {task.is_active?"Active":"Inactive"}</p><button className="action-button" onClick={()=>{const title=window.prompt("Task title",task.title);if(title===null)return;const description=window.prompt("Task instructions",task.description);if(description===null)return;saveTaskChanges({...task,title,description});}}>Edit title / instructions</button><button className="action-button" onClick={()=>removeTask(task.id)} style={{background:"#a52a22",color:"#fff",marginTop:8}}>Remove task</button></div>)}</div>
       <div style={{marginTop:22}}><h3>Task submissions</h3><button className="action-button" onClick={loadTaskSubmissions} disabled={taskLoading} style={{marginTop:10}}>Refresh submissions</button>
       {taskSubmissions.length===0 ? <div className="notice"><p>No task submissions yet.</p></div> : taskSubmissions.map(s=><div className="balance" key={s.id} style={{marginTop:12}}>
-        <strong>{s.tasks?.title || "Task"} · {s.tasks?.platform || ""}</strong><p>Member Telegram ID: {s.telegram_id}</p><p>Proof: <span style={{overflowWrap:"anywhere"}}>{s.proof}</span></p><small>{new Date(s.created_at).toLocaleString()} · {s.status}</small>
+        <strong>{s.tasks?.title || "Task"} · {s.tasks?.platform || ""}</strong><p>Member Telegram ID: {s.telegram_id}</p><p>Proof: <span style={{overflowWrap:"anywhere"}}>{s.proof||"Image attachment"}</span></p>{s.proof_image_url && <a href={s.proof_image_url} target="_blank" rel="noreferrer"><img src={s.proof_image_url} alt="Submitted task proof" style={{width:"100%",maxHeight:260,objectFit:"contain",borderRadius:12,marginTop:8,background:"#fff"}}/></a>}<small>{new Date(s.created_at).toLocaleString()} · {s.status}</small>
         {s.status==="pending" && <div style={{display:"flex",gap:8,marginTop:12}}><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"approve")}>Approve & credit</button><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"reject")} style={{background:"#b42318"}}>Reject</button></div>}
       </div>)}</div>
 
       </>}
+      {adminSection === "submissions" && <><h3>Task submissions</h3><button className="action-button" onClick={loadTaskSubmissions}>Refresh submissions</button>{taskSubmissions.map(s=><div className="balance" key={s.id}><strong>{s.tasks?.title||"Task"}</strong><p>Member: {s.telegram_id}</p><p>{s.proof}</p>{s.proof_image_url&&<a href={s.proof_image_url} target="_blank" rel="noreferrer"><img src={s.proof_image_url} alt="Proof" style={{width:"100%",maxHeight:240,objectFit:"contain"}}/></a>}{s.status==="pending"&&<div className="admin-tabs"><button onClick={()=>reviewTask(s.id,"approve")}>Approve</button><button onClick={()=>reviewTask(s.id,"reject")}>Reject</button></div>}</div>)}</>}
       {adminSection === "withdrawals" && <>
       <div className="balance" style={{ marginTop: "15px" }}>
         <p>PENDING WITHDRAWALS</p>
@@ -848,8 +857,11 @@ function App() {
               <p>{task.description}</p>
               {task.task_url && <a href={task.task_url} target="_blank" rel="noreferrer" style={{color:"#087b50",fontWeight:700,display:"inline-block",marginTop:8}}>Open task link ↗</a>}
               {task.my_status ? <div className="notice" style={{marginTop:12}}><p>Status: <strong style={{textTransform:"capitalize"}}>{task.my_status}</strong>{task.my_status==="approved" ? " · Points credited" : task.my_status==="pending" ? " · Waiting for review" : " · You have already submitted this task"}</p></div> : <>
-                <label style={formLabel}>Proof of completion (link or explanation)</label>
-                <textarea value={taskProofs[task.id] || ""} onChange={e=>setTaskProofs(prev=>({...prev,[task.id]:e.target.value}))} placeholder="Paste your post/profile link or describe your completed task" style={{...formInput,minHeight:85,resize:"vertical"}} />
+                <label style={formLabel}>Proof (link or explanation)</label>
+                <textarea value={taskProofs[task.id] || ""} onChange={e=>setTaskProofs(prev=>({...prev,[task.id]:e.target.value}))} placeholder="Add a link or explain what you completed" style={{...formInput,minHeight:85,resize:"vertical"}} />
+                <label style={formLabel}>Upload screenshot or photo (JPG, PNG, WEBP · max 2 MB)</label>
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setTaskProofImages(prev=>({...prev,[task.id]:e.target.files?.[0]||null}))} style={{...formInput,minHeight:48}} />
+                {taskProofImages[task.id] && <small style={{display:"block",marginTop:6,color:"#66552c"}}>{taskProofImages[task.id].name}</small>
                 <button className="action-button" disabled={taskActionLoading} onClick={()=>submitTaskProof(task.id)} style={{marginTop:12}}>Submit for review</button>
               </>}
             </div>
@@ -1322,13 +1334,7 @@ function App() {
   };
 
   const navigation = isAdmin
-    ? [
-        { name: "Home", icon: "home" },
-        { name: "Watch", icon: "play" },
-        { name: "Invite", icon: "users" },
-        { name: "Profile", icon: "user" },
-        { name: "Admin", icon: "settings" }
-      ]
+    ? [ { name: "Admin", icon: "settings" } ]
     : [
         { name: "Home", icon: "home" },
         { name: "Watch", icon: "play" },
@@ -1348,7 +1354,7 @@ function App() {
           <small>Your rewards, your way.</small>
         </div>
 
-        <button
+        {!isAdmin && <button
           className="avatar"
           onClick={() => setTab("Profile")}
           aria-label="Open profile"
@@ -1371,7 +1377,7 @@ function App() {
               }}
             />
           ) : "👤"}
-        </button>
+        </button>}
       </header>
 
       <main>
