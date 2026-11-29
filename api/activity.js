@@ -48,6 +48,8 @@ export default async function handler(req, res) {
       return res.status(401).json({ success: false, error: "Telegram verification failed" });
     }
 
+    // Load each history category independently. A problem in referrals or
+    // withdrawals must not prevent the user's ad rewards from appearing.
     const [adsResult, referralsResult, withdrawalsResult] = await Promise.all([
       supabase.from("reward_events")
         .select("event_id, points, status, created_at")
@@ -66,10 +68,18 @@ export default async function handler(req, res) {
         .limit(100)
     ]);
 
-    const queryError = adsResult.error || referralsResult.error || withdrawalsResult.error;
-    if (queryError) {
-      console.error("Pocketly activity query error:", queryError);
-      return res.status(500).json({ success: false, error: "Unable to retrieve your activity" });
+    if (adsResult.error) {
+      console.error("Pocketly ad activity query error:", adsResult.error);
+      return res.status(500).json({
+        success: false,
+        error: "Unable to load ad reward history right now"
+      });
+    }
+    if (referralsResult.error) {
+      console.error("Pocketly referral activity query error:", referralsResult.error);
+    }
+    if (withdrawalsResult.error) {
+      console.error("Pocketly withdrawal activity query error:", withdrawalsResult.error);
     }
 
     const ads = (adsResult.data || []).map(row => {
