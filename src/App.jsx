@@ -1,6 +1,9 @@
 
 import React, { useState, useEffect } from "react";
 
+// Public ClixWall website key; never use this as the private postback secret.
+const CLIXWALL_PUBLIC_KEY = "0775522a94d02b6d23b96b608c4aeb5e";
+
 
 const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
   const common = { fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round" };
@@ -897,6 +900,31 @@ function App() {
             <p>Choose a social task, follow the instructions and submit proof for review.</p>
           </div>
           <div className="withdraw-balance-card"><small>YOUR POINT BALANCE</small><strong>{points.toLocaleString()} <em>PTS</em></strong></div>
+
+          <div className="balance" style={{ marginTop: 14, padding: 0, overflow: "hidden" }}>
+            <div style={{ padding: "18px 16px 12px" }}>
+              <span className="watch-kicker">PARTNER OFFERS</span>
+              <h3 style={{ marginTop: 8 }}>Explore more ways to earn</h3>
+              <p style={{ marginTop: 6 }}>Complete eligible offers, surveys and sponsored tasks. Pocketly will update your points after ClixWall confirms a conversion.</p>
+            </div>
+            {telegramUser?.id ? (
+              <iframe
+                title="ClixWall offers"
+                src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"}
+                width="100%"
+                height="680"
+                style={{ display: "block", width: "100%", border: 0, background: "#ffffff" }}
+                allow="clipboard-write"
+                loading="lazy"
+              />
+            ) : (
+              <div className="notice" style={{ margin: "0 14px 14px" }}>
+                <p>Verifying your Pocketly account before loading partner offers…</p>
+              </div>
+            )}
+          </div>
+
+          <h3 style={{ marginTop: 24 }}>Pocketly community tasks</h3>
           {taskLoading ? <div className="notice"><p>Loading available tasks…</p></div> : tasks.length === 0 ? <div className="notice"><p>No tasks are available right now. Check back soon.</p></div> : tasks.map(task => (
             <div className="balance" key={task.id} style={{marginTop:14}}>
               <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center"}}>
