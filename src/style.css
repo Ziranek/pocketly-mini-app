@@ -388,3 +388,39 @@ footer button{min-width:0;max-width:none}
 .admin-dashboard .notice p{color:#27231b}
 .admin-dashboard button{max-width:100%}
 @media(max-width:380px){.admin-dashboard{padding:12px 12px 24px}.admin-dashboard .admin-hero{padding:21px 18px}.admin-dashboard .admin-hero h2{font-size:24px}.admin-dashboard .admin-tabs{gap:8px}.admin-dashboard .admin-tabs button{font-size:13px;min-height:48px}.admin-dashboard .balance{padding:16px}}
+
+
+/* Premium admin control centre refresh */
+.admin-dashboard{width:100%;max-width:760px;margin:0 auto;padding:22px 18px 34px;box-sizing:border-box;color:#242117}
+.admin-dashboard .admin-hero{position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:28px 24px;margin:0 0 22px;border-radius:24px;background:linear-gradient(125deg,#24231e 0%,#171713 68%,#302719 100%);border:1px solid #c8a44e;box-shadow:0 14px 34px rgba(38,30,13,.12);color:#fff}
+.admin-dashboard .admin-hero:after{content:"";position:absolute;width:190px;height:190px;right:-80px;top:-105px;border:1px solid #cba84b55;border-radius:50%;box-shadow:0 0 0 18px #cba84b0d,0 0 0 38px #cba84b08;pointer-events:none}
+.admin-dashboard .admin-hero>span{display:block;color:#e6c66e;font-size:10px;font-weight:900;letter-spacing:2px}
+.admin-dashboard .admin-hero h2{margin:12px 0 8px;color:#fff;font-family:Manrope,sans-serif;font-size:29px;line-height:1.12;font-weight:800;letter-spacing:-.8px}
+.admin-dashboard .admin-hero p{margin:0;max-width:38ch;color:#e6e1d5;font-size:13px;line-height:1.65}
+.admin-dashboard .admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 22px}
+.admin-dashboard .admin-tabs button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:54px;padding:12px;border:1px solid #ded4bb;border-radius:15px;background:#fff;color:#514832;font-size:14px;font-weight:800;box-shadow:0 3px 10px rgba(39,32,17,.035);transition:background .18s,border-color .18s,transform .18s}
+.admin-dashboard .admin-tabs button.active{background:linear-gradient(120deg,#e8c65e,#c8951c);border-color:#c99a2b;color:#211b0d;box-shadow:0 7px 17px rgba(174,128,22,.18)}
+.admin-dashboard .admin-tabs button:active{transform:scale(.985)}
+.admin-dashboard .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.admin-dashboard .admin-grid>div{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:104px;box-sizing:border-box;padding:18px;border:1px solid #e8dfcc;border-radius:18px;background:linear-gradient(145deg,#fff,#faf7ef);box-shadow:0 6px 18px rgba(39,32,17,.045)}
+.admin-dashboard .admin-grid small{color:#81765e;font-size:11px;font-weight:700;line-height:1.4}
+.admin-dashboard .admin-grid strong{display:block;margin-top:9px;color:#242117;font-family:Manrope,sans-serif;font-size:29px;line-height:1.05;font-weight:800}
+.admin-dashboard h3{margin:20px 0 12px;color:#29251b;font-family:Manrope,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.admin-dashboard .balance{width:100%;min-width:0;box-sizing:border-box;margin:12px 0;padding:19px;border:1px solid #e9e2d4;border-radius:18px;background:#fff!important;color:#28251e!important;box-shadow:0 7px 22px rgba(40,33,17,.055)}
+.admin-dashboard .balance h1,.admin-dashboard .balance h2,.admin-dashboard .balance h3,.admin-dashboard .balance strong{color:#28251e!important}
+.admin-dashboard .balance p,.admin-dashboard .balance small,.admin-dashboard .balance label{color:#625d50!important}
+.admin-dashboard .balance label{display:block;margin:14px 0 7px;font-size:12px;font-weight:800}
+.admin-dashboard .balance input,.admin-dashboard .balance select,.admin-dashboard .balance textarea{display:block;width:100%;min-width:0;box-sizing:border-box;padding:13px 14px;border:1px solid #ded6c5!important;border-radius:12px;background:#fcfbf7!important;color:#252219!important;font:inherit;font-size:13px;line-height:1.5;outline:none}
+.admin-dashboard .balance input:focus,.admin-dashboard .balance select:focus,.admin-dashboard .balance textarea:focus{border-color:#c99a2b!important;box-shadow:0 0 0 3px #c99a2b20}
+.admin-dashboard .balance input::placeholder,.admin-dashboard .balance textarea::placeholder{color:#898477!important;opacity:1}
+.admin-dashboard .balance pre{white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;padding:15px!important;border:1px solid #e7e2d8!important;border-radius:13px;background:#f6f5f0!important;color:#29271f!important;font-size:12px;line-height:1.65}
+.admin-dashboard .balance .action-button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 15px;border:1px solid #d1a12e;border-radius:12px;background:linear-gradient(115deg,#edca63,#c99418);color:#211a0b!important;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(179,132,23,.12)}
+.admin-dashboard .balance .action-button[style*="b42318"],.admin-dashboard .balance .action-button[style*="a52a22"]{background:#fff1ef!important;border-color:#f1c5c0!important;color:#a52a22!important;box-shadow:none}
+.admin-dashboard .notice{box-sizing:border-box;padding:16px;border:1px solid #e8dfca;border-radius:15px;background:#faf7ef;color:#5e5543}
+.admin-dashboard .notice p{margin:0;color:#5e5543}
+.admin-dashboard .admin-task-item>p{margin:7px 0 13px;font-size:12px}
+.admin-dashboard>div[style*="display: flex"] button{flex:0 0 auto}
+.admin-dashboard a{color:#946b12;font-weight:700;overflow-wrap:anywhere}
+.admin-dashboard img{max-width:100%;border:1px solid #e8e2d6}
+.admin-dashboard button:focus-visible,.admin-dashboard input:focus-visible,.admin-dashboard textarea:focus-visible,.admin-dashboard select:focus-visible{outline:3px solid #d4aa45;outline-offset:2px}
+@media(max-width:390px){.admin-dashboard{padding:16px 13px 28px}.admin-dashboard .admin-hero{padding:23px 19px;border-radius:20px}.admin-dashboard .admin-hero h2{font-size:26px}.admin-dashboard .admin-tabs{gap:8px}.admin-dashboard .admin-tabs button{min-height:49px;padding:9px;font-size:12px}.admin-dashboard .admin-grid{gap:9px}.admin-dashboard .admin-grid>div{min-height:92px;padding:14px}.admin-dashboard .admin-grid strong{font-size:25px}.admin-dashboard .balance{padding:15px}.admin-dashboard .balance .action-button{font-size:11px;padding:10px 12px}}
