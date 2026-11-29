@@ -213,9 +213,10 @@ export default async function handler(req, res) {
     if (referredIds.length > 0) {
       const { data: events, error: eventsError } = await supabase
         .from("reward_events")
-        .select("telegram_id")
+        .select("telegram_id, event_id")
         .in("telegram_id", referredIds)
-        .eq("status", "credited");
+        .eq("status", "credited")
+        .not("event_id", "like", "task\\_%");
 
       if (eventsError) {
         console.error("Pocketly referral ad counts:", eventsError.message);
