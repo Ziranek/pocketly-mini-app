@@ -229,6 +229,9 @@ function App() {
     if (tab === "Admin" && isAdmin) {
       loadAdminRequests();
     }
+    if (tab === "Withdraw") {
+      loadMyWithdrawals();
+    }
   }, [tab, isAdmin]);
 
   const watchAdvertisements = async () => {
