@@ -526,6 +526,44 @@ function App() {
     </div>
   );
 
+
+  const ReferralChart = () => {
+    const items = referrals.slice(0, 6);
+    const width = 320;
+    const bottom = 120;
+    const barWidth = 28;
+    const gap = items.length ? (width - items.length * barWidth) / (items.length + 1) : 0;
+    return (
+      <section className="section referral-chart">
+        <div className="chart-heading">
+          <div><h3>Referral activity</h3><p>Live progress from your invited friends</p></div>
+          <span className="live-indicator"><i /> LIVE</span>
+        </div>
+        {!items.length ? (
+          <div className="chart-empty"><span>📈</span><strong>Your growth starts here</strong><small>Invite friends to see their rewarded-ad progress appear here.</small></div>
+        ) : (
+          <>
+            <div className="chart-total"><strong>{items.reduce((sum, person) => sum + Math.min(Number(person.ads_completed) || 0, 20), 0)}</strong><small>rewarded ads completed by your latest 6 referrals</small></div>
+            <svg className="referral-chart-svg" viewBox="0 0 320 150" role="img" aria-label="Rewarded ads completed by your latest six referrals">
+              {[0, 5, 10, 15, 20].map(tick => {
+                const y = bottom - tick * 5;
+                return <g key={tick}><line x1="0" y1={y} x2="320" y2={y} stroke="#e8eee9" strokeDasharray="3 5" /><text x="2" y={y - 4} fill="#93a198" fontSize="9">{tick}</text></g>;
+              })}
+              {items.map((person, index) => {
+                const value = Math.min(Number(person.ads_completed) || 0, 20);
+                const height = value * 5;
+                const x = gap + index * (barWidth + gap);
+                return <g key={person.telegram_id}><rect x={x} y="20" width={barWidth} height="100" rx="8" fill="#edf4ef" /><rect className="chart-bar" x={x} y={bottom - height} width={barWidth} height={Math.max(height, 3)} rx="8" fill="url(#pocketlyChartGradient)" /><text x={x + barWidth / 2} y="139" textAnchor="middle" fill="#738178" fontSize="9">{index + 1}</text><text x={x + barWidth / 2} y={Math.max(bottom - height - 7, 10)} textAnchor="middle" fill="#087b50" fontSize="9" fontWeight="700">{value}</text></g>;
+              })}
+              <defs><linearGradient id="pocketlyChartGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#18a66d" /><stop offset="100%" stopColor="#087b50" /></linearGradient></defs>
+            </svg>
+            <div className="chart-legend"><span /> Ads completed · 20 needed to qualify</div>
+          </>
+        )}
+      </section>
+    );
+  };
+
   const renderAdmin = () => {
     const filteredRequests = adminFilter === "all"
       ? adminRequests
@@ -1057,6 +1095,8 @@ function App() {
         </section>
 
         <BalanceCard title="YOUR POINT BALANCE" />
+
+        <ReferralChart />
 
         <section className="section">
           <h3>Explore activities</h3>
