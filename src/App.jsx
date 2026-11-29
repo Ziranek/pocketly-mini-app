@@ -273,6 +273,418 @@ function App() {
     if (tab === "Activity") loadActivity();
   }, [tab, isAdmin]);
 
+  const watchAdvertisements = async () => {
+    if (adLoading) return;
+
+    if (connectionStatus !== "Verified and connected") {
+      notify("Please wait until your Telegram account is verified.");
+      return;
+    }
+
+    const showAd = window.show_12353520;
+
+    if (typeof showAd !== "function") {
+      notify("The advertisement service is unavailable. Please try again.");
+      return;
+    }
+
+    if (!telegramUser?.id) {
+      notify("Telegram user information is unavailable.");
+      return;
+    }
+
+    setAdLoading(true);
+    setMessage("Preparing your advertisement...");
+
+    try {
+      const startingPoints = points;
+      const ymid = `${telegramUser.id}_${crypto.randomUUID()}`;
+
+      const result = await showAd({
+        ymid,
+        requestVar: "home_watch_ad"
+      });
+
+      if (result?.reward_event_type !== "valued") {
+        notify("No paid reward was confirmed. No points were added.");
+        return;
+      }
+
+      notify("Ad completed. Waiting for your reward confirmation...");
+
+      let rewardReceived = false;
+
+      for (let attempt = 0; attempt < 12; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        const latestPoints = await refreshBalance();
+
+        if (
+          latestPoints !== null &&
+          latestPoints >= startingPoints + 10
+        ) {
+          rewardReceived = true;
+          break;
+        }
+      }
+
+      notify(
+        rewardReceived
+          ? "Success! Your 10-point reward has been added."
+          : "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
+      );
+    } catch (error) {
+      console.error("Pocketly ad error:", error);
+      notify("Advertisement unavailable. Please try again later.");
+    } finally {
+      setAdLoading(false);
+    }
+  };
+
+  const submitWithdrawal = async (event) => {
+    event.preventDefault();
+
+    if (withdrawLoading) return;
+
+    if (connectionStatus !== "Verified and connected") {
+      notify("Please wait until your account is verified.");
+      return;
+    }
+
+    const amount = Number(withdrawPoints);
+
+    if (!Number.isSafeInteger(amount) || amount < 2000) {
+      notify("The minimum withdrawal is 2,000 points.");
+      return;
+    }
+
+    if (amount > points) {
+      notify("You don't have enough points for this withdrawal.");
+      return;
+    }
+
+    if (
+      !bankName.trim() ||
+      !accountName.trim() ||
+      !/^\d{10}$/.test(accountNumber.trim())
+    ) {
+      notify("Enter a valid bank name, account name and 10-digit account number.");
+      return;
+    }
+
+    const tg = window.Telegram?.WebApp;
+
+    if (!tg?.initData) {
+      notify("Telegram verification is unavailable. Reopen Pocketly.");
+      return;
+    }
+
+    setWithdrawLoading(true);
+    setWithdrawalResult(null);
+    setMessage("Submitting your withdrawal request...");
+
+    try {
+      const response = await fetch("/api/withdraw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          initData: tg.initData,
+          points: amount,
+          payoutMethod: "Bank Transfer",
+          payoutDetails:
+            `Bank: ${bankName.trim()}\n` +
+            `Account Name: ${accountName.trim()}\n` +
+            `Account Number: ${accountNumber.trim()}`
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Withdrawal request failed.");
+      }
+
+      setWithdrawalResult({
+        requestId: result.requestId,
+        status: result.status || "pending",
+        points: amount
+      });
+
+      setWithdrawPoints("2000");
+      setBankName("");
+      setAccountName("");
+      setAccountNumber("");
+
+      await refreshBalance();
+      notify("Your withdrawal request has been submitted successfully.");
+    } catch (error) {
+      console.error("Pocketly withdrawal error:", error);
+      notify(error.message || "Unable to submit your withdrawal request.");
+    } finally {
+      setWithdrawLoading(false);
+    }
+  };
+
+  const getInviteLink = () => {
+    if (!telegramUser?.id) return "";
+    return `https://t.me/Pocketlyearnbot?start=ref_${telegramUser.id}`;
+  };
+
+  const copyInviteLink = async () => {
+    const link = getInviteLink();
+
+    if (!link) {
+      notify("Your referral link is not ready yet.");
+      return;
+    }
+
+    let copied = false;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      }
+    } catch {
+      console.log("Clipboard API unavailable.");
+    }
+
+    if (!copied) {
+      const input = document.createElement("textarea");
+      input.value = link;
+      input.setAttribute("readonly", "");
+      input.style.position = "fixed";
+      input.style.left = "-9999px";
+      document.body.appendChild(input);
+      input.select();
+
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+
+      document.body.removeChild(input);
+    }
+
+    notify(
+      copied
+        ? "Referral link copied successfully!"
+        : "Copy this referral link manually: " + link
+    );
+  };
+
+  const inviteFriends = async () => {
+    const link = getInviteLink();
+
+    if (!link) {
+      notify("Your referral link is not ready yet.");
+      return;
+    }
+
+    const shareText =
+      "Join me on Pocketly! Complete rewarded ads and explore rewards.";
+
+    const shareUrl =
+      "https://t.me/share/url?url=" +
+      encodeURIComponent(link) +
+      "&text=" +
+      encodeURIComponent(shareText);
+
+    const tg = window.Telegram?.WebApp;
+
+    try {
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(shareUrl);
+        return;
+      }
+
+      if (navigator.share) {
+        await navigator.share({
+          title: "Join Pocketly",
+          text: shareText,
+          url: link
+        });
+        return;
+      }
+
+      await copyInviteLink();
+    } catch (error) {
+      console.error("Pocketly sharing error:", error);
+      notify("Your referral link is: " + link);
+    }
+  };
+
+  const fullName = telegramUser
+    ? [telegramUser.first_name, telegramUser.last_name]
+        .filter(Boolean)
+        .join(" ")
+    : "";
+
+  const profileName = fullName || "Pocketly Member";
+  const profilePhoto = telegramUser?.photo_url;
+  const username = telegramUser?.username;
+  const telegramId = telegramUser?.id;
+  const language = telegramUser?.language_code;
+
+  const formLabel = {
+    display: "block",
+    fontSize: "13px",
+    fontWeight: 700,
+    color: "#192c22",
+    marginTop: "16px",
+    marginBottom: "8px"
+  };
+
+  const formInput = {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "14px",
+    border: "1px solid #dfe8e2",
+    borderRadius: "11px",
+    background: "#f9fbfa",
+    color: "#192c22",
+    fontSize: "14px",
+    outline: "none"
+  };
+
+  const ProfileRow = ({ icon, label, value }) => (
+    <div className="activity">
+      <div className="activity-icon"><PocketIcon name={icon} size={20} /></div>
+      <div className="activity-info">
+        <small>{label}</small>
+        <strong>{value || "Not available"}</strong>
+      </div>
+    </div>
+  );
+
+  const BalanceCard = ({ title }) => (
+    <div className="balance">
+      <p>{title}</p>
+      <h1>{points.toLocaleString()} <span>PTS</span></h1>
+      <small>Your verified rewards will appear here.</small>
+    </div>
+  );
+
+
+  const renderAdmin = () => {
+    const filteredRequests = adminFilter === "all"
+      ? adminRequests
+      : adminRequests.filter((request) => request.status === adminFilter);
+
+    const pendingCount = adminRequests.filter((request) => request.status === "pending").length;
+
+    return (
+    <section className="section">
+      <h3>Admin dashboard</h3>
+      <p>Review and manage Pocketly withdrawal requests.</p>
+
+      <div className="balance" style={{ marginTop: "15px" }}>
+        <p>PENDING WITHDRAWALS</p>
+        <h1>{pendingCount}</h1>
+        <small>{adminRequests.length} total requests</small>
+      </div>
+
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "15px" }}>
+        {["all", "pending", "approved", "rejected"].map((status) => (
+          <button
+            key={status}
+            onClick={() => setAdminFilter(status)}
+            style={{
+              border: "1px solid #dce8df",
+              borderRadius: "20px",
+              padding: "9px 13px",
+              background: adminFilter === status ? "#087b50" : "#ffffff",
+              color: adminFilter === status ? "#ffffff" : "#192c22",
+              textTransform: "capitalize"
+            }}
+          >
+            {status}
+          </button>
+        ))}
+      </div>
+
+      <button
+        className="action-button"
+        onClick={loadAdminRequests}
+        disabled={adminLoading}
+        style={{ marginTop: "15px" }}
+      >
+        {adminLoading ? "Refreshing..." : "Refresh requests"}
+      </button>
+
+      {adminLoading && <p>Loading withdrawal requests...</p>}
+
+      {!adminLoading && filteredRequests.length === 0 && (
+        <div className="notice" style={{ marginTop: "15px" }}>
+          <p>No {adminFilter === "all" ? "" : adminFilter + " "}withdrawal requests found.</p>
+        </div>
+      )}
+
+      {filteredRequests.map((request) => (
+        <div
+          key={request.id}
+          style={{
+            background: "#ffffff",
+            border: "1px solid #e9efeb",
+            borderRadius: "18px",
+            padding: "17px",
+            marginTop: "15px"
+          }}
+        >
+          <h3>Request #{request.id}</h3>
+          <p><strong>Telegram ID:</strong> {request.telegram_id}</p>
+          <p><strong>Points:</strong> {Number(request.points).toLocaleString()}</p>
+          <p><strong>Method:</strong> {request.payout_method}</p>
+          <p><strong>Bank details:</strong></p>
+
+          <pre style={{
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
+            background: "#f4f7f5",
+            padding: "12px",
+            borderRadius: "10px",
+            fontSize: "13px"
+          }}>
+            {request.payout_details}
+          </pre>
+
+          <small>
+            Submitted: {request.created_at
+              ? new Date(request.created_at).toLocaleString()
+              : "Unknown"}
+          </small>
+          <p style={{ marginTop: "8px" }}>
+            <strong>Status:</strong> <span style={{ textTransform: "capitalize" }}>{request.status}</span>
+          </p>
+
+          {request.status === "pending" && <>
+          <button
+            className="action-button"
+            disabled={adminActionLoading}
+            onClick={() => processAdminRequest(request.id, "approve")}
+            style={{ marginTop: "15px" }}
+          >
+            Confirm payment sent
+          </button>
+
+          <button
+            className="action-button"
+            disabled={adminActionLoading}
+            onClick={() => processAdminRequest(request.id, "reject")}
+            style={{
+              marginTop: "10px",
+              background: "#b42318"
+            }}
+          >
+            Reject and refund points
+          </button>
+          </>}
+        </div>
+      ))}
+    </section>
+    );
+  };
+
   const renderContent = () => {
     if (tab === "Activity") {
       const visibleActivity = activityFilter === "all"
