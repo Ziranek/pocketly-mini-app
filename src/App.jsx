@@ -686,6 +686,58 @@ function App() {
   };
 
   const renderContent = () => {
+    if (tab === "Admin") {
+      return isAdmin ? renderAdmin() : (
+        <section className="section"><h3>Access restricted</h3><p>Admin access is unavailable for this account.</p></section>
+      );
+    }
+
+    if (tab === "Rewards") {
+      const progress = Math.min((points / 2000) * 100, 100);
+      return (
+        <section className="section rewards-page">
+          <div className="withdraw-heading">
+            <span className="watch-kicker">YOUR POCKETLY BENEFITS</span>
+            <h2>Your rewards</h2>
+            <p>Track your points and referral progress in one place.</p>
+          </div>
+          <div className="withdraw-balance-card">
+            <small>AVAILABLE POINTS</small>
+            <strong>{points.toLocaleString()} <em>PTS</em></strong>
+            <div className="withdraw-minimum">
+              <div><span>Withdrawal target</span><b>2,000 PTS</b></div>
+              <div className="rewards-progress-track"><span style={{width: `${progress}%`}} /></div>
+              <small>{Math.max(0, 2000 - points).toLocaleString()} points remaining to reach the minimum</small>
+            </div>
+          </div>
+          <div className="rewards-stats-grid">
+            <div className="balance"><p>TOTAL REFERRALS</p><h1>{referralCount}</h1></div>
+            <div className="balance"><p>QUALIFIED</p><h1>{qualifiedReferrals}</h1></div>
+          </div>
+          <div className="balance" style={{marginTop: "12px"}}>
+            <p>REFERRAL POINTS EARNED</p>
+            <h1>{(qualifiedReferrals * 50).toLocaleString()} <span>PTS</span></h1>
+            <small>50 points for each friend who completes 20 valued ads.</small>
+          </div>
+          <h3 style={{marginTop: "24px"}}>Referral progress</h3>
+          {referrals.length === 0 ? (
+            <div className="notice"><p>No referrals yet. Invite friends to start earning referral rewards.</p></div>
+          ) : referrals.map(person => (
+            <div className="activity" key={person.telegram_id} style={{marginTop: "10px"}}>
+              <div className="activity-icon"><PocketIcon name="user" size={20}/></div>
+              <div className="activity-info">
+                <strong>{person.name}</strong>
+                <small>{person.ads_completed} of 20 valued ads completed</small>
+                <div className="rewards-progress-track"><span style={{width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`}} /></div>
+                <small>{person.qualified ? "Qualified · 50 points earned" : "In progress"}</small>
+              </div>
+            </div>
+          ))}
+          <button className="action-button" onClick={refreshBalance} style={{marginTop: "18px"}}>Refresh rewards</button>
+        </section>
+      );
+    }
+
     if (tab === "Watch") {
       return (
         <section className="section watch-page">
