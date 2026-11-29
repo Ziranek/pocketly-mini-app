@@ -41,5 +41,5 @@ export default async function handler(req,res){
     const selectedId=req.body?.telegramId?String(req.body.telegramId):null;
     const selectedTransactions=selectedId?ledger.filter(t=>String(t.telegram_id)===selectedId).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,100):[];
     return res.status(200).json({success:true,metrics:{users:profiles.length,pointsInCirculation:profiles.reduce((s,p)=>s+Number(p.points||0),0),rewardsCredited:rewardTotal,pendingWithdrawals:withdrawals.filter(w=>w.status==="pending").length,pendingPoints:sumStatus("pending"),approvedWithdrawals:withdrawals.filter(w=>w.status==="approved").length,approvedPoints:sumStatus("approved"),paidWithdrawals:withdrawals.filter(w=>w.status==="paid").length,paidPoints:sumStatus("paid"),discrepancies:users.filter(u=>u.difference!==0).length},users:filteredUsers.slice(0,200),transactions:selectedTransactions});
-  }catch(error){console.error("Admin wallet overview error:",error);return res.status(500).json({success:false,error:"Unable to load wallet overview"});}
+  }catch(error){console.error("Admin wallet overview error:",error);return res.status(500).json({success:false,error:"Wallet overview query failed",diagnostic:process.env.NODE_ENV==="production"?(error?.message||"Unknown server error"):String(error)});}
 }
