@@ -964,11 +964,6 @@ function App() {
           )}
           {(taskProvider === "offerwall" || taskProvider === "clix") && (
             <div className="tasks-fullscreen-wall">
-              <div className="tasks-fullscreen-brand" aria-label="Pocketly Earn">
-                <span className="tasks-fullscreen-brand-mark">P</span>
-                <span className="tasks-fullscreen-brand-name">POCKETLY <small>EARN</small></span>
-                <span className="tasks-fullscreen-brand-tag">PARTNER TASKS</span>
-              </div>
               <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
               {taskProvider === "offerwall" && (
                 offerwallUrl ? (
