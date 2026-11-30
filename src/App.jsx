@@ -107,33 +107,6 @@ function App() {
 
   const watchAdvertisements = async () => {
     if (adLoading) return;
-    if (connectionStatus !== "Verified and connected") {
-      notify("Please wait until your Telegram account is verified.");
-      return;
-    }
-    const showAd = window.show_12353520;
-    if (typeof showAd !== "function") {
-      notify("The Monetag advertisement service is unavailable. Please try again.");
-      return;
-    }
-    setAdLoading(true);
-    try {
-      const result = await showAd();
-      if (result?.reward_event_type === "valued") {
-        notify("Your ad view was recorded. Your reward will be credited after Monetag verification.");
-      } else {
-        notify("A rewarded ad was not confirmed. No points were added.");
-      }
-    } catch (error) {
-      console.error("Pocketly Monetag error:", error);
-      notify("Advertisement unavailable. Please try again later.");
-    } finally {
-      setAdLoading(false);
-    }
-  };
-
-  const watchAdvertisements = async () => {
-    if (adLoading) return;
 
     if (connectionStatus !== "Verified and connected") {
       notify("Please wait until your Telegram account is verified.");
@@ -962,7 +935,6 @@ function App() {
     if (tab === "Tasks") {
       const providerCards = [
         { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "🎯", tag: "POCKETLY TASKS" },
-        { id: "monetag", title: "Watch Ads", description: "Watch rewarded advertisements and earn after verified completion.", icon: "▶️", tag: "REWARDED ADS" },
         { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "🌐", tag: "PARTNER OFFERS" },
         { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" },
       ];
