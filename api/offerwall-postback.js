@@ -33,7 +33,7 @@ export default async function handler(req,res) {
     }
     const p=collectParams(req);
     const subId=p.subId, transId=p.transId, rewardRaw=p.reward, status=p.status || "1";
-    if (!/^\\d{1,20}$/.test(subId || "") || typeof transId !== "string" || !transId.trim() || transId.length > 200) {
+    if (!/^\d{1,20}$/.test(subId || "") || typeof transId !== "string" || !transId.trim() || transId.length > 200) {
       return res.status(400).send("Invalid user or transaction");
     }
     if (!["1","2"].includes(status)) return res.status(400).send("Unsupported status");
