@@ -517,6 +517,20 @@ function App() {
     };
   }, []);
 
+  // Refresh the wallet whenever the Mini App becomes visible again (for example, after returning from ClixWall).
+  useEffect(() => {
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") refreshBalance();
+    };
+
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [telegramUser?.id]);
+
   useEffect(() => {
     if (tab === "Admin" && isAdmin) { loadAdminRequests(); loadWalletOverview(""); }
     if (tab === "Activity") loadActivity();
