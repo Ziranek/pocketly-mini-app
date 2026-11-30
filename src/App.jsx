@@ -928,12 +928,13 @@ function App() {
         { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "🎯", tag: "POCKETLY TASKS" },
         { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "🌐", tag: "PARTNER OFFERS" },
         { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" },
-        { id: "advertsreward", title: "AdvertsReward", description: "Explore additional partner offers, surveys and app tasks.", icon: "🎁", tag: "NEW OFFER PARTNER" }
+        { id: "advertsreward-offerwall", title: "AdvertsReward Offerwall", description: "Discover partner offers, surveys and app-install opportunities.", icon: "🎁", tag: "PARTNER OFFERWALL" },
+        { id: "advertsreward-social", title: "AdvertsReward Social Tasks", description: "Complete social activities and tasks through the embedded widget.", icon: "🤝", tag: "SOCIAL TASKS" }
       ];
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
         <section className="section rewards-page tasks-hub">
-          {!(taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward") && (
+          {!(taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward-offerwall" || taskProvider === "advertsreward-social") && (
             <>
           <div className="tasks-heading">
             <span className="watch-kicker">POCKETLY TASK CENTRE</span>
@@ -954,7 +955,7 @@ function App() {
           )}
             </>
           )}
-          {(taskProvider === "offerwall" || taskProvider === "clix") && (
+          {(taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward-offerwall" || taskProvider === "advertsreward-social") && (
             <div className="tasks-fullscreen-wall">
               <div className="tasks-fullscreen-brand" aria-label="Pocketly Earn">
                 <span className="tasks-fullscreen-brand-mark">P</span>
@@ -978,9 +979,15 @@ function App() {
                 ) : (
                   <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
                 )
+              ) : taskProvider === "advertsreward-offerwall" ? (
+                telegramUser?.id ? (
+                  <iframe className="tasks-fullscreen-frame" title="AdvertsReward offerwall" src={"https://advertsreward.com/w/" + ADVERTSREWARD_PLACEMENT_ID + "?uid=" + encodeURIComponent(String(telegramUser.id))} allow="clipboard-write" loading="eager" />
+                ) : (
+                  <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
+                )
               ) : (
                 telegramUser?.id ? (
-                  <iframe className="tasks-fullscreen-frame" title="AdvertsReward offers" src={"https://www.advertsreward.com/w/" + ADVERTSREWARD_PLACEMENT_ID + "/inline?uid=" + encodeURIComponent(String(telegramUser.id))} allow="clipboard-write" loading="eager" />
+                  <iframe className="tasks-fullscreen-frame" title="AdvertsReward social tasks" src={"https://www.advertsreward.com/w/" + ADVERTSREWARD_PLACEMENT_ID + "/inline?uid=" + encodeURIComponent(String(telegramUser.id))} allow="clipboard-write" loading="eager" />
                 ) : (
                   <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
                 )
@@ -1488,7 +1495,7 @@ function App() {
       ];
 
   return (
-    <div className={`app ${tab === "Tasks" && (taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward") ? "tasks-wall-open" : ""}`}>
+    <div className={`app ${tab === "Tasks" && (taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward-offerwall" || taskProvider === "advertsreward-social") ? "tasks-wall-open" : ""}`}>
       <header className="topbar">
         <div className="logo">P</div>
         <div>
