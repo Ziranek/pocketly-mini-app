@@ -35,13 +35,13 @@ export default async function handler(req, res) {
     return res.status(405).send("Method not allowed");
   }
   try {
-    const { CLIXWALL_POSTBACK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-    if (!CLIXWALL_POSTBACK_SECRET || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    const { CLIXWALL_NEW_POSTBACK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    if (!CLIXWALL_NEW_POSTBACK_SECRET || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       return res.status(500).send("Server configuration missing");
     }
 
     const params = collectParams(req);
-    if (!params.secret || !safeCompare(params.secret, CLIXWALL_POSTBACK_SECRET)) {
+    if (!params.secret || !safeCompare(params.secret, CLIXWALL_NEW_POSTBACK_SECRET)) {
       return res.status(403).send("Forbidden");
     }
 
