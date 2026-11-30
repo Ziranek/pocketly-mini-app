@@ -276,10 +276,10 @@ function App() {
 
     setMyWithdrawalsLoading(true);
     try {
-      const response = await fetch("/api/my-withdrawals", {
+      const response = await fetch("/api/withdrawals", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
+        body: JSON.stringify({ initData: tg.initData, scope: "member" })
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
@@ -305,10 +305,10 @@ function App() {
     setAdminLoading(true);
 
     try {
-      const response = await fetch("/api/admin-withdrawals", {
+      const response = await fetch("/api/withdrawals", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
+        body: JSON.stringify({ initData: tg.initData, scope: "admin" })
       });
 
       const result = await response.json();
