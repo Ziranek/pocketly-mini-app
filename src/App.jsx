@@ -1120,7 +1120,7 @@ function App() {
                   <div className="activity-info">
                     <strong>{person.name}</strong>
                     <small>
-                      {person.ads_completed} of 20 rewarded ads completed
+                      {person.tasks_completed} of 1 approved task completed
                     </small>
                     <div style={{
                       height: "6px",
