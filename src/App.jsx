@@ -70,6 +70,9 @@ function App() {
   const [adminTasks, setAdminTasks] = useState([]);
   const [showArchivedTasks, setShowArchivedTasks] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState(null);
+  const [offerwallUrl, setOfferwallUrl] = useState("");
+  const [offerwallLoading, setOfferwallLoading] = useState(false);
+  const [offerwallError, setOfferwallError] = useState("");
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
@@ -97,6 +100,33 @@ function App() {
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.error || "Task request failed.");
     return result;
+  };
+
+  const loadOfferwallLink = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) {
+      setOfferwallError("Open Pocketly inside Telegram to access partner offers.");
+      return;
+    }
+    setOfferwallLoading(true);
+    setOfferwallError("");
+    try {
+      const response = await fetch("/api/offerwall-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.url) {
+        throw new Error(result.error || "Offerwall.me is temporarily unavailable.");
+      }
+      setOfferwallUrl(result.url);
+    } catch (error) {
+      console.error("Pocketly Offerwall.me link error:", error);
+      setOfferwallError(error.message || "Unable to open Offerwall.me.");
+    } finally {
+      setOfferwallLoading(false);
+    }
   };
 
   const loadTasks = async () => {
@@ -420,7 +450,7 @@ function App() {
   useEffect(() => {
     if (tab === "Admin" && isAdmin) { loadAdminRequests(); loadWalletOverview(""); }
     if (tab === "Activity") loadActivity();
-    if (tab === "Tasks") loadTasks();
+    if (tab === "Tasks") { loadTasks(); loadOfferwallLink(); }
     if (tab === "Admin" && isAdmin) { loadTaskSubmissions(); loadAdminTasks(); }
   }, [tab, isAdmin]);
 
@@ -901,11 +931,41 @@ function App() {
           </div>
           <div className="withdraw-balance-card"><small>YOUR POINT BALANCE</small><strong>{points.toLocaleString()} <em>PTS</em></strong></div>
 
-          <div className="balance" style={{ marginTop: 14, padding: 0, overflow: "hidden" }}>
+          <div className="balance" style={{ marginTop: 14, padding: 0, overflow: "hidden", border: "1px solid #dcefe5" }}>
+            <div style={{ padding: "18px 16px 14px", background: "linear-gradient(135deg,#f0fbf5 0%,#ffffff 75%)" }}>
+              <span className="watch-kicker">FEATURED EARNING PARTNER</span>
+              <h3 style={{ marginTop: 8, color: "#087b50" }}>Offerwall.me</h3>
+              <p style={{ marginTop: 6 }}>Explore offers, surveys, paid-to-click ads, shortlinks and sponsored tasks. Verified rewards are added to your Pocketly balance.</p>
+            </div>
+            {offerwallUrl ? (
+              <iframe
+                title="Offerwall.me earning offers"
+                src={offerwallUrl}
+                width="100%"
+                height="760"
+                style={{ display: "block", width: "100%", border: 0, background: "#ffffff" }}
+                allow="clipboard-write"
+                loading="lazy"
+              />
+            ) : (
+              <div style={{ padding: 16 }}>
+                {offerwallError ? <div className="notice"><p>{offerwallError}</p></div> : <div className="notice"><p>{offerwallLoading ? "Preparing your secure Offerwall.me session…" : "Offerwall.me is ready to load."}</p></div>}
+                <button className="action-button" onClick={loadOfferwallLink} disabled={offerwallLoading} style={{ marginTop: 12 }}>
+                  {offerwallLoading ? "Loading…" : "Open Offerwall.me"}
+                </button>
+              </div>
+            )}
+            <div style={{ padding: "10px 16px", borderTop: "1px solid #edf2ef", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+              <small style={{ color: "#64746b" }}>Primary partner · Secure Telegram verification</small>
+              <button onClick={loadOfferwallLink} disabled={offerwallLoading} style={{ border: 0, background: "transparent", color: "#087b50", fontWeight: 700 }}>Refresh</button>
+            </div>
+          </div>
+
+          <div className="balance" style={{ marginTop: 16, padding: 0, overflow: "hidden" }}>
             <div style={{ padding: "18px 16px 12px" }}>
-              <span className="watch-kicker">PARTNER OFFERS</span>
-              <h3 style={{ marginTop: 8 }}>Explore more ways to earn</h3>
-              <p style={{ marginTop: 6 }}>Complete eligible offers, surveys and sponsored tasks. Pocketly will update your points after ClixWall confirms a conversion.</p>
+              <span className="watch-kicker">SECONDARY EARNING PARTNER</span>
+              <h3 style={{ marginTop: 8 }}>ClixWall</h3>
+              <p style={{ marginTop: 6 }}>Explore additional partner offers. Pocketly credits your balance after ClixWall verifies a conversion.</p>
             </div>
             {telegramUser?.id ? (
               <iframe
@@ -919,7 +979,7 @@ function App() {
               />
             ) : (
               <div className="notice" style={{ margin: "0 14px 14px" }}>
-                <p>Verifying your Pocketly account before loading partner offers…</p>
+                <p>Verifying your Pocketly account before loading ClixWall…</p>
               </div>
             )}
           </div>
