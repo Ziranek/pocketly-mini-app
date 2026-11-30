@@ -192,6 +192,23 @@ export default async function handler(req, res) {
       profile = data;
     }
 
+    // Count credited Monetag events for the current Lagos calendar day.
+    const lagosDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const dayStart = new Date(lagosDate + "T00:00:00+01:00");
+    const nextDay = new Date(dayStart.getTime() + 24 * 60 * 60 * 1000);
+    const { count: adsUsedToday, error: adsCountError } = await supabase
+      .from("reward_events")
+      .select("id", { count: "exact", head: true })
+      .eq("telegram_id", user.id)
+      .eq("status", "credited")
+      .like("event_id", String(user.id) + "\\_%")
+      .gte("created_at", dayStart.toISOString())
+      .lt("created_at", nextDay.toISOString());
+    if (adsCountError) {
+      console.error("Pocketly daily ad count:", adsCountError.message);
+      return res.status(500).json({ error: "Could not load daily ad progress" });
+    }
+
     // Fetch everyone who registered using this user's referral link.
     const { data: referredUsers, error: referredError } = await supabase
       .from("profiles")
@@ -256,6 +273,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       profile,
+      adsUsedToday: adsUsedToday || 0,
       referralLink: `https://t.me/Pocketlyearnbot?start=ref_${user.id}`,
       referrals: referralList,
       referralCount: referralList.length,
