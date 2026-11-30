@@ -23,10 +23,10 @@ function collectParams(req) {
   return values;
 }
 
-function parseUsd(value) {
+function parseAmount(value) {
   if (typeof value !== "string" || !/^\d{1,8}(?:\.\d{1,6})?$/.test(value)) return null;
   const amount = Number(value);
-  return Number.isFinite(amount) && amount > 0 && amount <= 10000 ? amount : null;
+  return Number.isFinite(amount) && amount > 0 && amount <= 100000000 ? amount : null;
 }
 
 export default async function handler(req, res) {
