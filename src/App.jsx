@@ -37,6 +37,8 @@ function App() {
   const [qualifiedReferrals, setQualifiedReferrals] = useState(0);
 
   const [withdrawPoints, setWithdrawPoints] = useState("2000");
+  const [payoutMethod, setPayoutMethod] = useState("Bank Transfer");
+  const [cryptoAddress, setCryptoAddress] = useState("");
   const [bankName, setBankName] = useState("");
   const [accountName, setAccountName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
@@ -535,8 +537,9 @@ function App() {
 
     const amount = Number(withdrawPoints);
 
-    if (!Number.isSafeInteger(amount) || amount < 2000) {
-      notify("The minimum withdrawal is 2,000 points.");
+    const minimumPoints = payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000;
+    if (!Number.isSafeInteger(amount) || amount < minimumPoints) {
+      notify(`The minimum ${payoutMethod === "USDT (BNB Chain)" ? "USDT" : "bank"} withdrawal is ${minimumPoints.toLocaleString()} points.`);
       return;
     }
 
@@ -545,7 +548,12 @@ function App() {
       return;
     }
 
-    if (
+    if (payoutMethod === "USDT (BNB Chain)") {
+      if (!/^0x[a-fA-F0-9]{40}$/.test(cryptoAddress.trim())) {
+        notify("Enter a valid USDT wallet address on BNB Smart Chain (BEP20).");
+        return;
+      }
+    } else if (
       !bankName.trim() ||
       !accountName.trim() ||
       !/^\d{10}$/.test(accountNumber.trim())
@@ -572,11 +580,12 @@ function App() {
         body: JSON.stringify({
           initData: tg.initData,
           points: amount,
-          payoutMethod: "Bank Transfer",
-          payoutDetails:
-            `Bank: ${bankName.trim()}\n` +
-            `Account Name: ${accountName.trim()}\n` +
-            `Account Number: ${accountNumber.trim()}`
+          payoutMethod,
+          payoutDetails: payoutMethod === "USDT (BNB Chain)"
+            ? cryptoAddress.trim()
+            : `Bank: ${bankName.trim()}\n` +
+              `Account Name: ${accountName.trim()}\n` +
+              `Account Number: ${accountNumber.trim()}`
         })
       });
 
@@ -592,7 +601,8 @@ function App() {
         points: amount
       });
 
-      setWithdrawPoints("2000");
+      setWithdrawPoints(payoutMethod === "USDT (BNB Chain)" ? "3000" : "2000");
+      setCryptoAddress("");
       setBankName("");
       setAccountName("");
       setAccountNumber("");
@@ -1146,36 +1156,46 @@ function App() {
           )}
 
           <form className="withdraw-form" onSubmit={submitWithdrawal}>
-            <div className="withdraw-form-heading"><h3>Withdrawal details</h3><small>Bank transfer</small></div>
-
-            <label>Points to withdraw</label>
-            <input type="number" min="2000" max={points} step="1" value={withdrawPoints}
-              onChange={(e) => setWithdrawPoints(e.target.value)} placeholder="Enter points" required />
-            <div className="withdraw-quick-amounts">
-              <button type="button" onClick={() => setWithdrawPoints("2000")}>2,000</button>
-              <button type="button" onClick={() => setWithdrawPoints(String(points))} disabled={points < 2000}>Max balance</button>
-            </div>
+            <div className="withdraw-form-heading"><h3>Withdrawal details</h3><small>{payoutMethod === "USDT (BNB Chain)" ? "Crypto payout" : "Bank transfer"}</small></div>
 
             <label>Payout method</label>
-            <div className="withdraw-method"><span className="withdraw-method-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>Bank transfer</strong><small>Nigerian bank account</small></span><b>Selected</b></div>
+            <select value={payoutMethod} onChange={(e) => { setPayoutMethod(e.target.value); setWithdrawPoints(e.target.value === "USDT (BNB Chain)" ? "3000" : "2000"); }} style={formInput}>
+              <option value="Bank Transfer">Bank transfer · Nigeria</option>
+              <option value="USDT (BNB Chain)">USDT · BNB Smart Chain (BEP20)</option>
+            </select>
 
-            <label>Bank name</label>
-            <input type="text" value={bankName} onChange={(e) => setBankName(e.target.value)}
-              placeholder="e.g. Access Bank" maxLength="100" autoComplete="off" required />
+            <label>Points to withdraw</label>
+            <input type="number" min={payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000} max={points} step="1" value={withdrawPoints}
+              onChange={(e) => setWithdrawPoints(e.target.value)} placeholder="Enter points" required />
+            <div className="withdraw-quick-amounts">
+              <button type="button" onClick={() => setWithdrawPoints(payoutMethod === "USDT (BNB Chain)" ? "3000" : "2000")}>{(payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000).toLocaleString()}</button>
+              <button type="button" onClick={() => setWithdrawPoints(String(points))} disabled={points < (payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000)}>Max balance</button>
+            </div>
 
-            <label>Account name</label>
-            <input type="text" value={accountName} onChange={(e) => setAccountName(e.target.value)}
-              placeholder="Name on your bank account" maxLength="150" autoComplete="name" required />
+            {payoutMethod === "USDT (BNB Chain)" ? <>
+              <div className="withdraw-method"><span className="withdraw-method-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>USDT on BNB Smart Chain</strong><small>BNB Chain · BEP20 network only</small></span><b>Selected</b></div>
+              <label>USDT wallet address (BEP20)</label>
+              <input type="text" value={cryptoAddress} onChange={(e) => setCryptoAddress(e.target.value.trim())}
+                placeholder="0x..." maxLength="42" autoComplete="off" required />
+              <small className="withdraw-secure-note">Only enter a wallet address that supports USDT on BNB Smart Chain (BEP20). Do not use an ERC20 or TRC20 address.</small>
+            </> : <>
+              <div className="withdraw-method"><span className="withdraw-method-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>Bank transfer</strong><small>Nigerian bank account</small></span><b>Selected</b></div>
+              <label>Bank name</label>
+              <input type="text" value={bankName} onChange={(e) => setBankName(e.target.value)}
+                placeholder="e.g. Access Bank" maxLength="100" autoComplete="off" required />
+              <label>Account name</label>
+              <input type="text" value={accountName} onChange={(e) => setAccountName(e.target.value)}
+                placeholder="Name on your bank account" maxLength="150" autoComplete="name" required />
+              <label>Account number</label>
+              <input type="text" inputMode="numeric" value={accountNumber}
+                onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0,10))}
+                placeholder="10-digit account number" maxLength="10" autoComplete="off" required />
+            </>}
 
-            <label>Account number</label>
-            <input type="text" inputMode="numeric" value={accountNumber}
-              onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0,10))}
-              placeholder="10-digit account number" maxLength="10" autoComplete="off" required />
-
-            <button type="submit" className="action-button withdraw-submit" disabled={withdrawLoading || points < 2000}>
-              {withdrawLoading ? "Submitting request..." : points < 2000 ? "Minimum 2,000 points required" : "Submit withdrawal request"}
+            <button type="submit" className="action-button withdraw-submit" disabled={withdrawLoading || points < (payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000)}>
+              {withdrawLoading ? "Submitting request..." : points < (payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000) ? `Minimum ${payoutMethod === "USDT (BNB Chain)" ? "3,000" : "2,000"} points required` : "Submit withdrawal request"}
             </button>
-            <small className="withdraw-secure-note"><PocketIcon name="shield" size={14}/> Check your bank details carefully before submitting.</small>
+            <small className="withdraw-secure-note"><PocketIcon name="shield" size={14}/> Check your payout details carefully before submitting.</small>
           </form>
 
           <div className="withdraw-history">
