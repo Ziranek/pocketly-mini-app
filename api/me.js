@@ -207,7 +207,7 @@ export default async function handler(req, res) {
       referred => referred.telegram_id
     );
 
-    let adCounts = {};
+    let taskCounts = {};
     let rewardedIds = new Set();
 
     if (referredIds.length > 0) {
@@ -216,16 +216,16 @@ export default async function handler(req, res) {
         .select("telegram_id, event_id")
         .in("telegram_id", referredIds)
         .eq("status", "credited")
-        .not("event_id", "like", "task\\_%");
+        .like("event_id", "task\\_%");
 
       if (eventsError) {
-        console.error("Pocketly referral ad counts:", eventsError.message);
+        console.error("Pocketly referral task counts:", eventsError.message);
         return res.status(500).json({ error: "Could not load referral progress" });
       }
 
       for (const event of events || []) {
-        adCounts[event.telegram_id] =
-          (adCounts[event.telegram_id] || 0) + 1;
+        taskCounts[event.telegram_id] =
+          (taskCounts[event.telegram_id] || 0) + 1;
       }
 
       const { data: rewards, error: rewardsError } = await supabase
@@ -248,7 +248,7 @@ export default async function handler(req, res) {
       name:
         [referred.first_name, referred.last_name].filter(Boolean).join(" ") ||
         (referred.username ? `@${referred.username}` : "Pocketly user"),
-      ads_completed: adCounts[referred.telegram_id] || 0,
+      tasks_completed: taskCounts[referred.telegram_id] || 0,
       qualified: rewardedIds.has(referred.telegram_id),
       points_earned: rewardedIds.has(referred.telegram_id) ? 50 : 0
     }));
