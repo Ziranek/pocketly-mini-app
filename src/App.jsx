@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 
 // Public ClixWall website key; never use this as the private postback secret.
 const CLIXWALL_PUBLIC_KEY = "0775522a94d02b6d23b96b608c4aeb5e";
-const ADVERTSREWARD_PLACEMENT_ID = "cxrgr2T3gEjklhDMhXFx8Wsydd63VuiI";
+const ADVERTSREWARD_PLACEMENT_ID = "8oW3VuGOet83oHq4X0v7HqmFksAZwn7q";
 
 
 const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
