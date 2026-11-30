@@ -1508,7 +1508,7 @@ function App() {
       ];
 
   return (
-    <div className="app">
+    <div className={`app${taskProvider === "offerwall" || taskProvider === "clix" ? " tasks-wall-open" : ""}`}>
       <header className="topbar">
         <div className="logo">P</div>
         <div>
