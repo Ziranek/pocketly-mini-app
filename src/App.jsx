@@ -970,7 +970,7 @@ function App() {
                 <span className="tasks-fullscreen-brand-tag">PARTNER TASKS</span>
               </div>
               <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
-              {taskProvider === "offerwall" ? (
+              {taskProvider === "offerwall" && (
                 offerwallUrl ? (
                   <iframe className="tasks-fullscreen-frame" title="Offerwall.me earning offers" src={offerwallUrl} allow="clipboard-write" loading="eager" />
                 ) : (
@@ -980,13 +980,14 @@ function App() {
                     {offerwallError && <p>{offerwallError}</p>}
                   </div>
                 )
-                  ) : taskProvider === "clix" ? (
+              )}
+              {taskProvider === "clix" && (
                 telegramUser?.id ? (
                   <iframe className="tasks-fullscreen-frame" title="ClixWall offers" src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"} allow="clipboard-write" loading="eager" />
                 ) : (
                   <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
                 )
-              )
+              )}
             </div>
           )}
           {taskProvider === "community" && (
