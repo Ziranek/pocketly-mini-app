@@ -640,3 +640,17 @@ footer button{min-width:0;max-width:none}
   height:0;
   max-height:none;
 }
+
+
+/* Keep the partner-wall Back control clearly below Telegram's iPhone close control */
+.app.tasks-wall-open .tasks-fullscreen-wall{
+  padding-top:max(76px,calc(env(safe-area-inset-top,0px) + 64px)) !important;
+}
+.app.tasks-wall-open .tasks-fullscreen-back{
+  position:relative !important;
+  z-index:1001 !important;
+  flex:0 0 34px !important;
+  height:34px !important;
+  min-height:34px !important;
+  margin:0 !important;
+}
