@@ -58,12 +58,16 @@ export default async function handler(req, res) {
     // Unknown statuses are rejected; verify the dashboard's test callback before launch.
     if (!["1", "2"].includes(params.status)) return res.status(400).send("Unsupported conversion status");
 
-    const payoutUsd = parseUsd(params.user_payout_usd);
-    if (payoutUsd === null) return res.status(400).send("Invalid user payout");
-
-    // Pocketly conversion: $1 USD = 3,000 points.
-    const points = Math.round(payoutUsd * 3000);
-    if (!Number.isSafeInteger(points) || points < 1) return res.status(400).send("Payout is below the minimum reward");
+    // ClixWall's user_payout is already denominated in Pocketly's configured currency (PTS).
+    // Prefer it to preserve fractional PTS; use USD conversion only for legacy callbacks.
+    const directPoints = params.user_payout ? parseAmount(params.user_payout) : null;
+    const payoutUsd = params.user_payout_usd ? parseAmount(params.user_payout_usd) : null;
+    if (params.user_payout && directPoints === null) return res.status(400).send("Invalid user payout");
+    if (!params.user_payout && payoutUsd === null) return res.status(400).send("Invalid user payout");
+    const points = directPoints !== null ? directPoints : payoutUsd * 3000;
+    if (!Number.isFinite(points) || points <= 0 || points > 100000000) {
+      return res.status(400).send("Payout is outside the allowed range");
+    }
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false }
