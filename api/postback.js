@@ -14,13 +14,13 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { POSTBACK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-    if (!POSTBACK_SECRET || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    const { MONETAG_POSTBACK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    if (!MONETAG_POSTBACK_SECRET || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       return res.status(500).send("Server configuration missing");
     }
 
     const { secret, ymid, event_type, reward_event_type } = req.query || {};
-    if (typeof secret !== "string" || !safeCompare(secret, POSTBACK_SECRET)) {
+    if (typeof secret !== "string" || !safeCompare(secret, MONETAG_POSTBACK_SECRET)) {
       return res.status(403).send("Forbidden");
     }
     if (typeof ymid !== "string" || !ymid || ymid.length > 200) {
