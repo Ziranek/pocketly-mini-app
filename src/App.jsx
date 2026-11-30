@@ -572,7 +572,7 @@ function App() {
     }
 
     const shareText =
-      "Join me on Pocketly! Complete rewarded ads and explore rewards.";
+      "Join me on Pocketly! Complete community tasks, earn points and explore rewards.";
 
     const shareUrl =
       "https://t.me/share/url?url=" +
@@ -1071,7 +1071,7 @@ function App() {
             </button>
 
             <small style={{ display: "block", marginTop: "15px" }}>
-              Your friend must complete 20 successfully rewarded ads
+              Your friend must complete at least one approved community task
               before you receive 50 referral points.
             </small>
           </div>
@@ -1131,7 +1131,7 @@ function App() {
                     }}>
                       <div style={{
                         height: "100%",
-                        width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`,
+                        width: `${Math.min(person.tasks_completed / 1 * 100, 100)}%`,
                         background: "#087b50",
                         borderRadius: "10px"
                       }} />
