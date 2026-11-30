@@ -7,8 +7,26 @@ function getWebhookSecret(token) {
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).send("Method not allowed");
   const token = process.env.TELEGRAM_BOT_TOKEN;
+  // One-time setup shares this function with the Telegram update receiver.
+  if (req.method === "GET" && req.query?.setup === "1") {
+    if (!token) return res.status(500).json({ error: "Bot token is not configured" });
+    const webhookUrl = "https://pocketly-mini-app.vercel.app/api/telegram-webhook";
+    const response = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        url: webhookUrl,
+        secret_token: getWebhookSecret(token),
+        allowed_updates: ["message"],
+        drop_pending_updates: false
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) return res.status(502).json({ error: result.description || "Webhook setup failed" });
+    return res.status(200).json({ success: true, message: "Pocketly /start welcome message is configured.", webhook: webhookUrl });
+  }
+  if (req.method !== "POST") return res.status(405).send("Method not allowed");
   if (!token) return res.status(500).send("Bot token is not configured");
   const expected = getWebhookSecret(token);
   const received = req.headers["x-telegram-bot-api-secret-token"];
