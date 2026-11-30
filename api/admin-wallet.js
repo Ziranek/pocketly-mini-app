@@ -19,7 +19,7 @@ export default async function handler(req,res){
   if(req.method!=="POST") return res.status(405).json({success:false,error:"Method not allowed"});
   try{
     const admin=verifyTelegram(req.body?.initData,process.env.TELEGRAM_BOT_TOKEN);
-    if(String(admin?.id)!==String(process.env.ADMIN_TELEGRAM_ID||"8746260958")) return res.status(403).json({success:false,error:"Admin access denied"});
+    if(!process.env.ADMIN_TELEGRAM_ID || String(admin?.id)!==String(process.env.ADMIN_TELEGRAM_ID)) return res.status(403).json({success:false,error:"Admin access denied"});
     const [pr,wr,dr]=await Promise.all([
       supabase.from("profiles").select("telegram_id,first_name,last_name,username,points,created_at"),
       supabase.from("wallet_transactions").select("telegram_id,transaction_type,points,reference_id,created_at"),
