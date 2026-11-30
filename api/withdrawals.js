@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     }
 
     if (scope === "admin") {
-      if (String(user.id) !== String(process.env.ADMIN_TELEGRAM_ID || "8746260958")) {
+      if (!process.env.ADMIN_TELEGRAM_ID || String(user.id) !== String(process.env.ADMIN_TELEGRAM_ID)) {
         return res.status(403).json({ success: false, error: "Admin access denied" });
       }
       const { data, error } = await supabase
