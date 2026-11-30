@@ -1,10 +1,6 @@
 
 import React, { useState, useEffect } from "react";
 
-// Public ClixWall website key; never use this as the private postback secret.
-const CLIXWALL_PUBLIC_KEY = "0775522a94d02b6d23b96b608c4aeb5e";
-
-
 const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
   const common = { fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round" };
   const paths = {
@@ -26,7 +22,6 @@ const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
 function App() {
   const [tab, setTab] = useState("Admin");
   const [message, setMessage] = useState("");
-  const [adLoading, setAdLoading] = useState(false);
   const [withdrawLoading, setWithdrawLoading] = useState(false);
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
@@ -72,10 +67,7 @@ function App() {
   const [adminTasks, setAdminTasks] = useState([]);
   const [showArchivedTasks, setShowArchivedTasks] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState(null);
-  const [offerwallUrl, setOfferwallUrl] = useState("");
-  const [offerwallLoading, setOfferwallLoading] = useState(false);
-  const [offerwallError, setOfferwallError] = useState("");
-  const [taskProvider, setTaskProvider] = useState("");
+  const [taskProvider, setTaskProvider] = useState("community");
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
@@ -103,33 +95,6 @@ function App() {
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.error || "Task request failed.");
     return result;
-  };
-
-  const loadOfferwallLink = async () => {
-    const tg = window.Telegram?.WebApp;
-    if (!tg?.initData) {
-      setOfferwallError("Open Pocketly inside Telegram to access partner offers.");
-      return;
-    }
-    setOfferwallLoading(true);
-    setOfferwallError("");
-    try {
-      const response = await fetch("/api/offerwall-link", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success || !result.url) {
-        throw new Error(result.error || "Offerwall.me is temporarily unavailable.");
-      }
-      setOfferwallUrl(result.url);
-    } catch (error) {
-      console.error("Pocketly Offerwall.me link error:", error);
-      setOfferwallError(error.message || "Unable to open Offerwall.me.");
-    } finally {
-      setOfferwallLoading(false);
-    }
   };
 
   const loadTasks = async () => {
@@ -453,76 +418,9 @@ function App() {
   useEffect(() => {
     if (tab === "Admin" && isAdmin) { loadAdminRequests(); loadWalletOverview(""); }
     if (tab === "Activity") loadActivity();
-    if (tab === "Tasks") { loadTasks(); loadOfferwallLink(); }
+    if (tab === "Tasks") loadTasks();
     if (tab === "Admin" && isAdmin) { loadTaskSubmissions(); loadAdminTasks(); }
   }, [tab, isAdmin]);
-
-  const watchAdvertisements = async () => {
-    if (adLoading) return;
-
-    if (connectionStatus !== "Verified and connected") {
-      notify("Please wait until your Telegram account is verified.");
-      return;
-    }
-
-    const showAd = window.show_12353520;
-
-    if (typeof showAd !== "function") {
-      notify("The advertisement service is unavailable. Please try again.");
-      return;
-    }
-
-    if (!telegramUser?.id) {
-      notify("Telegram user information is unavailable.");
-      return;
-    }
-
-    setAdLoading(true);
-    setMessage("Preparing your advertisement...");
-
-    try {
-      const startingPoints = points;
-      const ymid = `${telegramUser.id}_${crypto.randomUUID()}`;
-
-      const result = await showAd({
-        ymid,
-        requestVar: "home_watch_ad"
-      });
-
-      if (result?.reward_event_type !== "valued") {
-        notify("No paid reward was confirmed. No points were added.");
-        return;
-      }
-
-      notify("Ad completed. Waiting for your reward confirmation...");
-
-      let rewardReceived = false;
-
-      for (let attempt = 0; attempt < 12; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        const latestPoints = await refreshBalance();
-
-        if (
-          latestPoints !== null &&
-          latestPoints >= startingPoints + 10
-        ) {
-          rewardReceived = true;
-          break;
-        }
-      }
-
-      notify(
-        rewardReceived
-          ? "Success! Your 10-point reward has been added."
-          : "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
-      );
-    } catch (error) {
-      console.error("Pocketly ad error:", error);
-      notify("Advertisement unavailable. Please try again later.");
-    } finally {
-      setAdLoading(false);
-    }
-  };
 
   const submitWithdrawal = async (event) => {
     event.preventDefault();
@@ -935,13 +833,11 @@ function App() {
     if (tab === "Tasks") {
       const providerCards = [
         { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "🎯", tag: "POCKETLY TASKS" },
-        { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "🌐", tag: "PARTNER OFFERS" },
-        { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" },
       ];
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
         <section className="section rewards-page tasks-hub">
-          {!(taskProvider === "offerwall" || taskProvider === "clix") && (
+          {true && (
             <>
           <div className="tasks-heading">
             <span className="watch-kicker">POCKETLY TASK CENTRE</span>
@@ -961,34 +857,6 @@ function App() {
             </div>
           )}
             </>
-          )}
-          {(taskProvider === "offerwall" || taskProvider === "clix") && (
-            <div className="tasks-fullscreen-wall">
-              <div className="tasks-fullscreen-brand" aria-label="Pocketly Earn">
-                <span className="tasks-fullscreen-brand-mark">P</span>
-                <span className="tasks-fullscreen-brand-name">POCKETLY <small>EARN</small></span>
-                <span className="tasks-fullscreen-brand-tag">PARTNER TASKS</span>
-              </div>
-              <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
-              {taskProvider === "offerwall" && (
-                offerwallUrl ? (
-                  <iframe className="tasks-fullscreen-frame" title="Offerwall.me earning offers" src={offerwallUrl} allow="clipboard-write" loading="eager" />
-                ) : (
-                  <div className="tasks-fullscreen-loading">
-                    <strong>{offerwallLoading ? "Preparing your offers…" : "Offerwall.me is not ready"}</strong>
-                    {!offerwallLoading && <button className="action-button" onClick={loadOfferwallLink}>Try again</button>}
-                    {offerwallError && <p>{offerwallError}</p>}
-                  </div>
-                )
-              )}
-              {taskProvider === "clix" && (
-                telegramUser?.id ? (
-                  <iframe className="tasks-fullscreen-frame" title="ClixWall offers" src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"} allow="clipboard-write" loading="eager" />
-                ) : (
-                  <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
-                )
-              )}
-            </div>
           )}
           {taskProvider === "community" && (
             <div className="tasks-community-screen">
@@ -1016,45 +884,6 @@ function App() {
       );
     }
 
-    if (tab === "Watch") {
-      return (
-        <section className="section watch-page">
-          <div className="watch-intro">
-            <span className="watch-kicker">POCKETLY REWARDS</span>
-            <h2>Turn a moment into points.</h2>
-            <p>Watch a sponsored advertisement. When the provider confirms a valued completion, your points are credited to your balance.</p>
-            <div className="watch-stats">
-              <div><small>Reward per verified ad</small><strong>+10 <em>PTS</em></strong></div>
-              <div><small>Daily earning limit</small><strong>20 <em>ADS</em></strong></div>
-            </div>
-          </div>
-
-          <div className="watch-action-card">
-            <div className="watch-orbit watch-orbit-one"></div>
-            <div className="watch-orbit watch-orbit-two"></div>
-            <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
-              onClick={watchAdvertisements} disabled={adLoading || connectionStatus !== "Verified and connected"}>
-              <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
-              <strong>{adLoading ? "Preparing ad…" : "Watch an ad"}</strong>
-              <small>{adLoading ? "Please keep this screen open" : "Earn 10 points after verification"}</small>
-            </button>
-            <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
-          </div>
-
-          <div className="watch-how">
-            <h3>How earning works</h3>
-            <div className="watch-step"><span>01</span><div><strong>Start an advertisement</strong><small>Tap the gold button to load an available sponsored ad.</small></div></div>
-            <div className="watch-step"><span>02</span><div><strong>Complete the ad</strong><small>Follow the ad provider's instructions until it finishes.</small></div></div>
-            <div className="watch-step"><span>03</span><div><strong>Get verified</strong><small>Pocketly checks the provider's reward event before adding points.</small></div></div>
-          </div>
-
-          <div className="watch-balance-row">
-            <div><small>Your current balance</small><strong>{points.toLocaleString()} PTS</strong></div>
-            <button onClick={refreshBalance}>Refresh balance</button>
-          </div>
-        </section>
-      );
-    }
 
     if (tab === "Activity") {
       const visibleActivity = activityFilter === "all"
@@ -1442,21 +1271,6 @@ function App() {
         <section className="section">
           <h3>Explore activities</h3>
 
-          <button
-            className="activity"
-            onClick={() => setTab("Watch")}
-            disabled={adLoading}
-          >
-            <div className="activity-icon"><PocketIcon name="play" size={21} /></div>
-            <div className="activity-info">
-              <strong>
-                {adLoading ? "Loading advertisement..." : "Watch advertisements"}
-              </strong>
-              <small>View available rewarded advertisements.</small>
-            </div>
-            <span>→</span>
-          </button>
-
           <button className="activity" onClick={() => setTab("Tasks")}>
             <div className="activity-icon"><PocketIcon name="gift" size={21} /></div>
             <div className="activity-info">
@@ -1492,7 +1306,6 @@ function App() {
     ? [ { name: "Admin", icon: "settings" } ]
     : [
         { name: "Home", icon: "home" },
-        { name: "Watch", icon: "play" },
         { name: "Tasks", icon: "gift" },
         { name: "Activity", icon: "mail" },
         { name: "Withdraw", icon: "wallet" },
@@ -1501,7 +1314,7 @@ function App() {
       ];
 
   return (
-    <div className={`app ${tab === "Tasks" && (taskProvider === "offerwall" || taskProvider === "clix") ? "tasks-wall-open" : ""}`}>
+    <div className="app">
       <header className="topbar">
         <div className="logo">P</div>
         <div>
