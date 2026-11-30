@@ -510,3 +510,54 @@ footer button{min-width:0;max-width:none}
 .tasks-fullscreen-loading{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;color:#24362b}
 .tasks-fullscreen-loading p{max-width:34ch;color:#7c897f;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .tasks-fullscreen-loading .action-button{max-width:240px}
+
+
+/* Responsive partner offerwalls: fit the Telegram/iOS viewport without clipping */
+.tasks-fullscreen-wall{
+  inset:0;
+  width:100%;
+  height:var(--tg-viewport-height,100dvh);
+  min-height:0;
+  padding-top:max(88px,calc(env(safe-area-inset-top,0px) + 88px),calc(var(--tg-safe-area-inset-top,0px) + 88px));
+  padding-bottom:max(0px,env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+.tasks-fullscreen-brand{
+  top:max(12px,env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px));
+}
+.tasks-fullscreen-back{
+  flex:0 0 44px;
+  min-height:44px;
+  width:100%;
+  box-sizing:border-box;
+}
+.tasks-fullscreen-frame{
+  display:block;
+  flex:1 1 0;
+  width:100%;
+  max-width:100%;
+  height:0;
+  min-height:0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  border:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.tasks-fullscreen-loading{
+  flex:1 1 0;
+  min-height:0;
+  width:100%;
+  box-sizing:border-box;
+  overflow:auto;
+}
+@supports not (height:100dvh){
+  .tasks-fullscreen-wall{height:100vh}
+}
+@media(max-width:480px){
+  .tasks-fullscreen-wall{padding-left:0;padding-right:0}
+  .tasks-fullscreen-brand{left:12px;right:12px}
+}
