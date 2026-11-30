@@ -1,6 +1,10 @@
 
 import React, { useState, useEffect } from "react";
 
+// Public ClixWall website key; never use this as the private postback secret.
+const CLIXWALL_PUBLIC_KEY = "0775522a94d02b6d23b96b608c4aeb5e";
+
+
 const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
   const common = { fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round" };
   const paths = {
@@ -67,7 +71,10 @@ function App() {
   const [adminTasks, setAdminTasks] = useState([]);
   const [showArchivedTasks, setShowArchivedTasks] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState(null);
-  const [taskProvider, setTaskProvider] = useState("community");
+  const [offerwallUrl, setOfferwallUrl] = useState("");
+  const [offerwallLoading, setOfferwallLoading] = useState(false);
+  const [offerwallError, setOfferwallError] = useState("");
+  const [taskProvider, setTaskProvider] = useState("");
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
@@ -95,6 +102,33 @@ function App() {
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.error || "Task request failed.");
     return result;
+  };
+
+  const loadOfferwallLink = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) {
+      setOfferwallError("Open Pocketly inside Telegram to access partner offers.");
+      return;
+    }
+    setOfferwallLoading(true);
+    setOfferwallError("");
+    try {
+      const response = await fetch("/api/offerwall-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.url) {
+        throw new Error(result.error || "Offerwall.me is temporarily unavailable.");
+      }
+      setOfferwallUrl(result.url);
+    } catch (error) {
+      console.error("Pocketly Offerwall.me link error:", error);
+      setOfferwallError(error.message || "Unable to open Offerwall.me.");
+    } finally {
+      setOfferwallLoading(false);
+    }
   };
 
   const loadTasks = async () => {
@@ -418,7 +452,7 @@ function App() {
   useEffect(() => {
     if (tab === "Admin" && isAdmin) { loadAdminRequests(); loadWalletOverview(""); }
     if (tab === "Activity") loadActivity();
-    if (tab === "Tasks") loadTasks();
+    if (tab === "Tasks") { loadTasks(); loadOfferwallLink(); }
     if (tab === "Admin" && isAdmin) { loadTaskSubmissions(); loadAdminTasks(); }
   }, [tab, isAdmin]);
 
@@ -572,7 +606,7 @@ function App() {
     }
 
     const shareText =
-      "Join me on Pocketly! Complete community tasks, earn points and explore rewards.";
+      "Join me on Pocketly! Complete rewarded ads and explore rewards.";
 
     const shareUrl =
       "https://t.me/share/url?url=" +
@@ -833,11 +867,13 @@ function App() {
     if (tab === "Tasks") {
       const providerCards = [
         { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "🎯", tag: "POCKETLY TASKS" },
+        { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "🌐", tag: "PARTNER OFFERS" },
+        { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" },
       ];
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
         <section className="section rewards-page tasks-hub">
-          {true && (
+          {!(taskProvider === "offerwall" || taskProvider === "clix") && (
             <>
           <div className="tasks-heading">
             <span className="watch-kicker">POCKETLY TASK CENTRE</span>
@@ -857,6 +893,34 @@ function App() {
             </div>
           )}
             </>
+          )}
+          {(taskProvider === "offerwall" || taskProvider === "clix") && (
+            <div className="tasks-fullscreen-wall">
+              <div className="tasks-fullscreen-brand" aria-label="Pocketly Earn">
+                <span className="tasks-fullscreen-brand-mark">P</span>
+                <span className="tasks-fullscreen-brand-name">POCKETLY <small>EARN</small></span>
+                <span className="tasks-fullscreen-brand-tag">PARTNER TASKS</span>
+              </div>
+              <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
+              {taskProvider === "offerwall" && (
+                offerwallUrl ? (
+                  <iframe className="tasks-fullscreen-frame" title="Offerwall.me earning offers" src={offerwallUrl} allow="clipboard-write" loading="eager" />
+                ) : (
+                  <div className="tasks-fullscreen-loading">
+                    <strong>{offerwallLoading ? "Preparing your offers…" : "Offerwall.me is not ready"}</strong>
+                    {!offerwallLoading && <button className="action-button" onClick={loadOfferwallLink}>Try again</button>}
+                    {offerwallError && <p>{offerwallError}</p>}
+                  </div>
+                )
+              )}
+              {taskProvider === "clix" && (
+                telegramUser?.id ? (
+                  <iframe className="tasks-fullscreen-frame" title="ClixWall offers" src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"} allow="clipboard-write" loading="eager" />
+                ) : (
+                  <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
+                )
+              )}
+            </div>
           )}
           {taskProvider === "community" && (
             <div className="tasks-community-screen">
@@ -1071,7 +1135,7 @@ function App() {
             </button>
 
             <small style={{ display: "block", marginTop: "15px" }}>
-              Your friend must complete at least one approved community task
+              Your friend must complete 20 successfully rewarded ads
               before you receive 50 referral points.
             </small>
           </div>
@@ -1131,7 +1195,7 @@ function App() {
                     }}>
                       <div style={{
                         height: "100%",
-                        width: `${Math.min(person.tasks_completed / 1 * 100, 100)}%`,
+                        width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`,
                         background: "#087b50",
                         borderRadius: "10px"
                       }} />
