@@ -619,3 +619,24 @@ footer button{min-width:0;max-width:none}
   flex:1 1 0;
   min-height:0;
 }
+
+
+/* Final top-gap correction: do not add Telegram content safe-area twice */
+.app.tasks-wall-open .tasks-fullscreen-wall{
+  padding-top:max(36px,env(safe-area-inset-top,0px)) !important;
+  padding-bottom:0 !important;
+}
+.app.tasks-wall-open .tasks-fullscreen-back{
+  flex:0 0 30px !important;
+  height:30px !important;
+  min-height:30px !important;
+  margin:0 6px 3px !important;
+  padding:0 9px !important;
+}
+.app.tasks-wall-open .tasks-fullscreen-frame,
+.app.tasks-wall-open .tasks-fullscreen-loading{
+  flex:1 1 0 !important;
+  min-height:0 !important;
+  height:0;
+  max-height:none;
+}
