@@ -931,7 +931,7 @@ function App() {
           </div>
           <div className="withdraw-balance-card"><small>YOUR POINT BALANCE</small><strong>{points.toLocaleString()} <em>PTS</em></strong></div>
 
-          <div className="balance" style={{ marginTop: 14, padding: 0, overflow: "hidden", border: "1px solid #dcefe5" }}>
+          <div id="offerwall-me-panel" data-partner="offerwall-me" className="balance offerwall-me-panel" style={{ display: "block", visibility: "visible", position: "relative", zIndex: 1, marginTop: 14, padding: 0, overflow: "hidden", border: "1px solid #dcefe5" }}>
             <div style={{ padding: "18px 16px 14px", background: "linear-gradient(135deg,#f0fbf5 0%,#ffffff 75%)" }}>
               <span className="watch-kicker">FEATURED EARNING PARTNER</span>
               <h3 style={{ marginTop: 8, color: "#087b50" }}>Offerwall.me</h3>
