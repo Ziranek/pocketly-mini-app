@@ -132,6 +132,73 @@ function App() {
     }
   };
 
+  const watchAdvertisements = async () => {
+    if (adLoading) return;
+
+    if (connectionStatus !== "Verified and connected") {
+      notify("Please wait until your Telegram account is verified.");
+      return;
+    }
+
+    const showAd = window.show_12353520;
+
+    if (typeof showAd !== "function") {
+      notify("The advertisement service is unavailable. Please try again.");
+      return;
+    }
+
+    if (!telegramUser?.id) {
+      notify("Telegram user information is unavailable.");
+      return;
+    }
+
+    setAdLoading(true);
+    setMessage("Preparing your advertisement...");
+
+    try {
+      const startingPoints = points;
+      const ymid = `${telegramUser.id}_${crypto.randomUUID()}`;
+
+      const result = await showAd({
+        ymid,
+        requestVar: "home_watch_ad"
+      });
+
+      if (result?.reward_event_type !== "valued") {
+        notify("No paid reward was confirmed. No points were added.");
+        return;
+      }
+
+      notify("Ad completed. Waiting for your reward confirmation...");
+
+      let rewardReceived = false;
+
+      for (let attempt = 0; attempt < 12; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        const latestPoints = await refreshBalance();
+
+        if (
+          latestPoints !== null &&
+          latestPoints >= startingPoints + 10
+        ) {
+          rewardReceived = true;
+          break;
+        }
+      }
+
+      notify(
+        rewardReceived
+          ? "Success! Your 10-point reward has been added."
+          : "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
+      );
+    } catch (error) {
+      console.error("Pocketly ad error:", error);
+      notify("Advertisement unavailable. Please try again later.");
+    } finally {
+      setAdLoading(false);
+    }
+  };
+
   const loadOfferwallLink = async () => {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) {
@@ -991,6 +1058,46 @@ function App() {
     }
 
 
+    if (tab === "Watch") {
+      return (
+        <section className="section watch-page">
+          <div className="watch-intro">
+            <span className="watch-kicker">POCKETLY REWARDS</span>
+            <h2>Turn a moment into points.</h2>
+            <p>Watch a sponsored advertisement. When the provider confirms a valued completion, your points are credited to your balance.</p>
+            <div className="watch-stats">
+              <div><small>Reward per verified ad</small><strong>+10 <em>PTS</em></strong></div>
+              <div><small>Daily earning limit</small><strong>20 <em>ADS</em></strong></div>
+            </div>
+          </div>
+
+          <div className="watch-action-card">
+            <div className="watch-orbit watch-orbit-one"></div>
+            <div className="watch-orbit watch-orbit-two"></div>
+            <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
+              onClick={watchAdvertisements} disabled={adLoading || connectionStatus !== "Verified and connected"}>
+              <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
+              <strong>{adLoading ? "Preparing ad…" : "Watch an ad"}</strong>
+              <small>{adLoading ? "Please keep this screen open" : "Earn 10 points after verification"}</small>
+            </button>
+            <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
+          </div>
+
+          <div className="watch-how">
+            <h3>How earning works</h3>
+            <div className="watch-step"><span>01</span><div><strong>Start an advertisement</strong><small>Tap the gold button to load an available sponsored ad.</small></div></div>
+            <div className="watch-step"><span>02</span><div><strong>Complete the ad</strong><small>Follow the ad provider's instructions until it finishes.</small></div></div>
+            <div className="watch-step"><span>03</span><div><strong>Get verified</strong><small>Pocketly checks the provider's reward event before adding points.</small></div></div>
+          </div>
+
+          <div className="watch-balance-row">
+            <div><small>Your current balance</small><strong>{points.toLocaleString()} PTS</strong></div>
+            <button onClick={refreshBalance}>Refresh balance</button>
+          </div>
+        </section>
+      );
+    }
+
     if (tab === "Activity") {
       const visibleActivity = activityFilter === "all"
         ? activityItems
@@ -1377,6 +1484,19 @@ function App() {
         <section className="section">
           <h3>Explore activities</h3>
 
+          <button
+            className="activity"
+            onClick={() => setTab("Watch")}
+            disabled={adLoading}
+          >
+            <div className="activity-icon"><PocketIcon name="play" size={21} /></div>
+            <div className="activity-info">
+              <strong>{adLoading ? "Loading advertisement..." : "Watch advertisements"}</strong>
+              <small>View available rewarded advertisements.</small>
+            </div>
+            <span>→</span>
+          </button>
+
           <button className="activity" onClick={() => setTab("Tasks")}>
             <div className="activity-icon"><PocketIcon name="gift" size={21} /></div>
             <div className="activity-info">
@@ -1412,6 +1532,7 @@ function App() {
     ? [ { name: "Admin", icon: "settings" } ]
     : [
         { name: "Home", icon: "home" },
+        { name: "Watch", icon: "play" },
         { name: "Tasks", icon: "gift" },
         { name: "Activity", icon: "mail" },
         { name: "Withdraw", icon: "wallet" },
