@@ -980,7 +980,7 @@ function App() {
                 )
               ) : (
                 telegramUser?.id ? (
-                  <iframe className="tasks-fullscreen-frame" title="AdvertsReward offers" src={"https://advertsreward.com/w/" + ADVERTSREWARD_PLACEMENT_ID + "?uid=" + encodeURIComponent(String(telegramUser.id))} allow="clipboard-write" loading="eager" />
+                  <iframe className="tasks-fullscreen-frame" title="AdvertsReward offers" src={"https://www.advertsreward.com/w/" + ADVERTSREWARD_PLACEMENT_ID + "/inline?uid=" + encodeURIComponent(String(telegramUser.id))} allow="clipboard-write" loading="eager" />
                 ) : (
                   <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
                 )
