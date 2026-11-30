@@ -491,3 +491,16 @@ footer button{min-width:0;max-width:none}
  .tasks-community-card{padding:14px 12px}
 }
 @media(hover:hover){.tasks-provider-card:hover{transform:translateY(-2px);border-color:#d8c28f;box-shadow:0 11px 24px rgba(39,32,17,.08)}}
+
+
+/* True full-screen partner offerwalls */
+.app.tasks-wall-open{width:100%;max-width:none;min-height:100dvh;padding:0;overflow:hidden;background:#fff}
+.app.tasks-wall-open>.topbar,.app.tasks-wall-open>footer{display:none!important}
+.app.tasks-wall-open>main{width:100%;height:100dvh;min-height:100dvh;padding:0!important;margin:0;overflow:hidden}
+.app.tasks-wall-open .tasks-hub{position:static;width:100%;height:100dvh;min-height:100dvh;margin:0;padding:0!important;overflow:hidden}
+.tasks-fullscreen-wall{position:fixed;z-index:999;inset:0;display:flex;flex-direction:column;width:100%;height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 7px) 0 env(safe-area-inset-bottom);box-sizing:border-box;background:#fff;overflow:hidden}
+.tasks-fullscreen-back{display:flex;align-items:center;flex:0 0 46px;width:100%;min-height:46px;padding:0 18px;border:0;border-bottom:1px solid #e9eee9;border-radius:0;background:#fff;color:#087b50;text-align:left;font-size:14px;font-weight:800;cursor:pointer}
+.tasks-fullscreen-frame{display:block;flex:1 1 auto;width:100%;height:calc(100dvh - 53px);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#fff;overflow:auto}
+.tasks-fullscreen-loading{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;color:#24362b}
+.tasks-fullscreen-loading p{max-width:34ch;color:#7c897f;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.tasks-fullscreen-loading .action-button{max-width:240px}
