@@ -29,6 +29,7 @@ function App() {
   const [withdrawLoading, setWithdrawLoading] = useState(false);
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
+  const [adsUsedToday, setAdsUsedToday] = useState(0);
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
@@ -107,6 +108,11 @@ function App() {
 
   const watchAdvertisements = async () => {
     if (adLoading) return;
+
+    if (adsUsedToday >= 20) {
+      notify("You have reached today’s limit of 20 ads. Come back tomorrow.");
+      return;
+    }
 
     if (connectionStatus !== "Verified and connected") {
       notify("Please wait until your Telegram account is verified.");
@@ -311,6 +317,7 @@ function App() {
 
       const latestPoints = Number(result.profile.points) || 0;
       setPoints(latestPoints);
+      setAdsUsedToday(Number(result.adsUsedToday) || 0);
       updateReferralData(result);
       return latestPoints;
     } catch (error) {
@@ -495,6 +502,7 @@ function App() {
 
         if (active) {
           setPoints(Number(result.profile.points) || 0);
+          setAdsUsedToday(Number(result.adsUsedToday) || 0);
           updateReferralData(result);
           setConnectionStatus("Verified and connected");
         }
@@ -1052,14 +1060,22 @@ function App() {
             </div>
           </div>
 
+          <div style={{ background: "linear-gradient(135deg, #ffffff 0%, #f4faf6 100%)", border: "1px solid #e3eee7", borderRadius: "20px", padding: "18px", margin: "16px 0", boxShadow: "0 8px 24px rgba(8, 123, 80, 0.06)" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "12px" }}>
+              <div><strong style={{ display: "block", color: "#173b2b", fontSize: "14px" }}>Daily ad progress</strong><small style={{ color: "#718278", fontSize: "12px" }}>Your daily limit resets at midnight</small></div>
+              <strong style={{ color: "#087b50", fontSize: "16px", whiteSpace: "nowrap" }}>{Math.max(20 - adsUsedToday, 0)} <span style={{ color: "#718278", fontSize: "12px", fontWeight: 600 }}>left</span></strong>
+            </div>
+            <div style={{ height: "10px", width: "100%", background: "#e5eee8", borderRadius: "20px", overflow: "hidden" }}><div style={{ height: "100%", width: `${Math.min(adsUsedToday / 20 * 100, 100)}%`, background: "linear-gradient(90deg, #087b50, #39b980)", borderRadius: "20px", transition: "width 350ms ease" }} /></div>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "9px", color: "#718278", fontSize: "11px", fontWeight: 600 }}><span>{Math.min(adsUsedToday, 20)} of 20 ads completed</span><span>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}%</span></div>
+          </div>
           <div className="watch-action-card">
             <div className="watch-orbit watch-orbit-one"></div>
             <div className="watch-orbit watch-orbit-two"></div>
             <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
-              onClick={watchAdvertisements} disabled={adLoading || connectionStatus !== "Verified and connected"}>
+              onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= 20 || connectionStatus !== "Verified and connected"}>
               <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
-              <strong>{adLoading ? "Preparing ad…" : "Watch an ad"}</strong>
-              <small>{adLoading ? "Please keep this screen open" : "Earn 10 points after verification"}</small>
+              <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
+              <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : "Earn 10 points after verification"}</small>
             </button>
             <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
           </div>
