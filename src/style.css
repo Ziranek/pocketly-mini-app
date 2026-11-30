@@ -561,3 +561,33 @@ footer button{min-width:0;max-width:none}
   .tasks-fullscreen-wall{padding-left:0;padding-right:0}
   .tasks-fullscreen-brand{left:12px;right:12px}
 }
+
+
+/* Compact partner wall header: leave room for Telegram's native close control */
+.tasks-fullscreen-wall{
+  padding-top:max(56px,calc(env(safe-area-inset-top,0px) + 56px),calc(var(--tg-safe-area-inset-top,0px) + 56px));
+}
+.tasks-fullscreen-back{
+  align-self:flex-start;
+  flex:0 0 38px;
+  width:auto;
+  min-height:38px;
+  margin:0 12px 6px;
+  padding:0 12px;
+  border:1px solid #e6eee8;
+  border-radius:11px;
+  background:#f7faf8;
+  color:#087b50;
+  font-size:12px;
+  line-height:1;
+}
+.tasks-fullscreen-frame{
+  flex:1 1 0;
+  width:100%;
+  height:0;
+  min-height:0;
+}
+.tasks-fullscreen-loading{
+  flex:1 1 0;
+  min-height:0;
+}
