@@ -84,36 +84,44 @@ export default async function handler(req, res) {
       });
     }
 
-    const requestedPoints = Number(points);
+    const allowedMethods = ["Bank Transfer", "USDT (BNB Chain)"];
 
-    if (
-      !Number.isSafeInteger(requestedPoints) ||
-      requestedPoints < 2000
-    ) {
-      return res.status(400).json({
-        success: false,
-        error: "Minimum withdrawal is 2000 points"
-      });
-    }
-
-    if (
-      typeof payoutMethod !== "string" ||
-      !["Bank Transfer"].includes(payoutMethod)
-    ) {
+    if (typeof payoutMethod !== "string" || !allowedMethods.includes(payoutMethod)) {
       return res.status(400).json({
         success: false,
         error: "Invalid payout method"
       });
     }
 
-    if (
-      typeof payoutDetails !== "string" ||
-      payoutDetails.trim().length < 5 ||
-      payoutDetails.trim().length > 500
-    ) {
+    const minimumPoints = payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000;
+    const requestedPoints = Number(points);
+
+    if (!Number.isSafeInteger(requestedPoints) || requestedPoints < minimumPoints) {
+      return res.status(400).json({
+        success: false,
+        error: `Minimum ${payoutMethod === "USDT (BNB Chain)" ? "USDT" : "bank"} withdrawal is ${minimumPoints} points`
+      });
+    }
+
+    if (typeof payoutDetails !== "string" || payoutDetails.trim().length > 500) {
       return res.status(400).json({
         success: false,
         error: "Please provide valid payment details"
+      });
+    }
+
+    if (payoutMethod === "USDT (BNB Chain)") {
+      const address = payoutDetails.trim();
+      if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
+        return res.status(400).json({
+          success: false,
+          error: "Enter a valid BNB Smart Chain (BEP20) wallet address."
+        });
+      }
+    } else if (payoutDetails.trim().length < 5) {
+      return res.status(400).json({
+        success: false,
+        error: "Please provide valid bank details"
       });
     }
 
