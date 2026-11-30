@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 
 // Public ClixWall website key; never use this as the private postback secret.
 const CLIXWALL_PUBLIC_KEY = "0775522a94d02b6d23b96b608c4aeb5e";
+const ADVERTSREWARD_PLACEMENT_ID = "cxrgr2T3gEjklhDMhXFx8Wsydd63VuiI";
 
 
 const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
@@ -926,12 +927,13 @@ function App() {
       const providerCards = [
         { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "🎯", tag: "POCKETLY TASKS" },
         { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "🌐", tag: "PARTNER OFFERS" },
-        { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" }
+        { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" },
+        { id: "advertsreward", title: "AdvertsReward", description: "Explore additional partner offers, surveys and app tasks.", icon: "🎁", tag: "NEW OFFER PARTNER" }
       ];
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
         <section className="section rewards-page tasks-hub">
-          {!(taskProvider === "offerwall" || taskProvider === "clix") && (
+          {!(taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward") && (
             <>
           <div className="tasks-heading">
             <span className="watch-kicker">POCKETLY TASK CENTRE</span>
@@ -970,9 +972,15 @@ function App() {
                     {offerwallError && <p>{offerwallError}</p>}
                   </div>
                 )
-              ) : (
+                  ) : taskProvider === "clix" ? (
                 telegramUser?.id ? (
                   <iframe className="tasks-fullscreen-frame" title="ClixWall offers" src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"} allow="clipboard-write" loading="eager" />
+                ) : (
+                  <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
+                )
+              ) : (
+                telegramUser?.id ? (
+                  <iframe className="tasks-fullscreen-frame" title="AdvertsReward offers" src={"https://advertsreward.com/w/" + ADVERTSREWARD_PLACEMENT_ID + "?uid=" + encodeURIComponent(String(telegramUser.id))} allow="clipboard-write" loading="eager" />
                 ) : (
                   <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
                 )
@@ -1480,7 +1488,7 @@ function App() {
       ];
 
   return (
-    <div className={`app ${tab === "Tasks" && (taskProvider === "offerwall" || taskProvider === "clix") ? "tasks-wall-open" : ""}`}>
+    <div className={`app ${tab === "Tasks" && (taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "advertsreward") ? "tasks-wall-open" : ""}`}>
       <header className="topbar">
         <div className="logo">P</div>
         <div>
