@@ -65,6 +65,7 @@ export default async function handler(req, res) {
     if (params.user_payout && directPoints === null) return res.status(400).send("Invalid user payout");
     if (!params.user_payout && payoutUsd === null) return res.status(400).send("Invalid user payout");
     const points = directPoints !== null ? directPoints : payoutUsd * 3000;
+    const recordedPayoutUsd = payoutUsd !== null ? payoutUsd : points / 3000;
     if (!Number.isFinite(points) || points <= 0 || points > 100000000) {
       return res.status(400).send("Payout is outside the allowed range");
     }
@@ -77,7 +78,7 @@ export default async function handler(req, res) {
       p_transaction_id: transactionId.trim(),
       p_status: params.status,
       p_points: points,
-      p_payout_usd: payoutUsd,
+      p_payout_usd: recordedPayoutUsd,
       p_offer_id: params.offer_id || null,
       p_offer_name: params.offer_name || null
     });
