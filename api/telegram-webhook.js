@@ -45,9 +45,8 @@ export default async function handler(req, res) {
       const welcome = [
         `Hey ${name}! 👋 Welcome to Pocketly.`,
         "",
-        "Pocketly is a rewards platform where you can earn points by:",
-        "🎬 Watching available advertisements",
-        "📲 Completing social media tasks",
+        "Pocketly is a rewards platform where you can earn points by completing community tasks and inviting friends:",
+        "📲 Completing community tasks",
         "🤝 Inviting friends to join",
         "",
         "Complete activities, collect points and request a withdrawal once you reach the minimum requirement.",
