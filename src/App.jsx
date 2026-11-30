@@ -1481,8 +1481,8 @@ function App() {
           <button className="activity" onClick={() => setTab("Tasks")}>
             <div className="activity-icon"><PocketIcon name="gift" size={21} /></div>
             <div className="activity-info">
-              <strong>My rewards</strong>
-              <small>Explore your rewards and points.</small>
+              <strong>Tasks</strong>
+              <small>Explore available tasks and earn points.</small>
             </div>
             <span>→</span>
           </button>
