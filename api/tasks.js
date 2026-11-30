@@ -19,7 +19,7 @@ export default async function handler(req,res) {
     if(!TELEGRAM_BOT_TOKEN||!SUPABASE_URL||!SUPABASE_SERVICE_ROLE_KEY) return res.status(500).json({error:"Server configuration is incomplete"});
     const user=verify(req.body?.initData,TELEGRAM_BOT_TOKEN);
     if(!user?.id) return res.status(401).json({error:"Telegram verification failed"});
-    const admin=String(user.id)===String(process.env.ADMIN_TELEGRAM_ID || "8746260958");
+    const admin=Boolean(process.env.ADMIN_TELEGRAM_ID) && String(user.id)===String(process.env.ADMIN_TELEGRAM_ID);
     const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
     const {action}=req.body||{};
     if(action==="list"){
