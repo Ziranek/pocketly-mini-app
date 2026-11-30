@@ -931,6 +931,8 @@ function App() {
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
         <section className="section rewards-page tasks-hub">
+          {!(taskProvider === "offerwall" || taskProvider === "clix") && (
+            <>
           <div className="tasks-heading">
             <span className="watch-kicker">POCKETLY TASK CENTRE</span>
             <h2>{selectedProvider ? selectedProvider.title : "Choose how you want to earn."}</h2>
@@ -948,20 +950,28 @@ function App() {
               ))}
             </div>
           )}
-          {taskProvider === "offerwall" && (
-            <div className="tasks-provider-screen">
-              <div className="tasks-screen-heading"><div><span className="watch-kicker">SECURE PARTNER SESSION</span><h3>Offerwall.me</h3></div><button onClick={loadOfferwallLink} disabled={offerwallLoading}>{offerwallLoading ? "Loading…" : "Refresh"}</button></div>
-              {offerwallUrl ? <iframe className="tasks-partner-frame" title="Offerwall.me earning offers" src={offerwallUrl} width="100%" allow="clipboard-write" loading="lazy" /> : (
-                <div className="tasks-provider-placeholder"><div className="tasks-placeholder-icon">🌐</div><strong>{offerwallLoading ? "Preparing your secure session…" : "Your offers are ready"}</strong><p>{offerwallError || "Open Offerwall.me to explore available earning opportunities."}</p><button className="action-button" onClick={loadOfferwallLink} disabled={offerwallLoading}>{offerwallLoading ? "Loading…" : "Open Offerwall.me"}</button></div>
-              )}
-              <p className="tasks-screen-note">Rewards are credited after the offer provider verifies a completed activity.</p>
-            </div>
+            </>
           )}
-          {taskProvider === "clix" && (
-            <div className="tasks-provider-screen">
-              <div className="tasks-screen-heading"><div><span className="watch-kicker">PARTNER OFFERS</span><h3>ClixWall</h3></div><span className="tasks-live-label">Connected</span></div>
-              {telegramUser?.id ? <iframe className="tasks-partner-frame" title="ClixWall offers" src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"} width="100%" allow="clipboard-write" loading="lazy" /> : <div className="tasks-provider-placeholder"><strong>Verifying your Pocketly account…</strong><p>ClixWall will appear once Telegram verification is complete.</p></div>}
-              <p className="tasks-screen-note">Pocketly credits your balance after ClixWall verifies a conversion.</p>
+          {(taskProvider === "offerwall" || taskProvider === "clix") && (
+            <div className="tasks-fullscreen-wall">
+              <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
+              {taskProvider === "offerwall" ? (
+                offerwallUrl ? (
+                  <iframe className="tasks-fullscreen-frame" title="Offerwall.me earning offers" src={offerwallUrl} allow="clipboard-write" loading="eager" />
+                ) : (
+                  <div className="tasks-fullscreen-loading">
+                    <strong>{offerwallLoading ? "Preparing your offers…" : "Offerwall.me is not ready"}</strong>
+                    {!offerwallLoading && <button className="action-button" onClick={loadOfferwallLink}>Try again</button>}
+                    {offerwallError && <p>{offerwallError}</p>}
+                  </div>
+                )
+              ) : (
+                telegramUser?.id ? (
+                  <iframe className="tasks-fullscreen-frame" title="ClixWall offers" src={"https://clixwall.com/wall?api=" + encodeURIComponent(CLIXWALL_PUBLIC_KEY) + "&user=" + encodeURIComponent(String(telegramUser.id)) + "&theme=light"} allow="clipboard-write" loading="eager" />
+                ) : (
+                  <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
+                )
+              )}
             </div>
           )}
           {taskProvider === "community" && (
@@ -1465,7 +1475,7 @@ function App() {
       ];
 
   return (
-    <div className="app">
+    <div className={`app ${tab === "Tasks" && (taskProvider === "offerwall" || taskProvider === "clix") ? "tasks-wall-open" : ""}`}>
       <header className="topbar">
         <div className="logo">P</div>
         <div>
