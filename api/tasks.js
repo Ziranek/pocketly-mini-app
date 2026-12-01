@@ -32,7 +32,8 @@ export default async function handler(req,res) {
     }
     if(action==="submit"){
       const taskId=Number(req.body?.taskId),proof=typeof req.body?.proof==="string"?req.body.proof.trim():"",imageData=req.body?.imageData;
-      if(!Number.isSafeInteger(taskId)||taskId<1||(!proof && !imageData)||proof.length>2000) return res.status(400).json({error:"Add written proof or upload an image."});
+      const hasImage=typeof imageData==="string" && imageData.length>0;
+      if(!Number.isSafeInteger(taskId)||taskId<1||(!proof && !hasImage)||(proof.length>0 && proof.length<3 && !hasImage)||proof.length>2000) return res.status(400).json({error:"Add at least 3 characters of written proof or upload a screenshot."});
       let proofImagePath=null;
       if(imageData){
         const match=String(imageData).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
@@ -47,7 +48,10 @@ export default async function handler(req,res) {
       const {data:t,error:te}=await db.from("tasks").select("id,is_active,task_limit").eq("id",taskId).maybeSingle();
       if(te) throw te; if(!t?.is_active) return res.status(404).json({error:"Task unavailable."});
       if(t.task_limit>0){const {count,error}=await db.from("task_submissions").select("id",{count:"exact",head:true}).eq("task_id",taskId).in("status",["pending","approved"]);if(error)throw error;if(count>=t.task_limit)return res.status(409).json({error:"Task limit reached."});}
-      const {data,error}=await db.from("task_submissions").insert({task_id:taskId,telegram_id:user.id,proof:proof||null,proof_image_path:proofImagePath}).select("id,status").single();
+      // The database requires proof text of at least 3 characters, so image-only
+      // submissions receive a descriptive placeholder while retaining the image path.
+      const storedProof=proof.length>=3?proof:"Image proof attached."; 
+      const {data,error}=await db.from("task_submissions").insert({task_id:taskId,telegram_id:user.id,proof:storedProof,proof_image_path:proofImagePath}).select("id,status").single();
       if(error?.code==="23505") return res.status(409).json({error:"You already submitted this task."}); if(error)throw error;
       return res.status(200).json({success:true,submission:data});
     }
