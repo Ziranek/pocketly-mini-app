@@ -3285,3 +3285,34 @@ html,body,.app{color:var(--pk-ink)!important}
 .app .watch-page button.watch-play-button .watch-play-icon svg{color:#8a5d08!important}
 .app .watch-page button.watch-play-button strong{color:#241804!important}
 .app .watch-page button.watch-play-button small{color:#50380b!important}
+
+
+/* Highest-specificity Watch button correction: override the older green arcade rules */
+.app main .watch-page .watch-action-card button.watch-play-button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:clamp(190px,62vw,224px)!important;height:clamp(190px,62vw,224px)!important;min-height:0!important;
+  padding:20px!important;margin:0 auto!important;gap:7px!important;border-radius:50%!important;
+  border:3px solid #fff0c2!important;overflow:hidden!important;
+  background:radial-gradient(circle at 32% 23%,#fff1bd 0%,#f4d47c 25%,#d9a82f 64%,#a9710b 100%)!important;
+  color:#211707!important;
+  box-shadow:0 0 0 7px rgba(207,161,54,.2),0 16px 32px rgba(132,91,12,.32),inset 0 3px 7px rgba(255,255,255,.7),inset 0 -9px 16px rgba(105,66,0,.22)!important;
+  animation:pocketlyGoldPulse 2.8s ease-in-out infinite!important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button .watch-play-icon,
+.app main .watch-page .watch-action-card button.watch-play-button .watch-tv-icon{
+  display:grid!important;place-items:center!important;width:64px!important;height:64px!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#fffdf4,#f8e8bd)!important;
+  border:1px solid rgba(130,88,8,.18)!important;color:#8a5d08!important;
+  box-shadow:0 7px 16px rgba(92,60,4,.2),inset 0 1px 0 #fff!important;
+  animation:none!important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button .watch-play-icon svg,
+.app main .watch-page .watch-action-card button.watch-play-button .watch-tv-icon svg{
+  width:34px!important;height:34px!important;color:#8a5d08!important;filter:none!important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button strong{color:#241804!important;font-size:19px!important;font-weight:950!important;text-shadow:none!important}
+.app main .watch-page .watch-action-card button.watch-play-button small{color:#50380b!important;font-size:11px!important;font-weight:750!important}
+.app main .watch-page .watch-action-card button.watch-play-button::before{
+  z-index:1!important;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.62) 48%,transparent 67%)!important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button:disabled{filter:none!important;opacity:.82!important}
