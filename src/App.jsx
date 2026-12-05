@@ -31,6 +31,7 @@ function App() {
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
   const [adsUsedToday, setAdsUsedToday] = useState(0);
+  const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, loading: false });
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
@@ -306,6 +307,28 @@ function App() {
     }
   };
 
+  const claimCheckin = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData || checkin.loading || checkin.claimedToday) return;
+    setCheckin(v => ({ ...v, loading: true }));
+    try {
+      const response = await fetch("/api/checkin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Check-in failed.");
+      setCheckin(v => ({ ...v, streak: result.streak, claimedToday: true, loading: false }));
+      if (result.claimed) { notify("Success! " + result.points + " PTS added to your wallet."); await refreshBalance(); }
+      else notify("You have already claimed today’s check-in reward.");
+    } catch (error) { notify(error.message || "Unable to claim your reward."); setCheckin(v => ({ ...v, loading: false })); }
+  };
+
+  const loadCheckin = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return;
+    try {
+      const response = await fetch("/api/checkin/status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData }) });
+      if (response.ok) { const data = await response.json(); setCheckin(v => ({ ...v, ...data })); }
+    } catch (error) { console.error("Pocketly check-in status:", error); }
+  };
   const refreshBalance = async () => {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) return null;
@@ -1054,6 +1077,8 @@ function App() {
     }
 
 
+    if (tab === "Check-in") { return ( <section className="section"><div className="watch-intro"><span className="watch-kicker">POCKETLY DAILY BONUS</span><h2>Show up. Earn more.</h2><p>Claim once each day. Keep your streak alive to unlock bigger rewards.</p></div><div style={{background:"#f1faf5",border:"1px solid #e1eee6",borderRadius:20,padding:18,margin:"16px 0"}}><h2 style={{color:"#087b50"}}>{checkin.streak} day streak</h2><div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8}}>{[5,10,15,20,25,30,50].map((n,i)=><div key={i} style={{background:"#fff",borderRadius:12,padding:10,textAlign:"center"}}><small>DAY {i+1}</small><strong style={{display:"block"}}>{n} PTS</strong></div>)}</div><button className="action-button" style={{marginTop:18}} onClick={claimCheckin} disabled={checkin.loading||checkin.claimedToday}>{checkin.loading?"Claiming…":checkin.claimedToday?"Today’s reward claimed ✓":"Claim today’s reward"}</button><small style={{display:"block",textAlign:"center",marginTop:10,color:"#718278"}}>Miss a day and your streak resets. After Day 7, the cycle repeats.</small></div></section> ); }
+
     if (tab === "Watch") {
       return (
         <section className="section watch-page">
@@ -1485,6 +1510,7 @@ function App() {
         </section>
 
         <BalanceCard title="YOUR POINT BALANCE" />
+        <section className="section" style={{marginBottom:16}}><span className="watch-kicker">DAILY BONUS</span><h3>Daily check-in</h3><p>Earn up to 50 PTS by checking in every day.</p><button className="action-button" onClick={() => { loadCheckin(); setTab("Check-in"); }}>Open daily check-in →</button></section>
         <section className="section">
           <h3>Explore activities</h3>
 
@@ -1536,6 +1562,7 @@ function App() {
     ? [ { name: "Admin", icon: "settings" } ]
     : [
         { name: "Home", icon: "home" },
+        { name: "Check-in", icon: "gift" },
         { name: "Watch", icon: "play" },
         { name: "Tasks", icon: "gift" },
         { name: "Activity", icon: "mail" },
