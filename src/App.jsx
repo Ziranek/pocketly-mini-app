@@ -1337,7 +1337,7 @@ function App() {
                   <div className="activity-info">
                     <strong>{person.name}</strong>
                     <small>
-                      {person.tasks_completed} of 1 approved task completed
+                      {person.ads_completed} of 20 rewarded ads completed
                     </small>
                     <div style={{
                       height: "6px",
@@ -1360,8 +1360,8 @@ function App() {
                       fontWeight: 700
                     }}>
                       {person.qualified
-                        ? "Qualified · 50 points earned"
-                        : "In progress"}
+                        ? "Qualified · 50 PTS credited"
+                        : `${person.ads_remaining} ads remaining`}
                     </small>
                   </div>
                 </div>
