@@ -1420,87 +1420,33 @@ function App() {
 
     if (tab === "Profile") {
       return (
-        <section className="section">
-          <h3>My profile</h3>
-
-          <div style={{
-            background: "#ffffff",
-            border: "1px solid #e9efeb",
-            borderRadius: "22px",
-            padding: "25px 18px",
-            textAlign: "center",
-            marginBottom: "22px",
-            boxShadow: "0 4px 14px rgba(24,54,37,.035)"
-          }}>
-            <div style={{
-              width: "88px",
-              height: "88px",
-              margin: "0 auto 15px",
-              borderRadius: "50%",
-              overflow: "hidden",
-              display: "grid",
-              placeItems: "center",
-              background: "#e8f5ed",
-              border: "4px solid #dff3e7",
-              fontSize: "35px"
-            }}>
-              {profilePhoto ? (
-                <img
-                  src={profilePhoto}
-                  alt="Telegram profile"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-              ) : "👤"}
-            </div>
-
-            <h2 style={{
-              fontFamily: "Manrope, sans-serif",
-              fontSize: "21px",
-              fontWeight: 800,
-              color: "#192c22"
-            }}>
-              {profileName}
-            </h2>
-
-            <p style={{
-              marginTop: "6px",
-              color: "#087b50",
-              fontSize: "13px",
-              fontWeight: 600
-            }}>
-              {username ? `@${username}` : "Telegram username unavailable"}
-            </p>
-
-            <div style={{
-              display: "inline-block",
-              marginTop: "16px",
-              padding: "7px 13px",
-              background: "#e8f6ed",
-              color: "#087b50",
-              borderRadius: "20px",
-              fontSize: "11px",
-              fontWeight: 700
-            }}>
-              Pocketly member
-            </div>
+        <section className="section profile-page">
+          <div className="profile-page-heading">
+            <div><span className="profile-eyebrow">YOUR POCKETLY ACCOUNT</span><h2>My profile</h2><p>Manage your details and account security.</p></div>
+            <span className="profile-heading-icon"><PocketIcon name="user" size={22} /></span>
           </div>
 
-          <h3 style={{ fontSize: "16px", marginBottom: "14px" }}>
-            Account information
-          </h3>
-
-          <ProfileRow icon="user" label="Full name" value={fullName} />
-          <ProfileRow icon="mail" label="Username" value={username ? `@${username}` : null} />
-          <ProfileRow icon="id" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
-          <ProfileRow icon="globe" label="Language" value={language ? language.toUpperCase() : null} />
-          <ProfileRow icon="shield" label="Verification" value={connectionStatus} />
-
-          <div className="notice" style={{ marginTop: "20px" }}>
-            <p>
-              Your Telegram account is verified through Pocketly's
-              secure backend before account rewards are processed.
-            </p>
+          <div className="profile-hero-card">
+            <div className="profile-hero-top"><span className="profile-member-pill"><i /> POCKETLY MEMBER</span><span className="profile-hero-mark">P</span></div>
+            <div className="profile-avatar">
+              {profilePhoto ? <img src={profilePhoto} alt="Telegram profile" /> : <span>{(profileName||"P").trim().charAt(0).toUpperCase()}</span>}
+              <span className="profile-avatar-check"><PocketIcon name="check" size={12} /></span>
+            </div>
+            <h2>{profileName}</h2>
+            <p className="profile-username">{username ? `@${username}` : "Telegram username unavailable"}</p>
+            <div className="profile-verified-line"><PocketIcon name="shield" size={14} /> Connected through Telegram</div>
           </div>
+
+          <div className="profile-details-heading"><div><span>ACCOUNT</span><h3>Personal information</h3></div><span className="profile-details-lock"><PocketIcon name="lock" size={15} /> Secure</span></div>
+          <div className="profile-details-card">
+            <ProfileRow icon="user" label="Full name" value={fullName} />
+            <ProfileRow icon="at-sign" label="Username" value={username ? `@${username}` : null} />
+            <ProfileRow icon="id-card" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
+            <ProfileRow icon="globe" label="Language" value={language ? language.toUpperCase() : null} />
+            <ProfileRow icon="shield-check" label="Verification" value={connectionStatus} />
+          </div>
+
+          <div className="profile-security-note"><span><PocketIcon name="shield-check" size={19} /></span><div><strong>Your account is protected</strong><p>Your Telegram account is verified through Pocketly's secure backend before account rewards are processed.</p></div></div>
         </section>
       );
     }
