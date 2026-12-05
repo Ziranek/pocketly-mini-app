@@ -1079,3 +1079,61 @@ button,.activity,.tasks-provider-card,.admin-tabs button{transition:all .24s cub
 .withdraw-page .withdraw-kicker{
   color:#8b6418!important;
 }
+
+
+/* POCKETLY — unified gold typography across EVERY screen */
+.app{
+  --gold-text:#946b18;
+  --gold-heading:#875d10;
+  --gold-muted:#806b43;
+  --gold-bright:#f1cf78;
+  color:var(--gold-text)!important;
+}
+.app :is(h1,h2,h3,h4,h5,h6){
+  color:var(--gold-heading)!important;
+}
+.app :is(p,label,li,dt,dd,figcaption){
+  color:var(--gold-muted);
+}
+.app :is(small,.muted,.subtitle,.description,.helper-text,.secondary-text){
+  color:#927b51;
+}
+.app :is(strong,b){
+  color:var(--gold-heading);
+}
+/* Inputs and selectable controls on all tabs */
+.app :is(input,select,textarea){
+  color:#805b12!important;
+  caret-color:#946b18;
+}
+.app :is(input,select,textarea)::placeholder{color:#a18b61!important}
+/* Header, tab labels, icon captions and navigation */
+.topbar h2,.topbar .brand-name{color:#875d10!important}
+.topbar small{color:#927b51!important}
+footer button,footer button span{color:#927b51!important}
+footer button[style*="8b50"],footer button[style*="8b50"] span{color:#875d10!important}
+/* Light cards: rich gold text remains legible on pearl backgrounds */
+.app :is(.activity,.watch-action-card,.withdraw-form,.withdraw-history-item,.tasks-community-card,.tasks-provider-card,.tasks-balance-strip,.tasks-provider-placeholder,.notice,.withdraw-info-strip,.withdraw-info-strip p,.withdraw-method,.withdraw-history){
+  color:#875d10!important;
+}
+.app :is(.activity-info strong,.tasks-provider-copy>strong,.admin-dashboard .admin-grid strong){
+  color:#875d10!important;
+}
+.app :is(.activity-info small,.tasks-provider-copy>small,.tasks-provider-copy>span,.admin-dashboard .admin-grid small){
+  color:#806b43!important;
+}
+/* Dark premium panels: use luminous champagne gold, never low-contrast bronze */
+.app :is(.balance,.admin-dashboard .admin-hero,.admin-dashboard .pending-withdrawal,.admin-dashboard [class*="pending"],.withdraw-page .withdraw-balance-card){
+  color:#f1d58f!important;
+}
+.app :is(.balance,.admin-dashboard .admin-hero,.admin-dashboard .pending-withdrawal,.admin-dashboard [class*="pending"],.withdraw-page .withdraw-balance-card) :is(h1,h2,h3,h4,h5,h6,p,small,label,strong,b,span,em){
+  color:#f1d58f!important;
+}
+.app :is(.balance,.admin-dashboard .admin-hero,.admin-dashboard .pending-withdrawal,.admin-dashboard [class*="pending"],.withdraw-page .withdraw-balance-card) .action-button{
+  color:#fff!important;
+}
+/* Primary actions stay white-on-black for strong contrast */
+.app .action-button,.app button.action-button{color:#fff!important}
+/* Keep status colors meaningful and readable */
+.app :is(.success,.status-success,[data-status="success"]){color:#28764b!important}
+.app :is(.error,.status-error,[data-status="error"]){color:#b42318!important}
