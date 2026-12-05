@@ -1423,3 +1423,72 @@ footer button[style*="8b50"] .nav-icon{background:linear-gradient(145deg,#f0d99b
 @media(hover:hover){.activity:hover,.tasks-provider-card:hover{transform:translateY(-3px);border-color:#80683b!important;box-shadow:0 16px 34px #000b!important}.action-button:hover{filter:brightness(1.07);transform:translateY(-1px)}}
 @media(max-width:380px){main{padding-left:15px!important;padding-right:15px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* POCKETLY MONOCHROME FINTECH — high-contrast reference treatment.
+   This block deliberately overrides legacy and inline color declarations. */
+:root{color-scheme:dark;--pk-bg:#111214;--pk-card:#242528;--pk-card-2:#303135;--pk-white:#f7f7f7;--pk-text:#f7f7f7;--pk-muted:#c5c6c8;--pk-gold:#d8bd83}
+html,body,#root{background:#111214!important;color:#f7f7f7!important}
+body{background:linear-gradient(145deg,#242528 0%,#111214 48%,#090a0b 100%)!important}
+.app{background:transparent!important;color:#f7f7f7!important}
+.app main{background:transparent!important}
+.app :is(h1,h2,h3,h4,h5,h6,strong,b){color:#f7f7f7!important}
+.app :is(p,label,li,dt,dd,span,small){color:#d0d0d0}
+.app :is(.topbar h2,.section h3,.activity-info strong,.withdraw-form-heading h3,.withdraw-history-heading h3){color:#fff!important}
+.app :is(.topbar small,.activity-info small,.withdraw-heading p,.watch-disclaimer,.withdraw-secure-note){color:#bfc0c2!important}
+.topbar{background:rgba(16,17,19,.94)!important;border-bottom:1px solid #414246!important}
+.topbar h2{color:#fff!important}.topbar small{color:#c5c6c8!important}
+.logo{background:linear-gradient(145deg,#f1f1ef,#a9aaad)!important;color:#17181a!important;border:1px solid #fff!important}
+.avatar{background:#343538!important;border:1px solid #55575b!important}
+.welcome,.watch-intro,.withdraw-heading,.tasks-heading{background:linear-gradient(145deg,#343538,#1c1d20)!important;border:1px solid #505155!important;color:#fff!important;box-shadow:0 16px 36px #0008!important}
+.welcome :is(h1,h2,h3,p),.watch-intro :is(h1,h2,h3,p),.withdraw-heading :is(h1,h2,h3,p),.tasks-heading :is(h1,h2,h3,p){color:#fff!important}
+.welcome>p:first-child,.watch-kicker{background:#44464a!important;border:1px solid #65676b!important;color:#f0d7a0!important}
+.balance,.withdraw-page .withdraw-balance-card{background:radial-gradient(ellipse at 90% 0%,#ffffff20,transparent 46%),linear-gradient(145deg,#393a3e,#17181a 72%)!important;border:1px solid #65666a!important;border-radius:24px!important;color:#fff!important;box-shadow:0 20px 45px #0009!important}
+.balance :is(h1,h2,h3,h4,p,small,label,strong,span),.withdraw-page .withdraw-balance-card :is(h1,h2,h3,p,small,label,strong,span,em){color:#fff!important}
+.balance h1 span,.withdraw-page .withdraw-balance-card em{color:#f0d7a0!important}
+.section{color:#f7f7f7!important}
+.section>h3,.section h3{color:#fff!important}
+.section>p{color:#c6c7c9!important}
+.activity,.activity.history-item{background:linear-gradient(145deg,#303135,#202124)!important;border:1px solid #484a4e!important;border-radius:17px!important;color:#fff!important;box-shadow:0 9px 22px #0007!important}
+.activity :is(strong,b,span){color:#fff!important}
+.activity-info strong{color:#fff!important}.activity-info small{color:#c1c2c4!important}
+.activity-icon{background:#414348!important;border:1px solid #5a5c61!important;color:#f0d7a0!important}
+.activity-icon svg{color:#f0d7a0!important}
+.activity>span{color:#f0d7a0!important}
+.action-button,.app button.action-button,.watch-play-button{background:linear-gradient(110deg,#f0d7a0,#c3a66b)!important;border:1px solid #f6e6c4!important;color:#171717!important;box-shadow:0 9px 22px #0007!important}
+.action-button:disabled{background:#55565a!important;border-color:#666!important;color:#c6c6c6!important}
+.notice,.watch-how,.watch-balance-row,.watch-action-card,.watch-stats>div,.withdraw-form,.withdraw-history,.withdraw-info-strip,.withdraw-method,.withdraw-history-item,.tasks-community-card,.tasks-provider-card,.tasks-balance-strip,.tasks-provider-placeholder{background:linear-gradient(145deg,#303135,#202124)!important;border:1px solid #484a4e!important;border-radius:18px!important;color:#fff!important}
+.notice :is(p,span,small),.watch-how :is(p,small),.watch-balance-row small,.withdraw-info-strip p,.withdraw-history-date,.withdraw-method small,.tasks-community-card p,.tasks-provider-copy>span{color:#c9cacc!important}
+.notice button,.watch-balance-row button,.withdraw-history button,.tasks-back-button,.tasks-provider-arrow{background:#45464a!important;color:#fff!important;border:1px solid #65666a!important}
+.app :is(input,select,textarea){background:#17181a!important;border:1px solid #626469!important;color:#fff!important}
+.app :is(input,select,textarea)::placeholder{color:#b5b6b8!important;opacity:1!important}
+.app :is(input,select,textarea):focus{border-color:#e0c58c!important;box-shadow:0 0 0 3px #e0c58c30!important}
+.withdraw-page .withdraw-form label,.withdraw-page .withdraw-method strong,.withdraw-page .withdraw-history-item strong,.withdraw-page .withdraw-heading h2{color:#fff!important}
+.withdraw-minimum{background:#ffffff12!important;border:1px solid #ffffff35!important}
+.withdraw-minimum :is(span,b,small){color:#fff!important}
+.withdraw-minimum b{color:#f0d7a0!important}
+.withdraw-quick-amounts button,.activity-filter-row button,.activity-filter{background:#3b3c40!important;border:1px solid #5a5b60!important;color:#fff!important}
+.activity-filter.active{background:#f0d7a0!important;border-color:#f0d7a0!important;color:#171717!important}
+.admin-dashboard{color:#fff!important}
+.admin-dashboard :is(h1,h2,h3,h4,p,label,small,span,strong,b){color:#f7f7f7!important}
+.admin-dashboard .admin-hero,.admin-dashboard .admin-grid>div,.admin-dashboard .admin-tabs button,.admin-dashboard .pending-withdrawal,.admin-dashboard [class*="pending"]{background:linear-gradient(145deg,#303135,#1c1d20)!important;border:1px solid #505155!important;color:#fff!important}
+.admin-dashboard .admin-tabs button.active{background:#f0d7a0!important;color:#171717!important}
+.admin-dashboard .admin-grid>div:first-child{background:linear-gradient(145deg,#f0d7a0,#b99a5f)!important}
+.admin-dashboard .admin-grid>div:first-child *{color:#171717!important}
+.admin-dashboard .pending-withdrawal *,.admin-dashboard [class*="pending"] *{color:#fff!important}
+footer{background:rgba(13,14,16,.97)!important;border-top:1px solid #414246!important;box-shadow:0 -10px 30px #0009!important}
+footer button{color:#c5c6c8!important}
+footer button[style*="8b50"],footer button[style*="087b50"]{color:#f0d7a0!important}
+footer button[style*="8b50"] small,footer button[style*="087b50"] small{color:#f0d7a0!important}
+footer .nav-icon{color:inherit!important}
+footer button[style*="087b50"] .nav-icon{background:#f0d7a0!important;color:#171717!important;border-radius:12px!important}
+.app .balance div[style],.app .balance div[style] *{color:#fff!important}
+.app .balance div[style*="background: rgb(244, 247, 245)"],.app .balance div[style*="background:#f4f7f5"]{background:#3c3d41!important;color:#fff!important;border:1px solid #626469!important}
+.app .balance div[style*="background: rgb(244, 247, 245)"] *,.app .balance div[style*="background:#f4f7f5"] *{color:#fff!important}
+.app section>div[style*="background: rgb(255, 255, 255)"],.app section>div[style*="background:#ffffff"]{background:#292a2d!important;border:1px solid #4b4d51!important}
+.app section>div[style*="background: rgb(255, 255, 255)"] *,.app section>div[style*="background:#ffffff"] *{color:#fff!important}
+.app section>div[style*="background: rgb(232, 246, 237)"],.app section>div[style*="background:#e8f6ed"]{background:#3c3d41!important;color:#f0d7a0!important}
+.app section>div[style*="background: rgb(232, 246, 237)"] *,.app section>div[style*="background:#e8f6ed"] *{color:#f0d7a0!important}
+.history-positive{color:#8fe0b0!important}.history-neutral{color:#f0d7a0!important}
+.tasks-provider-copy strong,.tasks-provider-copy small{color:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
