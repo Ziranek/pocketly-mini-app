@@ -3195,3 +3195,46 @@ html,body,.app{color:var(--pk-ink)!important}
 .app .invite-page .invite-link-panel > button.invite-copy-button:active{
   transform:scale(.985)!important;
 }
+
+
+/* Animated gold-dust sparkle inside the round Watch button */
+.app .watch-page .watch-play-button{isolation:isolate!important}
+.app .watch-page .watch-gold-dust{
+  position:absolute!important;inset:12px!important;z-index:1!important;
+  display:block!important;overflow:hidden!important;border-radius:50%!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(circle at 18% 25%,rgba(255,255,255,.55) 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 18%,rgba(255,249,211,.8) 0 1.4px,transparent 2.5px),
+    radial-gradient(circle at 82% 72%,rgba(255,255,255,.6) 0 1px,transparent 2px),
+    radial-gradient(circle at 24% 78%,rgba(255,246,195,.7) 0 1.2px,transparent 2.4px)!important;
+  opacity:.85!important;
+}
+.app .watch-page .watch-gold-dust i{
+  position:absolute!important;display:block!important;width:4px!important;height:4px!important;
+  border-radius:50%!important;background:#fff8d8!important;
+  box-shadow:0 0 5px 2px rgba(255,247,190,.85),0 0 11px rgba(255,255,255,.7)!important;
+  opacity:0!important;animation:watchGoldDrift 2.8s ease-in-out infinite!important;
+}
+.app .watch-page .watch-gold-dust i:nth-child(1){left:18%;top:66%;animation-delay:0s!important}
+.app .watch-page .watch-gold-dust i:nth-child(2){left:32%;top:80%;animation-delay:.35s!important}
+.app .watch-page .watch-gold-dust i:nth-child(3){left:68%;top:73%;animation-delay:.7s!important}
+.app .watch-page .watch-gold-dust i:nth-child(4){left:78%;top:48%;animation-delay:1.05s!important}
+.app .watch-page .watch-gold-dust i:nth-child(5){left:61%;top:24%;animation-delay:1.4s!important}
+.app .watch-page .watch-gold-dust i:nth-child(6){left:28%;top:31%;animation-delay:1.75s!important}
+.app .watch-page .watch-gold-dust i:nth-child(7){left:47%;top:14%;animation-delay:2.1s!important}
+.app .watch-page .watch-gold-dust i:nth-child(8){left:12%;top:46%;animation-delay:2.45s!important}
+.app .watch-page .watch-gold-dust i:nth-child(9){left:88%;top:83%;animation-delay:.55s!important}
+.app .watch-page .watch-gold-dust i:nth-child(10){left:45%;top:89%;animation-delay:1.6s!important}
+.app .watch-page .watch-play-icon,
+.app .watch-page .watch-play-button strong,
+.app .watch-page .watch-play-button small{z-index:2!important}
+@keyframes watchGoldDrift{
+  0%{transform:translate3d(0,13px,0) scale(.35);opacity:0}
+  22%{opacity:1}
+  75%{opacity:.9}
+  100%{transform:translate3d(8px,-25px,0) scale(1.2);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .app .watch-page .watch-gold-dust i{animation:none!important;opacity:.7!important}
+}
