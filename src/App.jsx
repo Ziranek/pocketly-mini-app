@@ -190,7 +190,7 @@ function App() {
       const response = await fetch("/api/offerwall-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
+        body: JSON.stringify({ initData: tg.initData, referralCode: new URLSearchParams(window.location.search).get("ref") })
       });
       const result = await response.json();
       if (!response.ok || !result.success || !result.url) {
