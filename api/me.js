@@ -103,6 +103,32 @@ export default async function handler(req, res) {
       }
     );
 
+    if (req.body?.action === "achievements") {
+      const [ads, tasks, checkins, referrals, withdrawals] = await Promise.all([
+        supabase.from("reward_events").select("id", { count: "exact", head: true }).eq("telegram_id", user.id).eq("status", "credited"),
+        supabase.from("wallet_transactions").select("id", { count: "exact", head: true }).eq("telegram_id", user.id).eq("transaction_type", "task_reward").gt("points", 0),
+        supabase.from("daily_checkins").select("streak_day").eq("telegram_id", user.id),
+        supabase.from("referrals").select("id", { count: "exact", head: true }).eq("referrer_telegram_id", user.id),
+        supabase.from("withdrawal_requests").select("id", { count: "exact", head: true }).eq("telegram_id", user.id).eq("status", "paid")
+      ]);
+      const failed = [ads, tasks, checkins, referrals, withdrawals].find(result => result.error);
+      if (failed) {
+        console.error("Pocketly achievements:", failed.error.message);
+        return res.status(500).json({ success: false, error: "Could not load achievements" });
+      }
+      return res.status(200).json({
+        success: true,
+        stats: {
+          ads: ads.count || 0,
+          tasks: tasks.count || 0,
+          checkins: checkins.data?.length || 0,
+          bestStreak: Math.max(0, ...(checkins.data || []).map(row => Number(row.streak_day) || 0)),
+          referrals: referrals.count || 0,
+          withdrawals: withdrawals.count || 0
+        }
+      });
+    }
+
     // Daily check-in actions share this verified endpoint to stay within Vercel Hobby's function limit.
     if (req.body?.action === "checkin_status") {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
