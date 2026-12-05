@@ -1737,3 +1737,69 @@ html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!import
 .app footer button[style*="087b50"] small,.app footer button[style*="8b50"] small{color:#171717!important}
 .app footer .nav-icon{color:inherit!important}
 @media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* FINAL CONTRAST PATCH — correct component-level legacy selectors */
+.app main .section > h3,
+.app main .section > h2,
+.app main .section > h1,
+.app main .section .tasks-heading h2,
+.app main .section .withdraw-heading h2,
+.app main .section .admin-hero h2 {
+  color: #171717 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+.app main .section > p,
+.app main .section .tasks-heading p,
+.app main .section .withdraw-heading p,
+.app main .section .admin-hero p {
+  color: #716b61 !important;
+  opacity: 1 !important;
+}
+.app main .balance {
+  background: #ffffff !important;
+  border: 1px solid #e8dfcd !important;
+  color: #171717 !important;
+  box-shadow: 0 3px 12px rgba(35,27,12,.045) !important;
+}
+.app main .balance::before,
+.app main .balance::after { display: none !important; }
+.app main .balance > p,
+.app main .balance > small { color: #716b61 !important; opacity: 1 !important; }
+.app main .balance > h1,
+.app main .balance > h1 * { color: #171717 !important; opacity: 1 !important; }
+.app main .balance > h1 span { color: #b88712 !important; }
+.app main .welcome > h1,
+.app main .welcome > p,
+.app main .watch-intro > *,
+.app main .withdraw-heading > *,
+.app main .tasks-heading > * { opacity: 1 !important; }
+.app main .profile-card,
+.app main .profile-summary { background: #242528 !important; color: #fff !important; }
+.app main .profile-card h2,
+.app main .profile-card p,
+.app main .profile-card strong,
+.app main .profile-card span,
+.app main .profile-summary h2,
+.app main .profile-summary p,
+.app main .profile-summary strong,
+.app main .profile-summary span { color: #fff !important; }
+.app main .watch-play-button,
+.app main .watch-play-button * { color: #171717 !important; }
+.app main .withdraw-form,
+.app main .withdraw-history,
+.app main .tasks-provider-card,
+.app main .tasks-community-card,
+.app main .activity { color: #171717 !important; }
+.app main .withdraw-form label,
+.app main .withdraw-form h3,
+.app main .tasks-provider-copy strong,
+.app main .activity-info strong { color: #171717 !important; }
+.app main .withdraw-form small,
+.app main .tasks-provider-copy small,
+.app main .tasks-provider-copy > span,
+.app main .activity-info small { color: #716b61 !important; }
+.app main .section .watch-kicker { color: #956b00 !important; background: #faf5e9 !important; }
+.app main .action-button,
+.app main button.action-button { color: #171717 !important; }
