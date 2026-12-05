@@ -1106,7 +1106,7 @@ function App() {
     }
 
 
-    if (tab === "Check-in") { return ( <section className="section"><div className="watch-intro"><span className="watch-kicker">POCKETLY DAILY BONUS</span><h2>Show up. Earn more.</h2><p>Claim once each day. Keep your streak alive to unlock bigger rewards.</p></div><div style={{background:"#f1faf5",border:"1px solid #e1eee6",borderRadius:20,padding:18,margin:"16px 0"}}><h2 style={{color:"#087b50"}}>{checkin.streak} day streak</h2><div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8}}>{[5,10,15,20,25,30,50].map((n,i)=><div key={i} style={{background:"#fff",borderRadius:12,padding:10,textAlign:"center"}}><small>DAY {i+1}</small><strong style={{display:"block"}}>{n} PTS</strong></div>)}</div><button className="action-button" style={{marginTop:18}} onClick={claimCheckin} disabled={checkin.loading||checkin.claimedToday}>{checkin.loading?"Claiming…":checkin.claimedToday?"Today’s reward claimed ✓":"Claim today’s reward"}</button><small style={{display:"block",textAlign:"center",marginTop:10,color:"#718278"}}>Miss a day and your streak resets. After Day 7, the cycle repeats.</small></div></section> ); }
+    if (tab === "Check-in") { return ( <section className="section checkin-page"><div className="watch-intro"><span className="watch-kicker">POCKETLY DAILY BONUS</span><h2>Show up. Earn more.</h2><p>Claim once each day. Keep your streak alive to unlock bigger rewards.</p></div><div className="checkin-streak-card"><h2>{checkin.streak} day streak</h2><div className="checkin-reward-grid">{[5,10,15,20,25,30,50].map((n,i)=><div className="checkin-reward-day" key={i}><small>DAY {i+1}</small><strong>{n} PTS</strong></div>)}</div><button className="action-button" onClick={claimCheckin} disabled={checkin.loading||checkin.claimedToday}>{checkin.loading?"Claiming…":checkin.claimedToday?"Today’s reward claimed ✓":"Claim today’s reward"}</button><small className="checkin-footnote">Miss a day and your streak resets. After Day 7, the cycle repeats.</small></div></section> ); }
 
     if (tab === "Watch") {
       return (
@@ -1121,20 +1121,20 @@ function App() {
             </div>
           </div>
 
-          <div style={{ background: "linear-gradient(135deg, #ffffff 0%, #f4faf6 100%)", border: "1px solid #e3eee7", borderRadius: "20px", padding: "18px", margin: "16px 0", boxShadow: "0 8px 24px rgba(8, 123, 80, 0.06)" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "12px" }}>
-              <div><strong style={{ display: "block", color: "#173b2b", fontSize: "14px" }}>Daily ad progress</strong><small style={{ color: "#718278", fontSize: "12px" }}>Your daily limit resets at midnight</small></div>
-              <strong style={{ color: "#087b50", fontSize: "16px", whiteSpace: "nowrap" }}>{Math.max(20 - adsUsedToday, 0)} <span style={{ color: "#718278", fontSize: "12px", fontWeight: 600 }}>left</span></strong>
+          <div className="watch-progress-card">
+            <div className="watch-progress-heading">
+              <div><strong>Daily ad progress</strong><small>Your daily limit resets at midnight</small></div>
+              <strong className="watch-progress-remaining">{Math.max(20 - adsUsedToday, 0)} <span>left</span></strong>
             </div>
-            <div style={{ height: "10px", width: "100%", background: "#e5eee8", borderRadius: "20px", overflow: "hidden" }}><div style={{ height: "100%", width: `${Math.min(adsUsedToday / 20 * 100, 100)}%`, background: "linear-gradient(90deg, #087b50, #39b980)", borderRadius: "20px", transition: "width 350ms ease" }} /></div>
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "9px", color: "#718278", fontSize: "11px", fontWeight: 600 }}><span>{Math.min(adsUsedToday, 20)} of 20 ads completed</span><span>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}%</span></div>
+            <div className="watch-progress-track"><div className="watch-progress-fill" style={{ width: `${Math.min(adsUsedToday / 20 * 100, 100)}%` }} /></div>
+            <div className="watch-progress-meta"><span>{Math.min(adsUsedToday, 20)} of 20 ads completed</span><span>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}%</span></div>
           </div>
           <div className="watch-action-card">
             <div className="watch-orbit watch-orbit-one"></div>
             <div className="watch-orbit watch-orbit-two"></div>
             <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
               onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= 20 || connectionStatus !== "Verified and connected"}>
-              <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
+              <span className="watch-play-icon watch-tv-icon"><PocketIcon name="tv" size={31} strokeWidth={1.9} /></span>
               <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
               <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : "Earn 10 points after verification"}</small>
             </button>
