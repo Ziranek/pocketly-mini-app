@@ -1932,3 +1932,41 @@ html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!import
 .app main .balance.balance-atm-card h1{color:#fff!important}
 .app main .balance.balance-atm-card h1 span,.app main .balance.balance-atm-card .atm-card-brand{color:#f2d17e!important}
 .app main .balance.balance-atm-card .atm-card-label,.app main .balance.balance-atm-card .atm-card-bottom small{color:#d3cbbd!important}
+
+
+/* MODERN PROFILE EXPERIENCE */
+.app main .profile-page{color:#191816}
+.app main .profile-page-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 20px}
+.app main .profile-eyebrow{display:block;color:#9a762f;font-size:10px;font-weight:900;letter-spacing:1.8px;margin-bottom:7px}
+.app main .profile-page-heading h2{margin:0;color:#191816;font-size:27px;font-weight:850;letter-spacing:-.8px}
+.app main .profile-page-heading p{margin:6px 0 0;color:#777167;font-size:13px}
+.app main .profile-heading-icon{width:45px;height:45px;flex:0 0 45px;border-radius:15px;display:grid;place-items:center;background:#f4eddf;color:#8d6824;border:1px solid #e8d9b8}
+.app main .profile-hero-card{position:relative;overflow:hidden;text-align:center;padding:19px 20px 22px;border-radius:25px;border:1px solid rgba(221,184,104,.7);background:radial-gradient(circle at 88% 10%,rgba(225,185,91,.19),transparent 34%),linear-gradient(140deg,#252321 0%,#090909 66%,#17130c 100%);box-shadow:0 15px 28px rgba(22,18,10,.16),inset 0 1px 0 rgba(255,255,255,.13);color:#fff;margin-bottom:25px}
+.app main .profile-hero-top{display:flex;align-items:center;justify-content:space-between}
+.app main .profile-member-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(233,197,117,.35);border-radius:99px;background:rgba(225,185,91,.12);color:#f0d48b;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.app main .profile-member-pill i{width:6px;height:6px;border-radius:50%;background:#8ed0a1;box-shadow:0 0 0 3px rgba(142,208,161,.13)}
+.app main .profile-hero-mark{font-size:28px;font-weight:950;color:rgba(240,207,126,.6)}
+.app main .profile-avatar{position:relative;width:88px;height:88px;margin:15px auto 12px;border-radius:50%;padding:4px;background:linear-gradient(140deg,#f3d78e,#a87924);box-shadow:0 7px 20px rgba(0,0,0,.28)}
+.app main .profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;border:2px solid #17140e}
+.app main .profile-avatar>span:first-child{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:#302a1d;color:#f4d88e;font-size:35px;font-weight:850;border:2px solid #17140e}
+.app main .profile-avatar-check{position:absolute;right:-1px;bottom:1px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#d9b45f;color:#17130b;border:3px solid #111}
+.app main .profile-hero-card h2{margin:0;color:#fff!important;font-size:22px;font-weight:850;letter-spacing:-.4px}
+.app main .profile-username{margin:5px 0 13px;color:#d5cbb8!important;font-size:13px}
+.app main .profile-verified-line{display:inline-flex;align-items:center;gap:6px;color:#f0d48b;font-size:11px;font-weight:700}
+.app main .profile-details-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.app main .profile-details-heading>div>span{color:#9a762f;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.app main .profile-details-heading h3{margin:4px 0 0;color:#1b1a17;font-size:17px;font-weight:850}
+.app main .profile-details-lock{display:flex;align-items:center;gap:5px;color:#82765f;font-size:10px;font-weight:700}
+.app main .profile-details-card{padding:3px 15px;border:1px solid #e9dfcd;border-radius:21px;background:#fff;box-shadow:0 8px 22px rgba(34,27,14,.045)}
+.app main .profile-info-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0ece5;min-width:0}
+.app main .profile-info-row:last-child{border-bottom:0}
+.app main .profile-info-icon{width:37px;height:37px;flex:0 0 37px;border-radius:12px;display:grid;place-items:center;background:#f7f2e8;color:#98732d}
+.app main .profile-info-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.app main .profile-info-copy small{color:#888176!important;font-size:11px;font-weight:600}
+.app main .profile-info-copy strong{color:#201e1a!important;font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.app main .profile-info-chevron{color:#b4aa98;font-size:23px;line-height:1}
+.app main .profile-security-note{display:flex;align-items:flex-start;gap:12px;margin-top:17px;padding:15px;border:1px solid #e7dfd0;border-radius:17px;background:#f8f5ef}
+.app main .profile-security-note>span{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;background:#eee4cf;color:#8d6824}
+.app main .profile-security-note strong{display:block;color:#29251e;font-size:12px;font-weight:850}
+.app main .profile-security-note p{margin:5px 0 0;color:#777167!important;font-size:11px;line-height:1.55}
+@media(max-width:390px){.app main .profile-hero-card{padding:16px}.app main .profile-info-row{gap:9px}.app main .profile-details-card{padding:2px 12px}}
