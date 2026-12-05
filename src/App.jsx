@@ -314,7 +314,7 @@ function App() {
     if (!tg?.initData || checkin.loading || checkin.claimedToday) return;
     setCheckin(v => ({ ...v, loading: true }));
     try {
-      const response = await fetch("/api/checkin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData }) });
+      const response = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "claim_checkin" }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Check-in failed.");
       setCheckin(v => ({ ...v, streak: result.streak, claimedToday: true, loading: false }));
@@ -327,7 +327,7 @@ function App() {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) return;
     try {
-      const response = await fetch("/api/checkin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "status" }) });
+      const response = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "checkin_status" }) });
       if (response.ok) { const data = await response.json(); setCheckin(v => ({ ...v, ...data })); }
     } catch (error) { console.error("Pocketly check-in status:", error); }
   };
