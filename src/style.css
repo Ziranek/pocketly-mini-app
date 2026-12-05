@@ -2282,3 +2282,62 @@ label{color:#354a3e!important}
 .app main .watch-page .watch-balance-row button{background:#e6f3e9!important;border:1px solid #cfe6d5!important;color:#07543a!important}
 .app main .watch-page :is(p,small,strong,span,h2,h3){opacity:1!important}
 .app main .watch-page button:disabled{opacity:.62!important}
+
+
+/* ARCADE TV WATCH BUTTON — animated retro gaming screen */
+.app main .watch-page .watch-action-card .watch-play-button{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:190px!important;gap:10px!important;
+  background:linear-gradient(145deg,#10271d 0%,#071a13 55%,#123b2a 100%)!important;
+  border:1px solid rgba(99,230,164,.55)!important;
+  border-radius:20px!important;color:#f5fff8!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.045)!important;
+  transition:transform .22s ease,box-shadow .22s ease!important;
+}
+.app main .watch-page .watch-action-card .watch-play-button::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient( to bottom,rgba(91,255,174,.075) 0px,rgba(91,255,174,.075) 1px,transparent 2px,transparent 6px);
+  animation:pk-tv-scan 3.2s linear infinite;
+}
+.app main .watch-page .watch-action-card .watch-play-button::after{
+  content:"";position:absolute;left:-35%;top:-70%;width:45%;height:240%;
+  transform:rotate(22deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  animation:pk-tv-sweep 4.5s ease-in-out infinite;
+}
+.app main .watch-page .watch-action-card .watch-play-button:not(:disabled){cursor:pointer}
+.app main .watch-page .watch-action-card .watch-play-button:not(:disabled):active{transform:scale(.975)!important}
+.app main .watch-page .watch-action-card .watch-play-button:not(:disabled):hover{
+  box-shadow:0 0 0 3px rgba(83,231,153,.12),0 14px 30px rgba(0,0,0,.25),inset 0 0 22px rgba(47,220,129,.08)!important;
+}
+.app main .watch-page .watch-action-card .watch-play-button .watch-tv-icon{
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:72px!important;height:62px!important;border-radius:15px!important;
+  color:#9dffbf!important;
+  background:linear-gradient(145deg,#174b34,#0c2d20)!important;
+  border:1px solid rgba(116,255,174,.65)!important;
+  box-shadow:0 0 0 5px rgba(76,232,143,.07),0 0 24px rgba(55,255,143,.23),inset 0 0 16px rgba(80,255,155,.12)!important;
+  animation:pk-tv-float 2.8s ease-in-out infinite,pk-tv-glow 2.2s ease-in-out infinite alternate!important;
+}
+.app main .watch-page .watch-action-card .watch-play-button .watch-tv-icon svg{
+  filter:drop-shadow(0 0 5px rgba(111,255,174,.7));
+}
+.app main .watch-page .watch-action-card .watch-play-button strong{
+  position:relative!important;color:#f4fff7!important;font-size:19px!important;
+  font-weight:850!important;letter-spacing:.15px!important;text-shadow:0 0 14px rgba(111,255,174,.22)!important;
+}
+.app main .watch-page .watch-action-card .watch-play-button small{
+  position:relative!important;color:#b9d8c5!important;font-size:12px!important;
+}
+.app main .watch-page .watch-action-card .watch-play-button:disabled{
+  filter:saturate(.55)!important;opacity:.68!important;animation:none!important;
+}
+@keyframes pk-tv-scan{from{background-position-y:0}to{background-position-y:24px}}
+@keyframes pk-tv-sweep{0%,18%{left:-55%;opacity:0}35%{opacity:1}65%,100%{left:120%;opacity:0}}
+@keyframes pk-tv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pk-tv-glow{from{box-shadow:0 0 0 4px rgba(76,232,143,.06),0 0 14px rgba(55,255,143,.14),inset 0 0 12px rgba(80,255,155,.08)}to{box-shadow:0 0 0 6px rgba(76,232,143,.1),0 0 27px rgba(55,255,143,.3),inset 0 0 18px rgba(80,255,155,.16)}}
+@media(prefers-reduced-motion:reduce){
+ .app main .watch-page .watch-action-card .watch-play-button::before,
+ .app main .watch-page .watch-action-card .watch-play-button::after,
+ .app main .watch-page .watch-action-card .watch-play-button .watch-tv-icon{animation:none!important}
+}
