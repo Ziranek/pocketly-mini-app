@@ -3264,3 +3264,24 @@ html,body,.app{color:var(--pk-ink)!important}
   65%{opacity:1}
   100%{transform:translate3d(10px,-38px,0) scale(1.35) rotate(120deg);opacity:0}
 }
+
+
+/* Final Watch CTA lock: keep the round button gold, never green */
+.app .watch-page button.watch-play-button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;
+  width:clamp(190px,62vw,224px)!important;height:clamp(190px,62vw,224px)!important;
+  min-height:0!important;padding:20px!important;margin:0 auto!important;
+  border:3px solid #fff0c2!important;border-radius:50%!important;
+  background:radial-gradient(circle at 32% 23%,#fff1bd 0%,#f4d47c 25%,#d9a82f 64%,#a9710b 100%)!important;
+  color:#211707!important;text-align:center!important;
+  box-shadow:0 0 0 7px rgba(207,161,54,.2),0 16px 32px rgba(132,91,12,.32),inset 0 3px 7px rgba(255,255,255,.7),inset 0 -9px 16px rgba(105,66,0,.22)!important;
+}
+.app .watch-page button.watch-play-button .watch-play-icon{
+  display:grid!important;place-items:center!important;width:64px!important;height:64px!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#fffdf4,#f8e8bd)!important;
+  color:#8a5d08!important;
+}
+.app .watch-page button.watch-play-button .watch-play-icon svg{color:#8a5d08!important}
+.app .watch-page button.watch-play-button strong{color:#241804!important}
+.app .watch-page button.watch-play-button small{color:#50380b!important}
