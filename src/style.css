@@ -1311,3 +1311,115 @@ button,.activity,.tasks-provider-card,.admin-tabs button{transition:all .23s cub
 :focus-visible{outline:3px solid #b88a324d!important;outline-offset:3px}
 @media(max-width:380px){main{padding-left:16px!important;padding-right:16px!important}.welcome{padding:20px 16px 23px!important}.balance{padding:23px 19px!important}.activity{gap:11px!important;padding:12px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* =========================================================
+   POCKETLY NOIR — reference-led premium banking interface
+   Obsidian canvas, porcelain surfaces, restrained champagne.
+   Presentation-only overrides; application logic untouched.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --pk-ink:#f7f7f5;--pk-muted:#a5a5a2;--pk-paper:#090909;
+  --pk-white:#fff;--pk-surface:#f8f8f6;--pk-soft:#eeeeeb;
+  --pk-line:#292929;--pk-gold:#d4b36b;--pk-gold-light:#f0d99b;
+  --pk-gold-pale:#302719;--pk-shadow:0 12px 32px #0008;
+  --pk-shadow-lg:0 22px 54px #000b;
+}
+html,body{background:#090909!important;color:#f7f7f5!important}
+body{background:radial-gradient(ellipse at 50% -18%,#28251e 0%,transparent 43%),#090909!important}
+.app{background:#090909!important;color:#f7f7f5!important;max-width:520px!important}
+.app :is(h1,h2,h3,h4,h5,h6){color:#f7f7f5!important}
+.app :is(p,label,li,dt,dd){color:#b9b9b5}
+.app :is(small,.muted,.subtitle,.description,.helper-text){color:#92928e}
+.topbar{background:rgba(9,9,9,.91)!important;border-bottom:1px solid #242424!important;box-shadow:0 8px 28px #0008!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+.topbar h2,.topbar .brand-name{color:#fff!important}
+.topbar small{color:#9b9b96!important}
+.logo{background:linear-gradient(145deg,#f0d99b,#b98e43 55%,#745323)!important;color:#111!important;border:1px solid #f5e6bd!important;box-shadow:0 0 26px #d4b36b24!important}
+.avatar{background:#242424!important;border:1px solid #414141!important}
+main{padding:22px 19px 34px!important}
+.welcome{position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#d4b36b24,transparent 42%),linear-gradient(145deg,#202020,#0e0e0e)!important;border:1px solid #343434!important;border-radius:25px!important;box-shadow:0 18px 44px #0008!important}
+.welcome:before{content:"";position:absolute;right:-80px;top:-105px;width:220px;height:220px;border:1px solid #d4b36b55;border-radius:50%;box-shadow:0 0 0 20px #d4b36b0c,0 0 0 44px #d4b36b08;pointer-events:none}
+.welcome :is(h1,h2,h3){color:#fff!important}
+.welcome p:last-child{color:#aaa9a3!important}
+.welcome>p:first-child,.watch-kicker{background:#302719!important;border:1px solid #765d31!important;color:#e6ca8a!important;border-radius:999px!important;letter-spacing:1.35px!important;font-weight:800!important}
+.balance{position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#d4b36b2b,transparent 45%),linear-gradient(135deg,#252525,#090909 75%)!important;border:1px solid #4b4435!important;border-radius:25px!important;color:#fff!important;box-shadow:0 20px 44px #000b,inset 0 1px 0 #ffffff18!important}
+.balance:before{border-color:#d4b36b55!important;box-shadow:0 0 0 20px #d4b36b0d,0 0 0 44px #d4b36b08!important}
+.balance :is(h1,h2,h3,h4,strong){color:#fff!important}
+.balance :is(p,small,label){color:#c2bfb6!important}
+.balance h1{font-size:clamp(38px,10vw,48px)!important;letter-spacing:-1.8px!important;font-variant-numeric:tabular-nums}
+.balance h1 span{color:#f0d99b!important;background:#d4b36b18!important;border:1px solid #d4b36b55!important;border-radius:8px!important}
+.section{animation:pkNoirIn .38s ease both}
+.section>h3{color:#fff!important}
+.section>p{color:#aaa!important}
+.activity{background:linear-gradient(145deg,#202020,#121212)!important;border:1px solid #333!important;border-radius:17px!important;color:#fff!important;box-shadow:0 8px 22px #0007!important}
+.activity-info strong{color:#f6f6f4!important}
+.activity-info small{color:#a2a29d!important}
+.activity-icon{background:linear-gradient(145deg,#3b3324,#211d16)!important;border:1px solid #5c4a2a!important;color:#e2c47e!important}
+.activity-icon svg{color:#e2c47e!important}
+.activity>span{color:#e0c27a!important}
+.action-button,.app button.action-button{background:linear-gradient(110deg,#f0d99b,#bd9147 60%,#8d682f)!important;border:1px solid #f1d99b!important;color:#17130b!important;border-radius:15px!important;min-height:50px!important;font-weight:850!important;box-shadow:0 8px 24px #b58a3d28,inset 0 1px 0 #fff9!important}
+.action-button:disabled{background:#393939!important;border-color:#444!important;color:#898984!important;box-shadow:none!important}
+.notice{background:linear-gradient(145deg,#222,#151515)!important;border:1px solid #383838!important;border-radius:17px!important;color:#eee!important}
+.notice p{color:#c4c3bd!important}
+.app :is(input,select,textarea){background:#171717!important;border:1px solid #3b3b3b!important;border-radius:12px!important;color:#fff!important}
+.app :is(input,select,textarea)::placeholder{color:#858580!important}
+.app :is(input,select,textarea):focus{border-color:#c5a15b!important;box-shadow:0 0 0 4px #d4b36b20!important;background:#1d1d1d!important}
+footer{background:rgba(10,10,10,.96)!important;border-top:1px solid #292929!important;box-shadow:0 -10px 30px #0009!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+footer button{color:#777773!important}
+footer button[style*="8b50"]{color:#f0d99b!important;background:#d4b36b12!important}
+footer button[style*="8b50"] .nav-icon{background:linear-gradient(145deg,#f0d99b,#bd9147)!important;border:1px solid #f0d99b!important;color:#17130b!important;box-shadow:0 4px 16px #d4b36b25!important}
+.watch-intro,.tasks-heading,.withdraw-heading{background:radial-gradient(ellipse at 100% 0%,#d4b36b20,transparent 45%),linear-gradient(145deg,#222,#111)!important;border:1px solid #38342a!important;border-radius:22px!important;box-shadow:var(--pk-shadow)!important}
+.watch-intro h2,.tasks-heading h2,.withdraw-heading h2{color:#fff!important}
+.watch-intro>p,.tasks-heading p,.withdraw-heading p{color:#aaa!important}
+.watch-stats>div{background:#111!important;border:1px solid #3b3b3b!important;border-radius:15px!important}
+.watch-stats small{color:#999!important}.watch-stats strong{color:#fff!important}.watch-stats em{color:#e0c27a!important}
+.watch-action-card,.watch-how,.watch-balance-row{background:linear-gradient(145deg,#202020,#101010)!important;border:1px solid #383838!important;border-radius:20px!important;color:#fff!important}
+.watch-action-card :is(h2,h3,strong){color:#fff!important}
+.watch-action-card p,.watch-how small,.watch-balance-row small{color:#aaa!important}
+.watch-play-button{background:radial-gradient(ellipse at 50% 0%,#d4b36b24,transparent 65%),#171717!important;border:1px solid #51452e!important;border-radius:20px!important;color:#fff!important}
+.watch-play-button strong{color:#fff!important}.watch-play-button small{color:#b7b3a8!important}
+.watch-play-icon{background:linear-gradient(145deg,#f0d99b,#bd9147)!important;color:#17130b!important;box-shadow:0 0 28px #d4b36b33!important}
+.watch-step{border-color:#333!important}.watch-step>span{background:#302719!important;color:#e6ca8a!important}
+.watch-balance-row button{background:#302719!important;color:#e6ca8a!important;border:1px solid #765d31!important;border-radius:11px!important}
+.app :is(.watch-action-card,.withdraw-balance-card,.withdraw-form,.withdraw-history-item,.tasks-community-card,.tasks-provider-card,.tasks-balance-strip,.tasks-provider-placeholder,.tasks-community-screen){background:linear-gradient(145deg,#202020,#111)!important;border:1px solid #383838!important;border-radius:19px!important;color:#fff!important;box-shadow:var(--pk-shadow)!important}
+.tasks-heading h2,.tasks-screen-heading h3,.tasks-community-card>h3{color:#fff!important}
+.tasks-heading p,.tasks-community-card>p,.tasks-provider-copy>span{color:#aaa!important}
+.tasks-provider-copy>strong{color:#fff!important}.tasks-provider-copy>small{color:#e0c27a!important}
+.tasks-provider-card{background:linear-gradient(115deg,#242424,#111)!important}
+.tasks-provider-icon{background:#302719!important;color:#e0c27a!important;border:1px solid #5c4a2a!important}
+.tasks-provider-arrow,.tasks-back-button,.tasks-screen-heading>button,.tasks-fullscreen-back{background:#302719!important;border:1px solid #5c4a2a!important;color:#e6ca8a!important}
+.tasks-balance-strip{background:linear-gradient(120deg,#292929,#111)!important;border:1px solid #51452e!important;color:#fff!important}
+.tasks-balance-strip strong{color:#f0d99b!important}
+.tasks-live-label{background:#1c3428!important;color:#8bd2a6!important}
+.tasks-partner-frame{border-color:#383838!important}
+.tasks-fullscreen-loading{background:#111!important;color:#fff!important}
+.tasks-fullscreen-loading strong,.tasks-fullscreen-loading p{color:#fff!important}
+.tasks-community-meta>strong{color:#e6ca8a!important}
+.withdraw-info-strip,.withdraw-history,.withdraw-method{background:#191919!important;border:1px solid #383838!important;border-radius:15px!important;color:#eee!important}
+.withdraw-info-strip p,.withdraw-secure-note,.withdraw-history-date,.withdraw-method small{color:#aaa!important}
+.withdraw-page .withdraw-balance-card{background:radial-gradient(ellipse at 100% 0%,#d4b36b2b,transparent 45%),linear-gradient(135deg,#242424,#090909)!important;border:1px solid #51452e!important;border-radius:24px!important;color:#fff!important}
+.withdraw-page .withdraw-balance-card :is(small,strong,span,p,label){color:#fff!important}
+.withdraw-page .withdraw-minimum{background:#ffffff0c!important;border:1px solid #ffffff25!important;border-radius:14px!important}
+.withdraw-page .withdraw-minimum>div:first-child b,.withdraw-page .withdraw-balance-card>strong em{color:#f0d99b!important}
+.withdraw-page .withdraw-heading h2,.withdraw-page .withdraw-form-heading h3,.withdraw-page .withdraw-history-heading h3{color:#fff!important}
+.withdraw-page .withdraw-form label,.withdraw-page .withdraw-method strong,.withdraw-page .withdraw-history-item strong{color:#eee!important}
+.admin-dashboard{color:#fff!important}
+.admin-dashboard .admin-hero{background:radial-gradient(ellipse at 100% 0%,#d4b36b28,transparent 45%),linear-gradient(130deg,#252525,#090909)!important;border:1px solid #51452e!important;border-radius:23px!important;box-shadow:var(--pk-shadow-lg)!important}
+.admin-dashboard .admin-hero :is(h1,h2,h3,p,span,small){color:#f4ead2!important}
+.admin-dashboard .admin-tabs button{background:#1b1b1b!important;border:1px solid #383838!important;color:#c4c4be!important;border-radius:11px!important}
+.admin-dashboard .admin-tabs button.active{background:linear-gradient(110deg,#f0d99b,#bd9147)!important;border-color:#e6c77e!important;color:#17130b!important}
+.admin-dashboard .admin-grid>div{background:linear-gradient(145deg,#222,#121212)!important;border:1px solid #383838!important;border-radius:16px!important;box-shadow:0 8px 22px #0007!important}
+.admin-dashboard .admin-grid small{color:#aaa!important}.admin-dashboard .admin-grid strong{color:#fff!important}
+.admin-dashboard h2,.admin-dashboard h3{color:#fff!important}
+.admin-dashboard .admin-grid>div:first-child{background:linear-gradient(130deg,#f0d99b,#bd9147)!important;border-color:#e6c77e!important}
+.admin-dashboard .admin-grid>div:first-child :is(small,strong){color:#17130b!important}
+.admin-dashboard .pending-withdrawal,.admin-dashboard [class*="pending"]{background:linear-gradient(135deg,#222,#090909)!important;color:#fff!important}
+.admin-dashboard .pending-withdrawal *,.admin-dashboard [class*="pending"] *{color:#fff!important}
+.admin-dashboard pre{background:#101010!important;color:#ddd!important;border:1px solid #383838!important}
+.admin-dashboard a,.tasks-community-card a{color:#e6ca8a!important}
+.app :is(button:not(.action-button),a){-webkit-tap-highlight-color:transparent}
+@keyframes pkNoirIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.activity:hover,.tasks-provider-card:hover{transform:translateY(-3px);border-color:#80683b!important;box-shadow:0 16px 34px #000b!important}.action-button:hover{filter:brightness(1.07);transform:translateY(-1px)}}
+@media(max-width:380px){main{padding-left:15px!important;padding-right:15px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
