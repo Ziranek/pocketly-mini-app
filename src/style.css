@@ -1702,3 +1702,38 @@ body{background:#fbfaf7!important}
 .app .profile-card,.app .profile-summary{background:#fff!important;border:1px solid #e9dfc9!important;color:#191816!important}
 .app .profile-card *,.app .profile-summary *{color:#191816!important}
 @media(max-width:390px){.app main{padding-left:15px!important;padding-right:15px!important}}
+
+
+/* POCKETLY READABILITY FIX — consistent light UI and strong text contrast */
+:root{color-scheme:light!important;--pk-bg:#faf9f6;--pk-card:#ffffff;--pk-text:#171717;--pk-muted:#716b61;--pk-gold:#b88712;--pk-border:#e8dfcd}
+html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!important}
+.app main :is(h1,h2,h3,h4,h5,h6){color:#171717!important;text-shadow:none!important}
+.app main :is(p,label,li,dt,dd){color:#716b61!important;text-shadow:none!important}
+.app main :is(small,.muted,.subtitle,.description,.helper-text){color:#827b70!important}
+.app main :is(.section-title,.page-title,.heading,.title){color:#171717!important}
+.app main :is(.welcome,.watch-intro,.withdraw-heading,.tasks-heading,.balance,.activity,.history-item,.watch-how,.watch-balance-row,.watch-action-card,.watch-stats>div,.tasks-provider-card,.tasks-community-card,.tasks-balance-strip,.tasks-provider-placeholder,.withdraw-form,.withdraw-history,.admin-hero,.admin-grid>div,.pending-withdrawal){background:#fff!important;border:1px solid #e8dfcd!important;color:#171717!important;box-shadow:0 3px 12px rgba(35,27,12,.045)!important}
+.app main :is(.welcome,.watch-intro,.withdraw-heading,.tasks-heading,.balance,.activity,.history-item,.watch-how,.watch-balance-row,.watch-action-card,.watch-stats>div,.tasks-provider-card,.tasks-community-card,.tasks-balance-strip,.tasks-provider-placeholder,.withdraw-form,.withdraw-history,.admin-hero,.admin-grid>div,.pending-withdrawal) :is(h1,h2,h3,h4,strong,b){color:#171717!important}
+.app main :is(.welcome,.watch-intro,.withdraw-heading,.tasks-heading,.balance,.activity,.history-item,.watch-how,.watch-balance-row,.watch-action-card,.watch-stats>div,.tasks-provider-card,.tasks-community-card,.tasks-balance-strip,.tasks-provider-placeholder,.withdraw-form,.withdraw-history,.admin-hero,.admin-grid>div,.pending-withdrawal) :is(p,small,label,span:not(.gold),.muted){color:#716b61!important}
+.app main :is(.welcome,.watch-intro,.withdraw-heading,.tasks-heading) :is(h1,h2,h3,p){opacity:1!important}
+.app main .profile-card,.app main .profile-summary{background:#242528!important;border:1px solid #34363a!important;color:#fff!important}
+.app main .profile-card :is(h1,h2,h3,h4,strong,b,span),.app main .profile-summary :is(h1,h2,h3,h4,strong,b,span){color:#fff!important}
+.app main .profile-card :is(p,small,label),.app main .profile-summary :is(p,small,label){color:#d0d0ce!important}
+.app main .profile-card .profile-badge,.app main .profile-summary .profile-badge{background:#e9f5ed!important;color:#226c43!important}
+.app main .watch-play-button{background:#fff!important;color:#171717!important;border:1px solid #e8dfcd!important}
+.app main .watch-play-button :is(strong,b,small){color:#171717!important}
+.app main .watch-play-icon,.app main .watch-play-button .watch-play-icon{background:linear-gradient(145deg,#f2cb55,#c28e0d)!important;color:#171717!important}
+.app main .action-button,.app main button.action-button,.app main .withdraw-submit{background:linear-gradient(110deg,#f2c94f,#c18b0c)!important;border:1px solid #d9ad37!important;color:#171717!important;box-shadow:none!important}
+.app main .notice,.app main .withdraw-info-strip{background:#f1f2f3!important;border:1px solid #e0e2e5!important;color:#41464d!important}
+.app main .notice :is(p,span),.app main .withdraw-info-strip :is(p,span){color:#555b63!important}
+.app main :is(input,select,textarea){background:#fff!important;color:#171717!important;border:1px solid #d9d7d1!important}
+.app main :is(input,select,textarea)::placeholder{color:#92949a!important}
+.app main .withdraw-method{background:#f8f8f7!important;border:1px solid #e4e3df!important;color:#171717!important}
+.app main .withdraw-method :is(strong,b){color:#171717!important}
+.app main .withdraw-method small{color:#6d7075!important}
+.app main .withdraw-method-icon{background:#eceef0!important;color:#34383e!important}
+.app footer{background:rgba(255,255,255,.98)!important;border-top:1px solid #e8dfcd!important}
+.app footer button{color:#777064!important}
+.app footer button[style*="087b50"],.app footer button[style*="8b50"]{color:#171717!important}
+.app footer button[style*="087b50"] small,.app footer button[style*="8b50"] small{color:#171717!important}
+.app footer .nav-icon{color:inherit!important}
+@media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
