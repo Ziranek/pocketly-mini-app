@@ -2530,3 +2530,140 @@ body{background:#fbfaf7!important}
 .app footer button[style*="087b50"] .nav-icon,.app footer button[style*="8b50"] .nav-icon{
   background:#faf5e9!important;border:1px solid #ead9ad!important;color:var(--pk-accent)!important
 }
+
+
+/* POCKETLY — GOLD / WHITE ONLY. No green accents. */
+:root{
+  --pk-green:#a87905!important;
+  --pk-green-dark:#8a641c!important;
+  --pk-green-soft:#faf5e9!important;
+  --pk-bg:#fbfaf7!important;
+  --pk-paper:#fff!important;
+  --pk-card:#fff!important;
+  --pk-ink:#191816!important;
+  --pk-text:#191816!important;
+  --pk-muted:#817969!important;
+  --pk-line:#e9dfc9!important;
+  --pk-gold:#c89512!important;
+}
+.app,.app main{background:#fbfaf7!important;color:#191816!important}
+.app :is(.watch-page,.checkin-page){color:#191816!important}
+.app .watch-page .watch-intro{
+  position:relative!important;overflow:hidden!important;padding:23px 20px!important;
+  background:radial-gradient(circle at 100% 0%,rgba(224,190,105,.18),transparent 42%),linear-gradient(145deg,#fff 0%,#fcf8ef 100%)!important;
+  border:1px solid #eadfc8!important;border-radius:25px!important;
+  box-shadow:0 10px 28px rgba(54,40,12,.055)!important
+}
+.app .watch-page .watch-kicker{
+  display:inline-flex!important;align-items:center!important;padding:7px 10px!important;
+  background:#faf3df!important;border:1px solid #ead9ad!important;border-radius:99px!important;
+  color:#91670d!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.5px!important
+}
+.app .watch-page .watch-intro h2{color:#191816!important;font-size:25px!important;line-height:1.2!important;letter-spacing:-.8px!important}
+.app .watch-page .watch-intro>p{color:#716b61!important;line-height:1.6!important}
+.app .watch-page .watch-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:19px!important}
+.app .watch-page .watch-stats>div{
+  min-width:0!important;padding:13px!important;background:#fff!important;border:1px solid #eee4d0!important;
+  border-radius:17px!important;box-shadow:0 4px 13px rgba(54,40,12,.035)!important
+}
+.app .watch-page .watch-stats small{color:#817969!important;font-size:10px!important}
+.app .watch-page .watch-stats strong{color:#191816!important;font-size:20px!important}
+.app .watch-page .watch-stats em{color:#a87905!important;font-style:normal!important;font-size:11px!important}
+.app .watch-progress-card{
+  margin:15px 0 17px!important;padding:17px!important;border:1px solid #e9dfc9!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fff,#faf6ed)!important;box-shadow:0 7px 20px rgba(54,40,12,.045)!important
+}
+.app .watch-progress-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:13px!important}
+.app .watch-progress-heading>div{display:flex!important;flex-direction:column!important;gap:4px!important}
+.app .watch-progress-heading>div strong{color:#191816!important;font-size:13px!important;font-weight:850!important}
+.app .watch-progress-heading>div small,.app .watch-progress-meta{color:#817969!important;font-size:10px!important}
+.app .watch-progress-remaining{color:#a87905!important;font-size:18px!important;white-space:nowrap!important}
+.app .watch-progress-remaining span{color:#817969!important;font-size:11px!important;font-weight:600!important}
+.app .watch-progress-track{height:9px!important;width:100%!important;overflow:hidden!important;border-radius:99px!important;background:#eee8dc!important}
+.app .watch-progress-fill{height:100%!important;border-radius:99px!important;background:linear-gradient(90deg,#f2d98e,#bd8b22)!important;box-shadow:0 1px 5px #c8951230!important;transition:width .35s ease!important}
+.app .watch-progress-meta{display:flex!important;justify-content:space-between!important;gap:8px!important;margin-top:9px!important;font-weight:700!important}
+.app .watch-page .watch-action-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;
+  margin:0 0 17px!important;padding:23px 18px 17px!important;
+  border:1px solid #e5d4aa!important;border-radius:25px!important;
+  background:radial-gradient(circle at 50% 0%,rgba(241,213,145,.24),transparent 48%),linear-gradient(145deg,#fff 0%,#fbf6e9 100%)!important;
+  box-shadow:0 10px 26px rgba(80,57,13,.07)!important
+}
+.app .watch-page .watch-orbit{border-color:rgba(194,145,35,.13)!important}
+.app .watch-page .watch-play-button{
+  position:relative!important;z-index:2!important;display:grid!important;
+  grid-template-columns:62px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  align-items:center!important;column-gap:14px!important;row-gap:4px!important;
+  width:100%!important;min-height:91px!important;padding:15px 17px!important;
+  text-align:left!important;border:1px solid #d9b75f!important;border-radius:20px!important;
+  background:linear-gradient(110deg,#f8df9a 0%,#e9c15d 48%,#d2a23c 100%)!important;
+  color:#191816!important;box-shadow:0 9px 20px rgba(174,126,24,.2),inset 0 1px 0 rgba(255,255,255,.7)!important;
+  transition:transform .2s ease,box-shadow .2s ease!important
+}
+.app .watch-page .watch-play-button::before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.38) 48%,transparent 72%)!important;
+  transform:translateX(-130%)!important;animation:pocketlyGoldShimmer 3.2s ease-in-out infinite!important
+}
+.app .watch-page .watch-play-button::after{display:none!important}
+.app .watch-page .watch-play-button:not(:disabled):active{transform:scale(.985)!important;box-shadow:0 4px 12px rgba(174,126,24,.16)!important}
+.app .watch-page .watch-play-button:disabled{opacity:.72!important;filter:saturate(.7)!important}
+.app .watch-page .watch-play-icon{
+  grid-column:1!important;grid-row:1/3!important;display:grid!important;place-items:center!important;
+  width:58px!important;height:58px!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff9e9,#f3e1b6)!important;color:#8b641b!important;
+  border:1px solid rgba(143,101,22,.17)!important;box-shadow:0 4px 10px rgba(104,74,18,.09)!important
+}
+.app .watch-page .watch-play-icon svg{color:#8b641b!important}
+.app .watch-page .watch-play-button strong{grid-column:2!important;grid-row:1!important;color:#241d10!important;font-size:17px!important;font-weight:900!important;line-height:1.25!important}
+.app .watch-page .watch-play-button small{grid-column:2!important;grid-row:2!important;color:#594a2b!important;font-size:11px!important;font-weight:650!important;line-height:1.4!important}
+.app .watch-page .watch-disclaimer{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;margin:0!important;color:#817969!important;font-size:10px!important;text-align:center!important;line-height:1.5!important}
+.app .watch-page .watch-disclaimer svg{color:#a87905!important;flex:0 0 auto!important}
+.app .watch-page .watch-how{
+  padding:18px!important;background:#fff!important;border:1px solid #e9dfc9!important;border-radius:21px!important;
+  box-shadow:0 5px 16px rgba(54,40,12,.035)!important
+}
+.app .watch-page .watch-how h3,.app .watch-page .watch-how strong{color:#191816!important}
+.app .watch-page .watch-how small{color:#817969!important}
+.app .watch-page .watch-step{border-color:#eee7da!important}
+.app .watch-page .watch-step>span{background:#faf1d9!important;color:#946b1c!important;border:1px solid #ead9ad!important}
+.app .watch-page .watch-balance-row{
+  background:#fff!important;border:1px solid #e9dfc9!important;border-radius:18px!important;
+  box-shadow:0 5px 16px rgba(54,40,12,.035)!important
+}
+.app .watch-page .watch-balance-row :is(strong,small){color:#191816!important}
+.app .watch-page .watch-balance-row button{
+  background:#faf3df!important;border:1px solid #ead9ad!important;border-radius:12px!important;color:#91670d!important
+}
+@keyframes pocketlyGoldShimmer{
+  0%,45%{transform:translateX(-130%)}
+  75%,100%{transform:translateX(130%)}
+}
+.app .checkin-streak-card{
+  margin:16px 0!important;padding:19px!important;background:linear-gradient(145deg,#fff,#faf6ed)!important;
+  border:1px solid #e9dfc9!important;border-radius:22px!important;box-shadow:0 7px 20px rgba(54,40,12,.045)!important
+}
+.app .checkin-streak-card>h2{margin:0 0 16px!important;color:#a87905!important;font-size:22px!important}
+.app .checkin-reward-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.app .checkin-reward-day{padding:11px 6px!important;text-align:center!important;background:#fff!important;border:1px solid #eee4d0!important;border-radius:13px!important}
+.app .checkin-reward-day small{display:block!important;color:#817969!important;font-size:9px!important;font-weight:800!important}
+.app .checkin-reward-day strong{display:block!important;margin-top:5px!important;color:#91670d!important;font-size:12px!important}
+.app .checkin-streak-card>.action-button{width:100%!important;margin-top:18px!important;background:linear-gradient(110deg,#f2d17c,#c89512)!important;color:#191816!important;border:1px solid #d4aa48!important;border-radius:14px!important}
+.app .checkin-footnote{display:block!important;margin-top:10px!important;text-align:center!important;color:#817969!important;font-size:10px!important;line-height:1.5!important}
+/* Neutralize leftover green-coded UI accents across older screens */
+.app :is(.admin-dashboard .admin-tabs button.active,.activity-filter.active){background:#f2d17c!important;border-color:#dfb43e!important;color:#191816!important}
+.app :is(.admin-dashboard a,.tasks-community-card a){color:#91670d!important}
+.app :is(.history-positive,.history-neutral){color:#a87905!important}
+.app :is(.success,.verified,.connected,.status-success){color:#91670d!important}
+.app :is(.nav-icon,.profile-info-icon,.profile-quick-icon,.activity-icon){color:#a87905!important}
+.app :is(.nav-icon,.profile-info-icon,.profile-quick-icon,.activity-icon){background-color:#faf5e9!important;border-color:#e9dfc9!important}
+.app :is(.profile-quick-stat strong em,.profile-eyebrow,.achievement-heading>div>span){color:#91670d!important}
+@media(max-width:380px){
+ .app .watch-page .watch-intro{padding:19px 16px!important}
+ .app .watch-page .watch-play-button{grid-template-columns:54px minmax(0,1fr)!important;padding:13px!important}
+ .app .watch-page .watch-play-icon{width:51px!important;height:51px!important}
+ .app .watch-page .watch-play-button strong{font-size:15px!important}
+ .app .checkin-reward-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){.app .watch-page .watch-play-button::before{animation:none!important}}
