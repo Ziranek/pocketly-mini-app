@@ -1135,7 +1135,7 @@ function App() {
             <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
               onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= 20 || connectionStatus !== "Verified and connected"}>
               <span className="watch-gold-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span className="watch-play-icon watch-tv-icon"><PocketIcon name="tv" size={31} strokeWidth={1.9} /></span>
+              <span className="watch-play-icon watch-tv-icon"><PocketIcon name="play" size={34} strokeWidth={2.2} /></span>
               <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
               <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : "Earn 10 points after verification"}</small>
             </button>
