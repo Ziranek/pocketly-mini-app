@@ -247,7 +247,7 @@ export default async function handler(req, res) {
       referred => referred.telegram_id
     );
 
-    let taskCounts = {};
+    let adCounts = {};
     let rewardedIds = new Set();
 
     if (referredIds.length > 0) {
@@ -256,16 +256,18 @@ export default async function handler(req, res) {
         .select("telegram_id, event_id")
         .in("telegram_id", referredIds)
         .eq("status", "credited")
-        .like("event_id", "task\\_%");
+        .eq("points", 10);
 
       if (eventsError) {
-        console.error("Pocketly referral task counts:", eventsError.message);
+        console.error("Pocketly referral ad counts:", eventsError.message);
         return res.status(500).json({ error: "Could not load referral progress" });
       }
 
       for (const event of events || []) {
-        taskCounts[event.telegram_id] =
-          (taskCounts[event.telegram_id] || 0) + 1;
+        // Monetag ad IDs are formatted as <telegram_id>_<provider_event_id>.
+        if (event.event_id.startsWith(`${event.telegram_id}_`)) {
+          adCounts[event.telegram_id] = (adCounts[event.telegram_id] || 0) + 1;
+        }
       }
 
       const { data: rewards, error: rewardsError } = await supabase
@@ -283,15 +285,20 @@ export default async function handler(req, res) {
       );
     }
 
-    const referralList = (referredUsers || []).map(referred => ({
-      telegram_id: referred.telegram_id,
-      name:
-        [referred.first_name, referred.last_name].filter(Boolean).join(" ") ||
-        (referred.username ? `@${referred.username}` : "Pocketly user"),
-      tasks_completed: taskCounts[referred.telegram_id] || 0,
-      qualified: rewardedIds.has(referred.telegram_id),
-      points_earned: rewardedIds.has(referred.telegram_id) ? 50 : 0
-    }));
+    const referralList = (referredUsers || []).map(referred => {
+      const adsCompleted = Math.min(adCounts[referred.telegram_id] || 0, 20);
+      const qualified = rewardedIds.has(referred.telegram_id);
+      return {
+        telegram_id: referred.telegram_id,
+        name:
+          [referred.first_name, referred.last_name].filter(Boolean).join(" ") ||
+          (referred.username ? `@${referred.username}` : "Pocketly user"),
+        ads_completed: adsCompleted,
+        ads_remaining: Math.max(20 - adsCompleted, 0),
+        qualified,
+        points_earned: qualified ? 50 : 0
+      };
+    });
 
     return res.status(200).json({
       success: true,
