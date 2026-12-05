@@ -2932,3 +2932,157 @@ body{background:#fbfaf7!important}
   .app .admin-dashboard .admin-tabs button{font-size:12px!important;padding:9px 6px!important}
   .app .admin-dashboard .balance{padding:15px!important}
 }
+
+
+/* Invite page: polished, clear black-white-gold referral experience */
+.app .invite-page{color:#211f1a!important}
+.app .invite-page .invite-hero{
+  position:relative;overflow:hidden;margin:0 0 18px;padding:25px 21px 23px;
+  border:1px solid #a9873d;border-radius:23px;
+  background:radial-gradient(circle at 100% 0%,rgba(231,190,85,.2),transparent 42%),linear-gradient(140deg,#25231e,#090909);
+  box-shadow:0 12px 28px rgba(0,0,0,.13);
+}
+.app .invite-page .invite-hero::after{
+  content:"";position:absolute;width:150px;height:150px;right:-55px;bottom:-95px;
+  border:1px solid rgba(240,205,119,.35);border-radius:50%;
+  box-shadow:0 0 0 13px rgba(240,205,119,.06),0 0 0 27px rgba(240,205,119,.035);
+}
+.app .invite-page .invite-hero>span{color:#f0cf78;font-size:10px;font-weight:900;letter-spacing:1.8px}
+.app .invite-page .invite-hero h2{margin:9px 0 7px;color:#fff;font-size:25px;font-weight:900;letter-spacing:-.8px}
+.app .invite-page .invite-hero p{margin:0;color:#e5dfd1;font-size:13px;line-height:1.6}
+.app .invite-page .invite-link-panel,
+.app .invite-page .invite-stat-card,
+.app .invite-page .invite-total-card{
+  background:linear-gradient(145deg,#fff,#faf8f2)!important;color:#211f1a!important;
+  border:1px solid #e7dfce!important;border-radius:19px!important;
+  box-shadow:0 7px 20px rgba(29,24,13,.055)!important;
+}
+.app .invite-page .invite-link-panel>p,
+.app .invite-page .invite-stat-card>p,
+.app .invite-page .invite-total-card>p{
+  color:#746b59!important;font-size:10px!important;font-weight:900!important;letter-spacing:1px!important;
+}
+.app .invite-page .invite-link-panel>div{
+  background:#f4f0e6!important;color:#72500b!important;
+  border:1px dashed #c9a54d!important;border-radius:13px!important;
+  line-height:1.55!important;overflow-wrap:anywhere!important;
+}
+.app .invite-page .invite-copy-button,
+.app .invite-page .invite-share-button,
+.app .invite-page .invite-refresh-button{
+  min-height:48px!important;border-radius:13px!important;font-weight:850!important;
+  box-shadow:0 5px 13px rgba(155,112,24,.14)!important;
+}
+.app .invite-page .invite-copy-button{
+  background:#fff!important;color:#72500b!important;border:1px solid #c9a54d!important;
+}
+.app .invite-page .invite-share-button,
+.app .invite-page .invite-refresh-button{
+  background:linear-gradient(115deg,#f3d783,#c99a2b)!important;color:#17130b!important;
+  border:1px solid #c49a3a!important;
+}
+.app .invite-page .invite-link-panel small{color:#655d50!important;line-height:1.6!important}
+.app .invite-page h3{color:#211e18!important;font-weight:900!important;letter-spacing:-.3px}
+.app .invite-page .invite-stats-grid{align-items:stretch!important}
+.app .invite-page .invite-stat-card{min-width:0!important;padding:17px!important}
+.app .invite-page .invite-stat-card h1{
+  color:#211e18!important;font-size:29px!important;font-weight:900!important;letter-spacing:-1px!important;
+}
+.app .invite-page .invite-total-card{
+  background:linear-gradient(135deg,#24221d,#090909)!important;border:1px solid #a9873d!important;
+}
+.app .invite-page .invite-total-card p{color:#f0cf78!important}
+.app .invite-page .invite-total-card h1{color:#fff!important;font-size:27px!important;font-weight:900!important}
+.app .invite-page .invite-total-card h1 span{color:#f0cf78!important}
+.app .invite-page .notice{
+  background:#faf8f2!important;color:#514b40!important;border:1px solid #e7dfce!important;border-radius:15px!important;
+}
+.app .invite-page .notice p{color:#514b40!important;line-height:1.6!important}
+.app .invite-page .invite-person-card{
+  padding:14px!important;background:#fff!important;border:1px solid #e7dfce!important;
+  border-radius:15px!important;box-shadow:0 4px 14px rgba(29,24,13,.045)!important;
+}
+.app .invite-page .invite-person-card .activity-info strong{color:#211f1a!important}
+.app .invite-page .invite-person-card .activity-info small{color:#716958!important}
+.app .invite-page .invite-person-card .activity-icon{
+  background:#f6edda!important;color:#8a650f!important;border:1px solid #ead9ad!important;
+}
+.app .invite-page .invite-person-card .activity-info>div{background:#e9e3d7!important;border-radius:99px!important}
+.app .invite-page .invite-person-card .activity-info>div>div{
+  background:linear-gradient(90deg,#f2d47f,#c49120)!important;
+}
+.app .invite-page .invite-person-card .activity-info small:last-child{color:#76550e!important}
+.app .invite-page .invite-refresh-button{width:100%!important;margin-bottom:8px!important}
+@media(max-width:390px){
+  .app .invite-page .invite-hero{padding:22px 17px!important}
+  .app .invite-page .invite-stat-card{padding:14px!important}
+  .app .invite-page .invite-stat-card h1{font-size:25px!important}
+}
+
+/* Signature Pocketly gold play button: large, round, luminous and animated */
+.app .watch-page .watch-action-card{
+  min-height:285px!important;justify-content:center!important;gap:17px!important;
+  padding:26px 16px 19px!important;border-radius:27px!important;
+  background:radial-gradient(circle at 50% 35%,rgba(237,199,104,.2),transparent 45%),linear-gradient(145deg,#fff,#f8f3e7)!important;
+  border:1px solid #dfc47d!important;box-shadow:0 13px 30px rgba(83,60,17,.09)!important;
+}
+.app .watch-page .watch-play-button{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  width:clamp(190px,62vw,224px)!important;height:clamp(190px,62vw,224px)!important;
+  min-height:0!important;padding:20px!important;margin:0 auto!important;
+  border-radius:50%!important;border:3px solid #fff0c2!important;
+  text-align:center!important;overflow:hidden!important;
+  background:radial-gradient(circle at 32% 23%,#fff1bd 0%,#f4d47c 25%,#d9a82f 64%,#a9710b 100%)!important;
+  color:#211707!important;
+  box-shadow:0 0 0 6px rgba(207,161,54,.18),0 14px 28px rgba(132,91,12,.30),inset 0 3px 7px rgba(255,255,255,.7),inset 0 -9px 16px rgba(105,66,0,.22)!important;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important;
+  animation:pocketlyGoldPulse 2.8s ease-in-out infinite!important;
+}
+.app .watch-page .watch-play-button::before{
+  content:""!important;position:absolute!important;inset:-10%!important;z-index:0!important;
+  border-radius:50%!important;
+  background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.62) 48%,transparent 67%)!important;
+  transform:translateX(-130%) rotate(18deg)!important;animation:pocketlyRoundShine 3.4s ease-in-out infinite!important;
+}
+.app .watch-page .watch-play-button::after{
+  content:""!important;position:absolute!important;inset:8px!important;z-index:0!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:50%!important;display:block!important;
+  pointer-events:none!important;
+}
+.app .watch-page .watch-play-icon{
+  position:relative!important;z-index:1!important;display:grid!important;place-items:center!important;
+  width:64px!important;height:64px!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fffdf4,#f8e8bd)!important;color:#8a5d08!important;
+  border:1px solid rgba(130,88,8,.18)!important;
+  box-shadow:0 7px 16px rgba(92,60,4,.2),inset 0 1px 0 #fff!important;
+}
+.app .watch-page .watch-play-icon svg{width:32px!important;height:32px!important;color:#8a5d08!important}
+.app .watch-page .watch-play-button strong{
+  position:relative!important;z-index:1!important;color:#241804!important;
+  font-size:19px!important;font-weight:950!important;line-height:1.15!important;letter-spacing:-.45px!important;
+}
+.app .watch-page .watch-play-button small{
+  position:relative!important;z-index:1!important;max-width:155px!important;
+  color:#50380b!important;font-size:11px!important;font-weight:750!important;line-height:1.4!important;
+}
+.app .watch-page .watch-play-button:not(:disabled):hover{
+  transform:translateY(-4px) scale(1.025)!important;
+  box-shadow:0 0 0 8px rgba(207,161,54,.2),0 20px 35px rgba(132,91,12,.35),inset 0 3px 7px rgba(255,255,255,.75)!important;
+}
+.app .watch-page .watch-play-button:not(:disabled):active{transform:scale(.96)!important}
+.app .watch-page .watch-play-button:disabled{opacity:.78!important;filter:saturate(.78)!important;animation:none!important}
+.app .watch-page .watch-play-button:disabled::before{animation:none!important}
+.app .watch-page .watch-disclaimer{max-width:310px!important;color:#71664f!important}
+@keyframes pocketlyGoldPulse{
+  0%,100%{box-shadow:0 0 0 6px rgba(207,161,54,.16),0 14px 28px rgba(132,91,12,.27),inset 0 3px 7px rgba(255,255,255,.7),inset 0 -9px 16px rgba(105,66,0,.22)}
+  50%{box-shadow:0 0 0 11px rgba(207,161,54,.10),0 18px 34px rgba(132,91,12,.34),inset 0 3px 7px rgba(255,255,255,.76),inset 0 -9px 16px rgba(105,66,0,.18)}
+}
+@keyframes pocketlyRoundShine{
+  0%,18%{transform:translateX(-130%) rotate(18deg)}
+  58%,100%{transform:translateX(130%) rotate(18deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .app .watch-page .watch-play-button{animation:none!important}
+  .app .watch-page .watch-play-button::before{animation:none!important}
+}
