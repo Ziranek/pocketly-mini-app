@@ -3086,3 +3086,85 @@ body{background:#fbfaf7!important}
   .app .watch-page .watch-play-button{animation:none!important}
   .app .watch-page .watch-play-button::before{animation:none!important}
 }
+
+
+/* Pocketly accessibility contrast pass — final overrides */
+:root{
+  --pk-ink:#17140e;
+  --pk-body:#302b22;
+  --pk-muted:#5f584b;
+  --pk-gold:#795300;
+  --pk-gold-bright:#f0c85b;
+  --pk-line:#d9cfba;
+}
+html,body,.app{color:var(--pk-ink)!important}
+.app :is(h1,h2,h3,h4,h5,h6,strong,b,label){color:var(--pk-ink)}
+.app :is(p,li,dt,dd){color:var(--pk-body)}
+.app :is(small,.muted,.caption,.helper-text,.subtitle){color:var(--pk-muted)!important}
+.app :is(input,textarea,select){
+  color:#17140e!important;background:#fff!important;
+  border:1px solid #cfc4ac!important;
+}
+.app :is(input,textarea,select)::placeholder{color:#6c6558!important;opacity:1!important}
+.app :is(input,textarea,select):disabled{color:#514b40!important;background:#eeeae1!important;opacity:1!important}
+.app :is(button,a){-webkit-text-fill-color:currentColor}
+.app button:disabled{opacity:.72!important}
+.app :is(.section,.section *){text-shadow:none}
+.app .welcome :is(h1,p){color:#17140e!important}
+.app .welcome>p:first-child{color:#795300!important;background:#fff8e6!important}
+.app .welcome p:last-child{color:#514b40!important}
+.app .topbar :is(h2,small){color:#17140e!important}
+.app .topbar small{color:#5f584b!important}
+.app .balance :is(p,small){color:#f2e8d2!important}
+.app .balance h1{color:#fff!important}
+.app .balance h1 span{color:#ffdc78!important}
+.app .section h3{color:#17140e!important}
+.app .section>p{color:#514b40!important}
+.app .activity-info strong{color:#17140e!important}
+.app .activity-info small{color:#5f584b!important}
+.app .activity>span{color:#795300!important}
+.app .notice{background:#f7f2e7!important;border-color:#d9cfba!important}
+.app .notice p{color:#393326!important}
+.app .notice button{color:#704b00!important}
+.app .action-button{
+  color:#17140e!important;
+  background:linear-gradient(115deg,#f4d77e,#d6a52d)!important;
+  border:1px solid #a9790d!important;
+}
+.app footer{background:#fff!important}
+.app footer button{color:#514b40!important}
+.app footer button[style*="8b50"]{color:#704b00!important}
+.app footer small{color:inherit!important}
+.app .watch-page :is(.watch-intro h2,.watch-intro>p){color:#17140e!important}
+.app .watch-page .watch-intro>p{color:#514b40!important}
+.app .watch-page .watch-stats small{color:#5f584b!important}
+.app .watch-page .watch-stats strong{color:#17140e!important}
+.app .watch-page .watch-disclaimer{color:#514b40!important}
+.app .watch-page .watch-play-button strong{color:#211707!important}
+.app .watch-page .watch-play-button small{color:#49340c!important}
+.app .invite-page .invite-hero h2{color:#fff!important}
+.app .invite-page .invite-hero p{color:#f0eadf!important}
+.app .invite-page .invite-hero>span{color:#ffdc78!important}
+.app .invite-page .invite-link-panel :is(p,small){color:#514b40!important}
+.app .invite-page .invite-link-panel>div{color:#513900!important}
+.app .invite-page .invite-stat-card :is(p,small){color:#514b40!important}
+.app .invite-page .invite-stat-card h1{color:#17140e!important}
+.app .invite-page .invite-total-card p{color:#ffdc78!important}
+.app .invite-page .invite-total-card h1{color:#fff!important}
+.app .invite-page .invite-person-card .activity-info :is(strong,small){color:#302b22!important}
+.app .invite-page .invite-person-card .activity-info small:last-child{color:#704b00!important}
+.app .admin-dashboard :is(p,small,label){color:#514b40!important}
+.app .admin-dashboard .admin-hero :is(h1,h2,h3){color:#fff!important}
+.app .admin-dashboard .admin-hero p{color:#f0eadf!important}
+.app .admin-dashboard .admin-hero>span{color:#ffdc78!important}
+.app .admin-dashboard .admin-tabs button{color:#211e18!important}
+.app .admin-dashboard .admin-tabs button.active{color:#17130b!important}
+.app .admin-dashboard .balance:has(>p:first-child) :is(h1,h2,h3,h4,p,small,strong,b){color:#fff!important}
+.app .admin-dashboard .balance:has(>p:first-child) p:first-child{color:#ffdc78!important}
+.app .admin-dashboard .balance:not(:has(>p:first-child)) :is(h1,h2,h3,h4,strong,b){color:#17140e!important}
+.app .admin-dashboard .balance:not(:has(>p:first-child)) :is(p,small,label){color:#514b40!important}
+.app .admin-dashboard button:not(.admin-tabs button){text-shadow:none}
+@media(prefers-contrast:more){
+ .app :is(p,small,label,.activity-info small){color:#282319!important}
+ .app :is(input,textarea,select){border-color:#776b54!important}
+}
