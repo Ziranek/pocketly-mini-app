@@ -505,8 +505,8 @@ function App() {
       tg.expand();
 
       try {
-        tg.setHeaderColor("#111214");
-        tg.setBackgroundColor("#111214");
+        tg.setHeaderColor("#ffffff");
+        tg.setBackgroundColor("#fbfaf7");
       } catch {
         console.log("Telegram display settings unavailable.");
       }
