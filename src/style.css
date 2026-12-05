@@ -2667,3 +2667,87 @@ body{background:#fbfaf7!important}
  .app .checkin-reward-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){.app .watch-page .watch-play-button::before{animation:none!important}}
+
+
+/* Premium daily progress card — warm ivory, gold and charcoal */
+.app .watch-page .watch-progress-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  margin:17px 0 19px!important;padding:20px 18px 17px!important;
+  border:1px solid #e5d3a6!important;border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(226,187,83,.20),transparent 43%),
+    linear-gradient(145deg,#fffefa 0%,#fbf5e7 58%,#f7efd9 100%)!important;
+  box-shadow:0 12px 28px rgba(91,67,18,.075),inset 0 1px 0 #fff!important;
+}
+.app .watch-page .watch-progress-card::before{
+  content:"";position:absolute;z-index:-1;right:-42px;top:-65px;width:154px;height:154px;
+  border:1px solid rgba(181,132,24,.17);border-radius:50%;
+  box-shadow:0 0 0 13px rgba(181,132,24,.045),0 0 0 29px rgba(181,132,24,.025);
+  pointer-events:none;
+}
+.app .watch-page .watch-progress-card::after{
+  content:"";position:absolute;z-index:-1;left:18px;right:18px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#e5c66e,transparent);pointer-events:none;
+}
+.app .watch-page .watch-progress-heading{
+  position:relative;align-items:center!important;margin-bottom:19px!important;
+}
+.app .watch-page .watch-progress-heading>div{gap:6px!important}
+.app .watch-page .watch-progress-heading>div strong{
+  display:flex;align-items:center;gap:8px;color:#211d14!important;
+  font-family:Manrope,sans-serif;font-size:15px!important;font-weight:850!important;letter-spacing:-.35px;
+}
+.app .watch-page .watch-progress-heading>div strong::before{
+  content:"";display:block;width:8px;height:8px;border-radius:50%;
+  background:#c99718;box-shadow:0 0 0 4px rgba(201,151,24,.13);
+}
+.app .watch-page .watch-progress-heading>div small{
+  color:#887e69!important;font-size:10px!important;letter-spacing:.05px;
+}
+.app .watch-page .watch-progress-remaining{
+  display:flex;align-items:baseline;gap:4px;padding:8px 12px!important;
+  color:#fff!important;font-family:Manrope,sans-serif;font-size:19px!important;
+  font-weight:850!important;letter-spacing:-.5px;
+  background:linear-gradient(135deg,#282319,#17140f)!important;
+  border:1px solid rgba(220,184,94,.55);border-radius:13px;
+  box-shadow:0 5px 12px rgba(35,28,14,.13);
+}
+.app .watch-page .watch-progress-remaining span{
+  color:#e7c66e!important;font-size:10px!important;font-weight:700!important;
+}
+.app .watch-page .watch-progress-track{
+  position:relative;height:13px!important;padding:2px!important;
+  background:#e9dfc9!important;border:1px solid #e3d6b8;border-radius:99px!important;
+  box-shadow:inset 0 2px 4px rgba(74,55,17,.08)!important;
+}
+.app .watch-page .watch-progress-fill{
+  position:relative;min-width:0;height:100%!important;overflow:hidden;
+  border-radius:99px!important;
+  background:linear-gradient(90deg,#f0d98e 0%,#d8ad43 52%,#ae7910 100%)!important;
+  box-shadow:0 1px 7px rgba(181,132,24,.35),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  transition:width .55s cubic-bezier(.22,.8,.24,1)!important;
+}
+.app .watch-page .watch-progress-fill::after{
+  content:"";position:absolute;inset:0;width:42%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.58),transparent);
+  transform:translateX(-130%);animation:pocketlyProgressShine 3.2s ease-in-out infinite;
+}
+.app .watch-page .watch-progress-meta{
+  margin-top:12px!important;align-items:center!important;
+  color:#766b56!important;font-size:10px!important;font-weight:700!important;
+}
+.app .watch-page .watch-progress-meta span:last-child{
+  color:#9b710c!important;font-family:Manrope,sans-serif;font-size:12px!important;font-weight:850!important;
+}
+@keyframes pocketlyProgressShine{
+  0%,35%{transform:translateX(-130%)}
+  75%,100%{transform:translateX(300%)}
+}
+@media(max-width:360px){
+  .app .watch-page .watch-progress-card{padding:17px 14px 15px!important;border-radius:21px!important}
+  .app .watch-page .watch-progress-heading>div strong{font-size:14px!important}
+  .app .watch-page .watch-progress-remaining{padding:7px 9px!important;font-size:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app .watch-page .watch-progress-fill::after{animation:none!important}
+}
