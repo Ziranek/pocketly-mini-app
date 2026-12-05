@@ -26,6 +26,7 @@ const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
 function App() {
   const [tab, setTab] = useState("Admin");
   const [message, setMessage] = useState("");
+  const [copySuccess, setCopySuccess] = useState(false);
   const [withdrawLoading, setWithdrawLoading] = useState(false);
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
@@ -80,6 +81,12 @@ function App() {
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
+
+  useEffect(() => {
+    if (!copySuccess) return;
+    const timer = window.setTimeout(() => setCopySuccess(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, [copySuccess]);
 
   useEffect(() => {
     if (telegramUser?.id != null) setTab(String(telegramUser.id) === "8746260958" ? "Admin" : "Home");
@@ -680,11 +687,11 @@ function App() {
       document.body.removeChild(input);
     }
 
-    notify(
-      copied
-        ? "Referral link copied successfully!"
-        : "Copy this referral link manually: " + link
-    );
+    if (copied) {
+      setCopySuccess(true);
+    } else {
+      notify("Copy this referral link manually: " + link);
+    }
   };
 
   const inviteFriends = async () => {
@@ -1573,6 +1580,27 @@ function App() {
       </header>
 
       <main>
+        {copySuccess && (
+          <div role="status" aria-live="polite" style={{
+            position: "fixed",
+            top: "calc(env(safe-area-inset-top, 0px) + 16px)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 9999,
+            width: "max-content",
+            maxWidth: "calc(100% - 32px)",
+            padding: "13px 18px",
+            borderRadius: "14px",
+            background: "#087b50",
+            color: "#ffffff",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
+            fontSize: "14px",
+            fontWeight: 700,
+            textAlign: "center"
+          }}>
+            ✓ Referral link copied successfully!
+          </div>
+        )}
         {renderContent()}
 
         {message && (
