@@ -2456,3 +2456,77 @@ body{background:#fbfaf7!important}
 .app .watch-play-button strong{color:#191816!important;text-shadow:none!important}
 .app .watch-play-button small{color:#817869!important}
 @keyframes pk-tv-gold-glow{from{box-shadow:0 0 0 4px #e9c45a12,0 6px 15px #8d6a1d14,inset 0 1px 0 #fff9}to{box-shadow:0 0 0 7px #e9c45a20,0 10px 22px #8d6a1d25,inset 0 1px 0 #fff9}}
+
+
+/* POCKETLY GOLD + WHITE — final cross-screen colour consistency */
+:root{
+  --pk-bg:#fbfaf7;--pk-paper:#fbfaf7;--pk-card:#ffffff;
+  --pk-text:#191816;--pk-muted:#817969;--pk-gold:#c89512;
+  --pk-gold-light:#f7efd9;--pk-border:#e9dfc9;
+  --pk-accent:#a87905;--pk-accent-soft:#faf5e9;
+}
+.app{background:var(--pk-bg)!important;color:var(--pk-text)!important}
+.app main{background:var(--pk-bg)!important}
+.app :is(.section h3,.profile-page-heading h2,.profile-details-heading h3,.achievement-heading h3){color:var(--pk-text)!important}
+.app :is(.section>p,.profile-page-heading p,.achievement-heading p){color:var(--pk-muted)!important}
+.app :is(.watch-kicker,.welcome>p:first-child,.profile-eyebrow,.profile-details-heading>div>span,.achievement-heading>div>span){
+  color:var(--pk-accent)!important;background:var(--pk-accent-soft)!important;border-color:var(--pk-border)!important
+}
+.app :is(.activity-icon,.profile-info-icon,.profile-quick-icon,.profile-heading-icon,.achievement-trophy){
+  color:var(--pk-accent)!important;background:var(--pk-accent-soft)!important;border-color:var(--pk-border)!important
+}
+.app :is(.activity-icon svg,.profile-info-icon svg,.profile-quick-icon svg){color:var(--pk-accent)!important}
+.app :is(.action-button,.withdraw-submit){
+  background:linear-gradient(110deg,#f0c64c,#c89512)!important;border-color:#dfb43e!important;color:#191816!important
+}
+.app .profile-hero-card{
+  background:radial-gradient(circle at 90% 0%,#f7efd9 0,transparent 38%),linear-gradient(145deg,#fff,#fbf7ec)!important;
+  border:1px solid var(--pk-border)!important;box-shadow:0 4px 14px #241b0b0a!important
+}
+.app .profile-hero-card :is(h2,.profile-username,.profile-verified-line){color:var(--pk-text)!important}
+.app .profile-member-pill{background:var(--pk-accent-soft)!important;border:1px solid var(--pk-border)!important;color:var(--pk-accent)!important}
+.app .profile-member-pill i{background:var(--pk-gold)!important;box-shadow:0 0 0 3px #c895121c!important}
+.app .profile-hero-mark{color:#d9bd7b!important}
+.app .profile-avatar{box-shadow:0 5px 14px #8d6a1d1c!important}
+.app .profile-avatar>span:first-child{background:#f7efd9!important;color:#8a641c!important;border-color:#fff!important}
+.app .profile-avatar-check{background:#e6c15e!important;color:#191816!important;border-color:#fff!important}
+.app .profile-quick-stat,.app .profile-details-card,.app .achievement-section{
+  background:#fff!important;border-color:var(--pk-border)!important
+}
+.app .profile-quick-stat small,.app .profile-info-copy small,.app .achievement-badge-copy small{color:var(--pk-muted)!important}
+.app .profile-quick-stat strong,.app .profile-info-copy strong,.app .achievement-badge-copy strong{color:var(--pk-text)!important}
+.app .profile-quick-stat strong em{color:var(--pk-accent)!important}
+.app .profile-info-row{border-bottom-color:#eee8dc!important}
+.app .profile-details-lock{color:var(--pk-muted)!important}
+.app .profile-security-note{
+  background:linear-gradient(145deg,#fff,#faf5e9)!important;border:1px solid var(--pk-border)!important;
+  box-shadow:none!important
+}
+.app .profile-security-note strong{color:var(--pk-text)!important}
+.app .profile-security-note p{color:var(--pk-muted)!important}
+.app .profile-security-note>span{background:#f4ead2!important;color:var(--pk-accent)!important;border-color:var(--pk-border)!important}
+.app .achievement-badge-card{background:#fbfaf7!important;border-color:var(--pk-border)!important}
+.app .achievement-badge-card.is-unlocked{background:#fffaf0!important;border-color:#ddc47e!important;box-shadow:inset 0 0 0 1px #c8951210!important}
+.app .achievement-badge-icon{background:#f0eee8!important}
+.app .achievement-badge-card.is-unlocked .achievement-badge-icon{background:#f7efd9!important}
+.app .achievement-status{background:#f0eee8!important;color:#716b61!important}
+.app .achievement-status.unlocked{background:#f5e9c8!important;color:#805b19!important}
+.app .achievement-progress{background:#eee8dc!important}
+.app .achievement-progress span{background:linear-gradient(90deg,#e7c45e,#b78312)!important}
+.app .achievement-progress-label{color:var(--pk-muted)!important}
+.app .tasks-live-label{background:#faf5e9!important;color:#8a641c!important;border:1px solid var(--pk-border)!important}
+.app .tasks-provider-icon,.app .tasks-provider-arrow,.app .tasks-back-button,.app .tasks-screen-heading>button,.app .tasks-fullscreen-back{
+  background:#faf5e9!important;border-color:var(--pk-border)!important;color:var(--pk-accent)!important
+}
+.app .withdraw-page .withdraw-info-strip{background:#faf8f2!important;border-color:var(--pk-border)!important}
+.app .withdraw-page .withdraw-info-strip p,.app .withdraw-page .withdraw-info-strip svg{color:#716b61!important}
+.app .withdraw-page .withdraw-method-icon{background:#faf5e9!important;border-color:var(--pk-border)!important;color:var(--pk-accent)!important}
+.app .withdraw-page .withdraw-quick-amounts button:first-child,.app .withdraw-page .withdraw-history-heading button{
+  background:#faf5e9!important;border-color:#ead9ad!important;color:var(--pk-accent)!important
+}
+.app .activity-filter.active{background:#f2c64b!important;border-color:#dfb43e!important;color:#191816!important}
+.app footer button[style*="087b50"],.app footer button[style*="8b50"]{color:var(--pk-accent)!important}
+.app footer button[style*="087b50"] small,.app footer button[style*="8b50"] small{color:var(--pk-accent)!important}
+.app footer button[style*="087b50"] .nav-icon,.app footer button[style*="8b50"] .nav-icon{
+  background:#faf5e9!important;border:1px solid #ead9ad!important;color:var(--pk-accent)!important
+}
