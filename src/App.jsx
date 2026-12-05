@@ -804,10 +804,18 @@ function App() {
   );
 
   const BalanceCard = ({ title }) => (
-    <div className="balance">
-      <p>{title}</p>
+    <div className="balance balance-atm-card">
+      <div className="atm-card-top">
+        <span className="atm-card-brand">POCKETLY <i>REWARDS</i></span>
+        <span className="atm-card-contactless" aria-hidden="true">)))</span>
+      </div>
+      <div className="atm-card-chip" aria-hidden="true"><span /><span /><span /><span /></div>
+      <p className="atm-card-label">{title}</p>
       <h1>{points.toLocaleString()} <span>PTS</span></h1>
-      <small>Available balance</small>
+      <div className="atm-card-bottom">
+        <small>AVAILABLE BALANCE</small>
+        <span className="atm-card-mark" aria-hidden="true">P</span>
+      </div>
     </div>
   );
 
