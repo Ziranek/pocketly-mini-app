@@ -1886,3 +1886,49 @@ html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!import
 .app main .watch-action-card .watch-play-button :is(strong,small){color:#fff!important}
 .app main .watch-action-card .watch-disclaimer{color:#c8c0b2!important}
 .app main .watch-action-card .watch-orbit{border-color:rgba(224,185,91,.18)!important}
+
+
+/* FINAL CARD + CASHOUT CONTRAST REPAIR */
+.app main .withdraw-page{color:#191816!important}
+.app main .withdraw-page .withdraw-heading{background:#fff!important;border:1px solid #e9dfc9!important;border-radius:22px!important;padding:22px!important}
+.app main .withdraw-page .withdraw-heading h2{color:#171717!important;opacity:1!important}
+.app main .withdraw-page .withdraw-heading p{color:#716b61!important;opacity:1!important}
+.app main .withdraw-page .withdraw-balance-card{
+  display:block!important;position:relative!important;overflow:hidden!important;
+  min-height:245px!important;padding:28px 24px 22px!important;
+  background:radial-gradient(ellipse at 88% 8%,rgba(225,185,91,.2),transparent 32%),linear-gradient(135deg,#252321,#090909 62%,#19140b)!important;
+  border:1px solid rgba(219,181,91,.68)!important;border-radius:24px!important;
+  color:#fff!important;box-shadow:0 14px 30px rgba(15,12,8,.18),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+.app main .withdraw-page .withdraw-balance-card:before{content:"POCKETLY  •  CASHOUT"!important;display:block!important;margin-bottom:28px!important;color:#f0d48b!important;font-size:11px!important;font-weight:900!important;letter-spacing:2px!important}
+.app main .withdraw-page .withdraw-balance-card>small{display:block!important;color:#d3cbbd!important;font-size:10px!important;font-weight:800!important;letter-spacing:1.7px!important;opacity:1!important}
+.app main .withdraw-page .withdraw-balance-card>strong{display:block!important;margin:7px 0 20px!important;color:#fff!important;font-size:clamp(38px,10vw,48px)!important;line-height:1.1!important;font-weight:900!important;letter-spacing:-1.8px!important;opacity:1!important}
+.app main .withdraw-page .withdraw-balance-card>strong em{color:#f0cd73!important;font-size:13px!important;font-style:normal!important;letter-spacing:1px!important}
+.app main .withdraw-page .withdraw-minimum{display:block!important;padding:16px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(230,195,116,.28)!important;border-radius:16px!important}
+.app main .withdraw-page .withdraw-minimum>div:first-child{display:flex!important;justify-content:space-between!important;gap:10px!important;align-items:center!important}
+.app main .withdraw-page .withdraw-minimum span,.app main .withdraw-page .withdraw-minimum small{color:#e1d9ca!important;opacity:1!important}
+.app main .withdraw-page .withdraw-minimum b{color:#f2d17e!important;opacity:1!important}
+.app main .withdraw-page .withdraw-minimum .rewards-progress-track{height:8px!important;margin:13px 0!important;background:rgba(255,255,255,.16)!important;border-radius:99px!important;overflow:hidden!important}
+.app main .withdraw-page .withdraw-minimum .rewards-progress-track span{display:block!important;height:100%!important;background:linear-gradient(90deg,#f4d88e,#bd8b2a)!important;border-radius:99px!important}
+.app main .withdraw-page .withdraw-info-strip p{color:#555b63!important;opacity:1!important}
+.app main .withdraw-page .withdraw-form{padding:22px!important}
+.app main .withdraw-page .withdraw-form-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.app main .withdraw-page .withdraw-form-heading h3{color:#191816!important;opacity:1!important}
+.app main .withdraw-page .withdraw-form-heading small{color:#8b650d!important;opacity:1!important}
+.app main .withdraw-page .withdraw-form label{color:#24221e!important;opacity:1!important}
+.app main .withdraw-page .withdraw-form input,.app main .withdraw-page .withdraw-form select{color:#191816!important;background:#fff!important;opacity:1!important;-webkit-text-fill-color:#191816!important}
+.app main .withdraw-page .withdraw-form input::placeholder{color:#92959a!important;-webkit-text-fill-color:#92959a!important;opacity:1!important}
+.app main .withdraw-page .withdraw-method :is(strong,small,b){opacity:1!important}
+.app main .withdraw-page .withdraw-secure-note{color:#666b72!important;opacity:1!important}
+.app main .withdraw-page .withdraw-success :is(strong,small,span){color:#191816!important;opacity:1!important}
+.app main .withdraw-page .withdraw-history :is(h3,strong,small,p,span,b){opacity:1!important}
+.app main .withdraw-page .withdraw-history-item :is(strong,small,span,b){color:#191816!important;opacity:1!important}
+.app main :is(.balance,.activity,.watch-how,.watch-balance-row,.watch-action-card,.watch-stats>div,.tasks-provider-card,.tasks-community-card,.tasks-balance-strip,.tasks-provider-placeholder,.withdraw-form,.withdraw-history,.admin-hero,.admin-grid>div,.notice,.withdraw-info-strip){
+  opacity:1!important;
+}
+.app main :is(.balance,.activity,.watch-how,.watch-balance-row,.tasks-provider-card,.tasks-community-card,.tasks-balance-strip,.tasks-provider-placeholder,.withdraw-form,.withdraw-history,.admin-hero,.admin-grid>div) :is(h1,h2,h3,h4,strong,b){color:#191816!important;opacity:1!important}
+.app main :is(.balance,.activity,.watch-how,.watch-balance-row,.tasks-provider-card,.tasks-community-card,.tasks-balance-strip,.tasks-provider-placeholder,.withdraw-form,.withdraw-history,.admin-hero,.admin-grid>div) :is(p,small,label,span){opacity:1!important}
+.app main .balance.balance-atm-card :is(h1,h2,h3,h4,p,small,label,strong,b,span){color:inherit}
+.app main .balance.balance-atm-card h1{color:#fff!important}
+.app main .balance.balance-atm-card h1 span,.app main .balance.balance-atm-card .atm-card-brand{color:#f2d17e!important}
+.app main .balance.balance-atm-card .atm-card-label,.app main .balance.balance-atm-card .atm-card-bottom small{color:#d3cbbd!important}
