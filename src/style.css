@@ -3238,3 +3238,29 @@ html,body,.app{color:var(--pk-ink)!important}
 @media(prefers-reduced-motion:reduce){
  .app .watch-page .watch-gold-dust i{animation:none!important;opacity:.7!important}
 }
+
+
+/* Stronger visible gold sparkle animation inside the Watch button */
+.app .watch-page .watch-gold-dust{
+  inset:5px!important;opacity:1!important;
+  background:
+    radial-gradient(circle at 18% 25%,#fff 0 1.7px,transparent 3px),
+    radial-gradient(circle at 78% 18%,#fff4b5 0 2px,transparent 3.5px),
+    radial-gradient(circle at 82% 72%,#fff 0 1.8px,transparent 3px),
+    radial-gradient(circle at 24% 78%,#ffe69a 0 2px,transparent 3.5px),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 58%)!important;
+}
+.app .watch-page .watch-gold-dust i{
+  width:6px!important;height:6px!important;
+  background:#fffbe8!important;
+  box-shadow:0 0 7px 3px #ffe99b,0 0 16px 5px rgba(255,211,79,.9)!important;
+  animation:watchGoldDrift 1.9s ease-in-out infinite!important;
+}
+.app .watch-page .watch-gold-dust i:nth-child(3n){width:8px!important;height:8px!important}
+.app .watch-page .watch-gold-dust i:nth-child(2n){filter:drop-shadow(0 0 5px #fff2b5)}
+@keyframes watchGoldDrift{
+  0%{transform:translate3d(-3px,22px,0) scale(.2) rotate(0deg);opacity:0}
+  18%{opacity:1}
+  65%{opacity:1}
+  100%{transform:translate3d(10px,-38px,0) scale(1.35) rotate(120deg);opacity:0}
+}
