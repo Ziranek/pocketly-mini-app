@@ -2181,3 +2181,50 @@ label{color:#354a3e!important}
 .app main .withdraw-page .withdraw-info-strip{background:#edf5ef!important;border-color:#dce9df!important}
 .app main .withdraw-page .withdraw-info-strip p{color:#40574a!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* WATCH / AD MENU — final readable light fintech treatment */
+.app main .watch-page{color:#17251d!important}
+.app main .watch-page .watch-intro{
+ background:linear-gradient(140deg,#ffffff 0%,#f1f7f2 100%)!important;
+ border:1px solid #dce9df!important;box-shadow:0 8px 22px rgba(20,48,32,.055)!important;
+}
+.app main .watch-page .watch-intro h2{color:#142820!important;text-shadow:none!important}
+.app main .watch-page .watch-intro>p{color:#53665b!important;opacity:1!important}
+.app main .watch-page .watch-kicker{background:#e6f3e9!important;border:1px solid #cfe6d5!important;color:#08613f!important}
+.app main .watch-page .watch-stats>div{
+ background:#fff!important;border:1px solid #dfe9e1!important;box-shadow:0 4px 12px rgba(20,48,32,.04)!important
+}
+.app main .watch-page .watch-stats small{color:#596c60!important;opacity:1!important}
+.app main .watch-page .watch-stats strong{color:#142820!important}
+.app main .watch-page .watch-stats em{color:#087b50!important}
+.app main .watch-page .watch-intro+div{
+ background:#fff!important;border:1px solid #dfe9e1!important;box-shadow:0 7px 18px rgba(20,48,32,.05)!important
+}
+.app main .watch-page .watch-intro+div :is(strong,span){color:#172b21!important;opacity:1!important}
+.app main .watch-page .watch-intro+div small{color:#607166!important;opacity:1!important}
+.app main .watch-page .watch-intro+div>div>div{background:#e8f3eb!important;border:1px solid #d6e8da!important}
+.app main .watch-page .watch-intro+div>div>div strong{color:#087b50!important}
+.app main .watch-page .watch-intro+div button.action-button{background:#087b50!important;color:#fff!important}
+.app main .watch-page .watch-action-card{
+ background:linear-gradient(145deg,#172a22 0%,#0b1912 100%)!important;
+ border:1px solid #315b43!important;box-shadow:0 14px 28px rgba(10,39,24,.16)!important
+}
+.app main .watch-page .watch-action-card .watch-play-button{
+ background:linear-gradient(145deg,#f4d98f,#d1a84c)!important;
+ border:1px solid #f7e5b7!important;border-radius:22px!important;color:#17170f!important;
+ box-shadow:0 12px 24px rgba(0,0,0,.22)!important
+}
+.app main .watch-page .watch-action-card .watch-play-button strong{color:#17170f!important;font-size:18px!important}
+.app main .watch-page .watch-action-card .watch-play-button small{color:#3c321e!important;opacity:1!important}
+.app main .watch-page .watch-action-card .watch-play-icon{background:#173d2b!important;color:#f5d98f!important}
+.app main .watch-page .watch-action-card .watch-disclaimer{color:#e0e9e2!important;opacity:1!important}
+.app main .watch-page .watch-how,.app main .watch-page .watch-balance-row{
+ background:#fff!important;border:1px solid #dfe9e1!important;color:#17251d!important;box-shadow:0 6px 16px rgba(20,48,32,.045)!important
+}
+.app main .watch-page .watch-how h3,.app main .watch-page .watch-how strong{color:#172b21!important}
+.app main .watch-page .watch-how small,.app main .watch-page .watch-balance-row small{color:#607166!important;opacity:1!important}
+.app main .watch-page .watch-step{border-color:#e7eee8!important}
+.app main .watch-page .watch-step>span{background:#e5f2e8!important;color:#087b50!important}
+.app main .watch-page .watch-balance-row strong{color:#142820!important}
+.app main .watch-page .watch-balance-row button{background:#e6f3e9!important;border:1px solid #cfe6d5!important;color:#07543a!important}
