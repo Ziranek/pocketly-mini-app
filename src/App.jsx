@@ -1520,7 +1520,7 @@ function App() {
         </section>
 
         <BalanceCard title="YOUR POINT BALANCE" />
-        <section className="section" style={{marginBottom:16}}><span className="watch-kicker">DAILY BONUS</span><h3>Daily check-in</h3><p>Earn up to 50 PTS by checking in every day.</p><button className="action-button" onClick={() => { loadCheckin(); setTab("Check-in"); }}>Open daily check-in →</button></section>
+        <section className="section home-bonus-card" style={{marginBottom:16}}><span className="watch-kicker">DAILY BONUS</span><h3>Daily check-in</h3><p>Earn up to 50 PTS by checking in every day.</p><button className="action-button" onClick={() => { loadCheckin(); setTab("Check-in"); }}>Open daily check-in →</button></section>
         <section className="section">
           <h3>Explore activities</h3>
 
