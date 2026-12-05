@@ -2787,3 +2787,37 @@ body{background:#fbfaf7!important}
   min-width:48px!important;padding:5px 9px!important;border-radius:999px!important;
   background:#332b1c!important;color:#ffda70!important;
 }
+
+
+/* Black, white and gold daily progress card */
+.app .watch-page .watch-progress-card{
+  background:linear-gradient(145deg,#111111 0%,#1d1a14 100%)!important;
+  border:1px solid #b88b2c!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.app .watch-page .watch-progress-card::before{
+  border-color:rgba(232,190,83,.22)!important;
+  box-shadow:0 0 0 13px rgba(232,190,83,.055),0 0 0 29px rgba(232,190,83,.03)!important;
+}
+.app .watch-page .watch-progress-card::after{
+  background:linear-gradient(90deg,transparent,#e8c15d,transparent)!important;
+}
+.app .watch-page .watch-progress-heading>div strong{color:#fff!important}
+.app .watch-page .watch-progress-heading>div small{color:#d0c8b8!important}
+.app .watch-page .watch-progress-remaining{
+  color:#17130a!important;background:linear-gradient(135deg,#ffe49a,#d7a52d)!important;
+  border:1px solid #f4d477!important;box-shadow:0 5px 14px rgba(0,0,0,.28)!important;
+}
+.app .watch-page .watch-progress-remaining span{color:#4b3508!important}
+.app .watch-page .watch-progress-track{
+  background:#fff!important;border:1px solid #e7e1d4!important;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.12)!important;
+}
+.app .watch-page .watch-progress-fill{
+  background:linear-gradient(90deg,#ffe08a 0%,#e5b63e 55%,#ad790e 100%)!important;
+  box-shadow:0 0 9px rgba(255,196,55,.65),inset 0 1px 1px rgba(255,255,255,.65)!important;
+}
+.app .watch-page .watch-progress-meta span:first-child{color:#fff!important}
+.app .watch-page .watch-progress-meta span:last-child{
+  background:#fff!important;color:#8b620c!important;border:1px solid #e8c76e!important;
+}
