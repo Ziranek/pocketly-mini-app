@@ -1040,3 +1040,42 @@ button,.activity,.tasks-provider-card,.admin-tabs button{transition:all .24s cub
  .withdraw-page .withdraw-balance-card{padding:23px 19px!important}
  .withdraw-page .withdraw-minimum{padding:13px!important}
 }
+
+
+/* WITHDRAW PAGE — requested gold typography, with accessible contrast */
+.withdraw-page .withdraw-heading h2,
+.withdraw-page .withdraw-form-heading h3,
+.withdraw-page .withdraw-history-heading h3,
+.withdraw-page .withdraw-form label,
+.withdraw-page .withdraw-method strong,
+.withdraw-page .withdraw-history-item strong,
+.withdraw-page .withdraw-method>b{
+  color:#9a6b12!important;
+}
+.withdraw-page .withdraw-heading p,
+.withdraw-page .withdraw-info-strip p,
+.withdraw-page .withdraw-secure-note,
+.withdraw-page .withdraw-history-date,
+.withdraw-page .withdraw-method small{
+  color:#80601f!important;
+}
+.withdraw-page .withdraw-balance-card>small,
+.withdraw-page .withdraw-balance-card>strong,
+.withdraw-page .withdraw-minimum>div:first-child span,
+.withdraw-page .withdraw-minimum>small{
+  color:#f3d58c!important;
+}
+.withdraw-page .withdraw-minimum>div:first-child b,
+.withdraw-page .withdraw-balance-card>strong em{
+  color:#f5c957!important;
+}
+.withdraw-page .withdraw-form input,
+.withdraw-page .withdraw-form select{
+  color:#805b12!important;
+}
+.withdraw-page .withdraw-form input::placeholder{color:#9b824f!important}
+.withdraw-page .withdraw-quick-amounts button,
+.withdraw-page .withdraw-form-heading>small,
+.withdraw-page .withdraw-kicker{
+  color:#8b6418!important;
+}
