@@ -41,6 +41,8 @@ export default async function handler(req, res) {
     const text = message?.text || "";
     if (message?.chat?.id && /^\/start(?:\s|$)/i.test(text)) {
       const chatId = message.chat.id;
+      const startMatch = text.match(/^\\/start(?:\\s+(ref_\\d+))?/i);
+      const referralCode = startMatch?.[1] || "";
       const name = (message.from?.first_name || "there").replace(/[<>]/g, "");
       const welcome = [
         `Hey ${name}! 👋 Welcome to Pocketly.`,
@@ -61,7 +63,7 @@ export default async function handler(req, res) {
           text: welcome,
           reply_markup: {
             inline_keyboard: [
-              [{ text: "🚀 Open Pocketly", web_app: { url: APP_URL } }],
+              [{ text: "🚀 Open Pocketly", web_app: { url: referralCode ? `${APP_URL}?ref=${encodeURIComponent(referralCode)}` : APP_URL } }],
               [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
             ]
           },
