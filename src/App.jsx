@@ -794,12 +794,13 @@ function App() {
   };
 
   const ProfileRow = ({ icon, label, value }) => (
-    <div className="activity">
-      <div className="activity-icon"><PocketIcon name={icon} size={20} /></div>
-      <div className="activity-info">
+    <div className="profile-info-row">
+      <div className="profile-info-icon"><PocketIcon name={icon} size={18} /></div>
+      <div className="profile-info-copy">
         <small>{label}</small>
         <strong>{value || "Not available"}</strong>
       </div>
+      <span className="profile-info-chevron" aria-hidden="true">›</span>
     </div>
   );
 
@@ -1435,6 +1436,17 @@ function App() {
             <h2>{profileName}</h2>
             <p className="profile-username">{username ? `@${username}` : "Telegram username unavailable"}</p>
             <div className="profile-verified-line"><PocketIcon name="shield" size={14} /> Connected through Telegram</div>
+          </div>
+
+          <div className="profile-quick-stats">
+            <div className="profile-quick-stat profile-wallet-stat">
+              <span className="profile-quick-icon"><PocketIcon name="wallet" size={21} /></span>
+              <div><small>WALLET BALANCE</small><strong>{points.toLocaleString()} <em>PTS</em></strong></div>
+            </div>
+            <div className="profile-quick-stat profile-status-stat">
+              <span className="profile-quick-icon"><PocketIcon name="shield-check" size={21} /></span>
+              <div><small>ACCOUNT STATUS</small><strong>{connectionStatus === "Verified and connected" ? "Verified" : "Connected"}</strong></div>
+            </div>
           </div>
 
           <div className="profile-details-heading"><div><span>ACCOUNT</span><h3>Personal information</h3></div><span className="profile-details-lock"><PocketIcon name="lock" size={15} /> Secure</span></div>
