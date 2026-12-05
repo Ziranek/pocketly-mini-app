@@ -83,6 +83,8 @@ function App() {
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
+  useEffect(() => { if (tab === "Check-in") loadCheckin(); }, [tab]);
+
   useEffect(() => {
     if (!copySuccess) return;
     const timer = window.setTimeout(() => setCopySuccess(false), 2600);
