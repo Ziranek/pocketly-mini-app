@@ -913,7 +913,7 @@ function App() {
               border: "1px solid #dce8df",
               borderRadius: "20px",
               padding: "9px 13px",
-              background: adminFilter === status ? "#087b50" : "#ffffff",
+              background: adminFilter === status ? "#a87905" : "#ffffff",
               color: adminFilter === status ? "#ffffff" : "#192c22",
               textTransform: "capitalize"
             }}
@@ -945,7 +945,7 @@ function App() {
           key={request.id}
           style={{
             background: "#ffffff",
-            border: "1px solid #e9efeb",
+            border: "1px solid #e9dfc9",
             borderRadius: "18px",
             padding: "17px",
             marginTop: "15px"
@@ -1319,7 +1319,7 @@ function App() {
               marginTop: "12px",
               wordBreak: "break-all",
               fontSize: "13px",
-              color: "#087b50",
+              color: "#a87905",
               fontWeight: 700
             }}>
               {getInviteLink() || "Loading your referral link..."}
@@ -1395,7 +1395,7 @@ function App() {
                     </small>
                     <div style={{
                       height: "6px",
-                      background: "#e7eee9",
+                      background: "#f5f0e5",
                       borderRadius: "10px",
                       overflow: "hidden",
                       marginTop: "8px"
@@ -1403,14 +1403,14 @@ function App() {
                       <div style={{
                         height: "100%",
                         width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`,
-                        background: "#087b50",
+                        background: "#a87905",
                         borderRadius: "10px"
                       }} />
                     </div>
                     <small style={{
                       display: "block",
                       marginTop: "7px",
-                      color: person.qualified ? "#087b50" : "#87958c",
+                      color: person.qualified ? "#a87905" : "#817969",
                       fontWeight: 700
                     }}>
                       {person.qualified
@@ -1632,7 +1632,7 @@ function App() {
             maxWidth: "calc(100% - 32px)",
             padding: "13px 18px",
             borderRadius: "14px",
-            background: "#087b50",
+            background: "#a87905",
             color: "#ffffff",
             boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
             fontSize: "14px",
@@ -1661,7 +1661,7 @@ function App() {
               setMessage("");
             }}
             style={{
-              color: tab === item.name ? "#087b50" : "#87958c",
+              color: tab === item.name ? "#a87905" : "#817969",
               fontWeight: tab === item.name ? "bold" : "normal",
               cursor: "pointer",
               border: "none",
