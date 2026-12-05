@@ -1309,7 +1309,7 @@ function App() {
         <section className="section invite-page">
           <div className="invite-hero"><span>GROW WITH POCKETLY</span><h2>Invite and earn</h2><p>Share Pocketly with friends and earn referral rewards.</p></div>
 
-          <div className="balance">
+          <div className="balance invite-link-panel">
             <p>YOUR PERSONAL REFERRAL LINK</p>
             <div style={{
               background: "#f4f7f5",
@@ -1325,7 +1325,7 @@ function App() {
             </div>
 
             <button
-              className="action-button"
+              className="action-button invite-copy-button"
               onClick={copyInviteLink}
               style={{ marginTop: "14px" }}
             >
@@ -1333,7 +1333,7 @@ function App() {
             </button>
 
             <button
-              className="action-button"
+              className="action-button invite-share-button"
               onClick={inviteFriends}
               style={{ marginTop: "10px", background: "#192c22" }}
             >
@@ -1353,8 +1353,8 @@ function App() {
             gridTemplateColumns: "1fr 1fr",
             gap: "12px",
             marginTop: "14px"
-          }}>
-            <div className="balance">
+          }} className="invite-stats-grid">
+            <div className="balance invite-stat-card">
               <p>TOTAL REFERRALS</p>
               <h1>{referralCount}</h1>
             </div>
@@ -1364,7 +1364,7 @@ function App() {
             </div>
           </div>
 
-          <div className="balance" style={{ marginTop: "12px" }}>
+          <div className="balance invite-total-card" style={{ marginTop: "12px" }}>
             <p>TOTAL REFERRAL POINTS EARNED</p>
             <h1>{(qualifiedReferrals * 50).toLocaleString()} <span>PTS</span></h1>
           </div>
@@ -1382,7 +1382,7 @@ function App() {
             <div style={{ marginTop: "14px" }}>
               {referrals.map((person) => (
                 <div
-                  className="activity"
+                  className="activity invite-person-card"
                   key={person.telegram_id}
                   style={{ marginBottom: "10px" }}
                 >
@@ -1423,7 +1423,7 @@ function App() {
           )}
 
           <button
-            className="action-button"
+            className="action-button invite-refresh-button"
             onClick={async () => {
               await refreshBalance();
               notify("Your referral information has been refreshed.");
