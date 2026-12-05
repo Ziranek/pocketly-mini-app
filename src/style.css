@@ -2821,3 +2821,114 @@ body{background:#fbfaf7!important}
 .app .watch-page .watch-progress-meta span:last-child{
   background:#fff!important;color:#8b620c!important;border:1px solid #e8c76e!important;
 }
+
+
+/* Admin workspace: one consistent black, white and gold design system */
+.app .admin-dashboard{
+  color:#191816!important;
+  background:transparent!important;
+}
+.app .admin-dashboard .admin-hero{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(218,177,75,.18),transparent 46%),
+    linear-gradient(135deg,#24221d 0%,#090909 100%)!important;
+  border:1px solid #a9873d!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.13)!important;
+}
+.app .admin-dashboard .admin-hero :is(h1,h2,h3){color:#fff!important}
+.app .admin-dashboard .admin-hero>span{color:#f0cf78!important}
+.app .admin-dashboard .admin-hero p{color:#e4e0d7!important}
+.app .admin-dashboard .admin-tabs{gap:9px!important}
+.app .admin-dashboard .admin-tabs button{
+  min-height:48px!important;padding:10px 9px!important;
+  background:#fff!important;color:#29261f!important;
+  border:1px solid #e2d8c2!important;border-radius:13px!important;
+  box-shadow:0 3px 10px rgba(27,22,12,.045)!important;
+  font-size:13px!important;font-weight:800!important;
+}
+.app .admin-dashboard .admin-tabs button.active{
+  background:linear-gradient(115deg,#f4d887,#d5a936)!important;
+  color:#17130b!important;border:1px solid #c79a32!important;
+  box-shadow:0 5px 14px rgba(177,130,25,.20)!important;
+}
+.app .admin-dashboard .admin-grid>div{
+  min-width:0!important;background:linear-gradient(145deg,#fff,#faf8f2)!important;
+  border:1px solid #e7dfce!important;border-radius:16px!important;
+  box-shadow:0 5px 16px rgba(29,24,13,.045)!important;
+}
+.app .admin-dashboard .admin-grid>div :is(small,p){color:#6e685c!important}
+.app .admin-dashboard .admin-grid>div strong{color:#1c1a16!important;overflow-wrap:anywhere!important}
+.app .admin-dashboard h2,.app .admin-dashboard h3,.app .admin-dashboard h4{color:#211e18!important}
+.app .admin-dashboard>div>p,.app .admin-dashboard>p{color:#625d52!important}
+.app .admin-dashboard .balance{
+  background:#fff!important;color:#211f1a!important;
+  border:1px solid #e7dfce!important;border-radius:17px!important;
+  box-shadow:0 5px 17px rgba(29,24,13,.05)!important;
+}
+.app .admin-dashboard .balance :is(h1,h2,h3,h4,strong,b){color:#211f1a!important}
+.app .admin-dashboard .balance :is(p,small,label){color:#625d52!important}
+.app .admin-dashboard .balance input,
+.app .admin-dashboard .balance select,
+.app .admin-dashboard .balance textarea{
+  background:#fffefa!important;color:#211f1a!important;
+  border:1px solid #dcd3c1!important;border-radius:11px!important;
+}
+.app .admin-dashboard .balance input::placeholder,
+.app .admin-dashboard .balance textarea::placeholder{color:#898274!important;opacity:1!important}
+.app .admin-dashboard .balance input:focus,
+.app .admin-dashboard .balance select:focus,
+.app .admin-dashboard .balance textarea:focus{
+  border-color:#bd902a!important;box-shadow:0 0 0 3px rgba(189,144,42,.17)!important;
+}
+.app .admin-dashboard .balance .action-button,
+.app .admin-dashboard>.action-button,
+.app .admin-dashboard button.action-button{
+  background:linear-gradient(115deg,#f0d17b,#c99a2b)!important;
+  color:#17130b!important;border:1px solid #c49a3a!important;
+  border-radius:11px!important;font-weight:850!important;
+  box-shadow:0 4px 11px rgba(151,111,23,.13)!important;
+}
+.app .admin-dashboard .notice{
+  background:#faf8f2!important;color:#39352d!important;
+  border:1px solid #e7dfce!important;border-radius:14px!important;
+}
+.app .admin-dashboard .notice p{color:#514b40!important}
+.app .admin-dashboard pre{
+  background:#f5f3ed!important;color:#29261f!important;
+  border:1px solid #e4ddcf!important;border-radius:12px!important;
+  overflow-wrap:anywhere!important;
+}
+.app .admin-dashboard a{color:#8a650f!important;text-decoration:underline!important;text-underline-offset:3px!important}
+.app .admin-dashboard .activity{
+  background:#fff!important;color:#211f1a!important;
+  border:1px solid #e7dfce!important;border-radius:13px!important;
+}
+.app .admin-dashboard .activity :is(strong,b){color:#211f1a!important}
+.app .admin-dashboard .activity small{color:#6e685c!important}
+.app .admin-dashboard img{border-color:#e7dfce!important;border-radius:12px!important}
+.app .admin-dashboard button:focus-visible,
+.app .admin-dashboard input:focus-visible,
+.app .admin-dashboard textarea:focus-visible,
+.app .admin-dashboard select:focus-visible{
+  outline:3px solid #d5aa45!important;outline-offset:2px!important;
+}
+/* Keep the pending-withdrawal summary distinct and readable */
+.app .admin-dashboard .balance:has(>p:first-child){
+  background:linear-gradient(135deg,#24221d,#090909)!important;
+  border:1px solid #a9873d!important;
+}
+.app .admin-dashboard .balance:has(>p:first-child) :is(h1,h2,h3,h4,p,small,strong,b){
+  color:#fff!important;
+}
+.app .admin-dashboard .balance:has(>p:first-child) p:first-child{
+  color:#f0cf78!important;font-weight:850!important;letter-spacing:1px!important;
+}
+.app .admin-dashboard [style*="display: flex"]>button{
+  border-color:#dfd4bc!important;
+}
+@media(max-width:390px){
+  .app .admin-dashboard{padding-left:13px!important;padding-right:13px!important}
+  .app .admin-dashboard .admin-tabs button{font-size:12px!important;padding:9px 6px!important}
+  .app .admin-dashboard .balance{padding:15px!important}
+}
