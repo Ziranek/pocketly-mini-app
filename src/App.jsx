@@ -327,7 +327,7 @@ function App() {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) return;
     try {
-      const response = await fetch("/api/checkin/status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData }) });
+      const response = await fetch("/api/checkin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "status" }) });
       if (response.ok) { const data = await response.json(); setCheckin(v => ({ ...v, ...data })); }
     } catch (error) { console.error("Pocketly check-in status:", error); }
   };
