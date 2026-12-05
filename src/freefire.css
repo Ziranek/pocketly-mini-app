@@ -1,0 +1,123 @@
+/* POCKETLY // FREE FIRE MAX INSPIRED THEME
+   Visual-only layer: preserves existing React state, API calls, rewards and navigation. */
+:root{
+  color-scheme:dark;
+  --ff-bg:#090b0e;--ff-bg2:#101318;--ff-panel:#171b21;--ff-panel2:#1d222a;
+  --ff-line:#34302b;--ff-orange:#ff6a1a;--ff-orange2:#ff9b24;--ff-gold:#ffd166;
+  --ff-text:#f7f3ed;--ff-muted:#a9a39b;--ff-red:#ed3d2f;
+  font-family:'DM Sans',sans-serif;
+}
+html,body{background:#090b0e!important;color:var(--ff-text)!important}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(255,105,26,.17),transparent 43%),#090b0e!important}
+.app{background:linear-gradient(180deg,#0b0d11 0%,#101318 52%,#090b0e 100%)!important;color:var(--ff-text)!important}
+.app:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+.topbar{background:rgba(10,12,16,.96)!important;border-bottom:1px solid rgba(255,125,37,.25)!important;box-shadow:0 8px 28px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)}
+.logo{color:#17100b!important;background:linear-gradient(145deg,#ffe08a 0%,#ff9b24 42%,#f04a17 100%)!important;border:1px solid rgba(255,220,150,.7)!important;border-radius:13px!important;box-shadow:0 0 0 3px rgba(255,111,25,.1),0 7px 22px rgba(255,87,18,.28)!important}
+.logo:after{border-color:rgba(255,255,255,.35)!important}
+.topbar h2{color:#fff4e7!important;letter-spacing:-.7px}
+.topbar small{color:#b7a99b!important}
+.avatar{background:#25201c!important;border:1px solid rgba(255,157,53,.55)!important;box-shadow:0 0 0 3px rgba(255,111,25,.09)!important}
+main{position:relative;z-index:1;color:var(--ff-text)!important}
+.welcome{background:linear-gradient(135deg,rgba(34,29,26,.98),rgba(18,20,24,.98))!important;border:1px solid rgba(255,132,40,.32)!important;border-radius:22px!important;box-shadow:0 12px 28px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.035)!important}
+.welcome:before{border-color:rgba(255,145,50,.24)!important;box-shadow:0 0 0 18px rgba(255,117,30,.045),0 0 0 38px rgba(255,117,30,.025)!important}
+.welcome:after{background:#ff8b27!important;box-shadow:0 0 0 7px rgba(255,139,39,.13),0 0 20px #ff6a1a!important}
+.welcome>p:first-child{color:#ffb35c!important;background:rgba(255,111,26,.1)!important;border:1px solid rgba(255,147,53,.3)!important}
+.welcome h1{color:#fff5e9!important;text-shadow:0 3px 20px rgba(255,104,25,.12)!important}
+.welcome p:last-child{color:#c1b7ac!important}
+.balance{background:radial-gradient(ellipse at 92% 0%,rgba(255,154,53,.24),transparent 39%),linear-gradient(135deg,#302019 0%,#1b1715 52%,#111318 100%)!important;border:1px solid rgba(255,146,55,.5)!important;border-radius:22px!important;box-shadow:0 15px 34px rgba(0,0,0,.34),0 0 24px rgba(255,93,25,.08),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.balance:before{border-color:rgba(255,190,105,.28)!important;box-shadow:0 0 0 17px rgba(255,150,50,.06),0 0 0 36px rgba(255,150,50,.035)!important}
+.balance:after{border-color:rgba(255,180,95,.18)!important}
+.balance p,.balance small{color:#e6c8a7!important}
+.balance h1{color:#fff!important;text-shadow:0 0 20px rgba(255,132,35,.18)!important}
+.balance h1 span{color:#ffd166!important;background:rgba(255,166,60,.12)!important;border-color:rgba(255,190,100,.35)!important}
+.section h1,.section h2,.section h3,.section h4,.section>h3{color:#fff2e5!important}
+.section>p{color:#bcb3aa!important}
+.activity,.profile-details-card,.withdraw-form,.withdraw-history,.tasks-provider-card,.tasks-community-card,.watch-how,.watch-balance-row,.activity-card,.transaction-card,.profile-quick-stat,.achievement-section,.achievement-badge-card,.withdraw-history-item,.admin-card,.admin-stat-card,.admin-panel,.admin-section-card{
+  background:linear-gradient(145deg,#1b2027,#14181e)!important;border:1px solid #35302b!important;color:#f7f1e9!important;box-shadow:0 7px 20px rgba(0,0,0,.2)!important
+}
+.activity{border-radius:17px!important}
+.activity-icon,.profile-info-icon,.profile-quick-icon{background:linear-gradient(145deg,rgba(255,139,43,.18),rgba(255,83,25,.08))!important;border:1px solid rgba(255,143,49,.27)!important;color:#ffad55!important}
+.activity-icon svg{color:#ffad55!important}
+.activity-info strong,.activity h3,.activity h4,.profile-info-copy strong{color:#fff3e7!important}
+.activity-info small,.activity p,.activity small,.profile-info-copy small{color:#b5aaa0!important}
+.activity>span{background:rgba(255,111,26,.13)!important;color:#ff9a43!important}
+.action-button{background:linear-gradient(110deg,#ff9b2f 0%,#ff671d 55%,#e74418 100%)!important;color:#1b1009!important;border:1px solid rgba(255,210,140,.4)!important;border-radius:14px!important;font-weight:900!important;box-shadow:0 8px 20px rgba(255,87,22,.22),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.action-button:disabled{opacity:.58!important}
+.notice{background:#261d17!important;border:1px solid rgba(255,151,55,.32)!important;box-shadow:none!important}
+.notice p{color:#f1d8c1!important}.notice button{color:#ffad55!important}
+input,select,textarea{color:#fff1e5!important;background:#11151a!important;border:1px solid #494039!important}
+input::placeholder,textarea::placeholder{color:#958a80!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{border-color:#ff8b2b!important;box-shadow:0 0 0 4px rgba(255,115,29,.14)!important;background:#171b20!important}
+input:disabled{color:#92877e!important;background:#1b1e22!important}
+label{color:#e5d8cb!important}
+footer{background:rgba(10,12,16,.97)!important;border-top:1px solid rgba(255,132,40,.25)!important;box-shadow:0 -9px 26px rgba(0,0,0,.36)!important;backdrop-filter:blur(20px)}
+footer button{color:#92877e!important}
+footer button[style*="8b50"],footer button.active,footer button[aria-current="page"]{color:#ff9a43!important;background:rgba(255,111,26,.08)!important}
+footer button[style*="8b50"] .nav-icon{background:rgba(255,111,26,.16)!important;border:1px solid rgba(255,151,55,.27)!important;color:#ffad55!important}
+footer .nav-icon svg{color:inherit!important}
+footer small{color:inherit!important}
+/* Player profile */
+.app main .profile-page-heading h2,.app main .profile-details-heading h3,.app main .achievement-heading h3{color:#fff2e5!important}
+.app main .profile-page-heading .profile-eyebrow,.app main .profile-details-heading>div>span,.app main .achievement-heading>div>span{color:#ffad55!important}
+.app main .profile-page-heading p,.app main .achievement-heading p{color:#b5aaa0!important}
+.app main .profile-hero-card{background:radial-gradient(ellipse at 90% 0%,rgba(255,139,43,.22),transparent 38%),linear-gradient(130deg,#302019 0%,#17191d 72%,#111318 100%)!important;border:1px solid rgba(255,153,64,.55)!important;box-shadow:0 14px 30px rgba(0,0,0,.3)!important}
+.app main .profile-member-pill{color:#ffd18b!important;background:rgba(255,144,45,.13)!important;border-color:rgba(255,169,83,.3)!important}
+.app main .profile-avatar{background:linear-gradient(140deg,#ffe09a,#ff8b24)!important}
+.app main .profile-quick-stat{background:#1a1f25!important;border-color:#39332d!important}
+.app main .profile-quick-stat small{color:#b6aaa0!important}
+.app main .profile-quick-stat strong{color:#fff2e5!important}
+.app main .profile-quick-stat strong em{color:#ffad55!important}
+.app main .profile-details-card{background:#171b21!important;border-color:#38332e!important}
+.app main .profile-info-row{border-bottom-color:#34302b!important}
+.app main .profile-details-lock{color:#d5b18c!important}
+.app main .achievement-section{background:#171b21!important;border-color:#38332e!important}
+.app main .achievement-trophy{background:rgba(255,179,67,.14)!important;color:#ffd166!important}
+.app main .achievement-badge-card{background:#20242a!important;border-color:#39332d!important}
+.app main .achievement-badge-card.is-unlocked{background:#2a211a!important;border-color:#a85a26!important}
+.app main .achievement-badge-icon,.app main .achievement-badge-card.is-unlocked .achievement-badge-icon{background:#33251b!important}
+.app main .achievement-badge-copy strong{color:#fff0e2!important}
+.app main .achievement-badge-copy small,.app main .achievement-progress-label{color:#c0b4a9!important}
+.app main .achievement-status{background:#302e2b!important;color:#d1c5b8!important}
+.app main .achievement-status.unlocked{background:rgba(255,139,43,.18)!important;color:#ffc078!important}
+.app main .achievement-progress{background:#34302b!important}
+.app main .achievement-progress span{background:linear-gradient(90deg,#ffad36,#f04b1c)!important}
+.app main .profile-security-note{background:linear-gradient(130deg,#342016,#17191d)!important;border-color:#82451f!important}
+.app main .profile-security-note strong{color:#fff2e5!important}.app main .profile-security-note p{color:#e1c8b0!important}
+/* Watch ads: fiery arcade TV */
+.app main .watch-page{color:#f7f1e9!important}
+.app main .watch-page .watch-intro{background:radial-gradient(ellipse at 90% 0%,rgba(255,130,35,.2),transparent 42%),linear-gradient(140deg,#211b18,#14181e)!important;border:1px solid rgba(255,143,49,.38)!important;box-shadow:0 9px 24px rgba(0,0,0,.24)!important}
+.app main .watch-page .watch-intro h2{color:#fff1e3!important;text-shadow:0 0 18px rgba(255,120,30,.12)!important}
+.app main .watch-page .watch-intro>p{color:#c5b6a8!important}
+.app main .watch-page .watch-kicker{background:rgba(255,116,28,.13)!important;border:1px solid rgba(255,153,62,.3)!important;color:#ffb15e!important}
+.app main .watch-page .watch-stats>div{background:#1a1f25!important;border:1px solid #3c332c!important}
+.app main .watch-page .watch-stats small{color:#b8aaa0!important}
+.app main .watch-page .watch-stats strong{color:#fff2e5!important}
+.app main .watch-page .watch-stats em{color:#ffad55!important}
+.app main .watch-page .watch-action-card{background:radial-gradient(ellipse at 50% 0%,rgba(255,103,25,.22),transparent 55%),linear-gradient(145deg,#271a14,#11151a 70%)!important;border:1px solid rgba(255,128,37,.45)!important;box-shadow:0 15px 30px rgba(0,0,0,.35)!important}
+.app main .watch-page .watch-action-card .watch-play-button{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:190px!important;background:linear-gradient(145deg,#301b13 0%,#17181b 58%,#2c1b14 100%)!important;border:1px solid rgba(255,156,65,.68)!important;border-radius:19px!important;color:#fff3e8!important;box-shadow:0 0 0 3px rgba(255,112,27,.08),0 12px 27px rgba(0,0,0,.3),inset 0 0 25px rgba(255,107,24,.08)!important}
+.app main .watch-page .watch-action-card .watch-play-button:before{background:repeating-linear-gradient(to bottom,rgba(255,158,75,.08) 0px,rgba(255,158,75,.08) 1px,transparent 2px,transparent 6px)!important}
+.app main .watch-page .watch-action-card .watch-play-button:after{background:linear-gradient(90deg,transparent,rgba(255,202,142,.18),transparent)!important}
+.app main .watch-page .watch-action-card .watch-play-button .watch-tv-icon{color:#ffe0a1!important;background:linear-gradient(145deg,#5b2b14,#2a1a13)!important;border:1px solid rgba(255,177,87,.75)!important;box-shadow:0 0 0 5px rgba(255,113,28,.09),0 0 25px rgba(255,105,26,.28),inset 0 0 16px rgba(255,154,69,.13)!important;animation:pk-ff-tv-float 2.8s ease-in-out infinite,pk-ff-tv-glow 2.2s ease-in-out infinite alternate!important}
+.app main .watch-page .watch-action-card .watch-play-button .watch-tv-icon svg{filter:drop-shadow(0 0 6px rgba(255,181,95,.7))!important}
+.app main .watch-page .watch-action-card .watch-play-button strong{color:#fff1e3!important;text-shadow:0 0 15px rgba(255,137,46,.3)!important}
+.app main .watch-page .watch-action-card .watch-play-button small{color:#e2c5aa!important}
+.app main .watch-page .watch-action-card .watch-disclaimer{color:#d8c6b6!important}
+.app main .watch-page .watch-how,.app main .watch-page .watch-balance-row{background:#191e24!important;border:1px solid #39332d!important;color:#f7f1e9!important}
+.app main .watch-page .watch-how h3,.app main .watch-page .watch-how strong,.app main .watch-page .watch-balance-row strong{color:#fff0e2!important}
+.app main .watch-page .watch-how small,.app main .watch-page .watch-balance-row small{color:#b9aca1!important}
+.app main .watch-page .watch-step{border-color:#39332d!important}
+.app main .watch-page .watch-step>span{background:rgba(255,126,35,.17)!important;color:#ffad55!important}
+.app main .watch-page .watch-balance-row button{background:rgba(255,126,35,.14)!important;border:1px solid rgba(255,153,62,.3)!important;color:#ffc078!important}
+@keyframes pk-ff-tv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pk-ff-tv-glow{from{box-shadow:0 0 0 4px rgba(255,113,28,.07),0 0 14px rgba(255,105,26,.18),inset 0 0 12px rgba(255,154,69,.08)}to{box-shadow:0 0 0 6px rgba(255,113,28,.12),0 0 28px rgba(255,105,26,.34),inset 0 0 18px rgba(255,154,69,.16)}}
+/* Admin and data tables: retain readable contrast */
+.app main :is(table,thead,tbody,tr){color:#f4e9dd!important}
+.app main :is(th,td){border-color:#3a332d!important}
+.app main :is(.admin-stat,.stat-card,.stat-card *, .admin-card *, .admin-panel *, .admin-section-card *){color:inherit}
+.app main :is(.admin-stat,.stat-card){background:#1b2027!important;border:1px solid #39332d!important;border-radius:15px!important}
+.app main :is(.admin-stat strong,.stat-card strong){color:#fff0e2!important}
+.app main :is(.admin-stat small,.stat-card small){color:#b9aca1!important}
+.app main button:not(.watch-play-button):not(.action-button){border-color:#494039}
+.app main :is(.withdraw-history-item p,.withdraw-secure-note,.withdraw-history-date){color:#b9aca1!important}
+@media(hover:hover){.activity:hover{border-color:rgba(255,151,55,.55)!important;box-shadow:0 12px 26px rgba(0,0,0,.3),0 0 0 2px rgba(255,112,28,.07)!important;transform:translateY(-2px)}.action-button:hover{filter:brightness(1.08)!important}footer button:hover{background:rgba(255,111,26,.1)!important}}
+@media(prefers-reduced-motion:reduce){.app main .watch-page .watch-action-card .watch-play-button:before,.app main .watch-page .watch-action-card .watch-play-button:after,.app main .watch-page .watch-action-card .watch-play-button .watch-tv-icon{animation:none!important}}
