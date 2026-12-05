@@ -753,3 +753,97 @@ footer button:active,.activity:active{transform:scale(.98)}
 .section .watch-intro+div small{color:#77747c!important}
 .section .watch-intro+div+div{background:#fbfafc;border:1px solid #e6e4e8;border-radius:18px}
 @media(max-width:390px){.section .watch-intro+div{padding:15px!important}}
+
+
+/* POCKETLY ORIGINAL BRAND — premium black & gold */
+:root{
+  color-scheme:light;
+  --ink:#171512;--muted:#81796b;--line:#e9dfc9;
+  --paper:#fbfaf7;--card:#fffefa;--soft:#f7f2e7;
+  --gold:#c99b2e;--gold-light:#f1dfaa;
+  font-family:'DM Sans',sans-serif;background:#f5f2eb;color:#171512;
+}
+html,body{background:#f5f2eb!important;color:#171512!important}
+body{background:linear-gradient(180deg,#f8f5ee 0%,#f1eee7 100%)!important}
+.app{background:#fbfaf7;color:#171512}
+.topbar{background:rgba(255,254,250,.96);border-bottom:1px solid #e9dfc9;box-shadow:0 5px 20px #3c2d1008;backdrop-filter:blur(18px)}
+.logo{background:linear-gradient(145deg,#f2d477,#c99b2e 58%,#9d7118);color:#171512;box-shadow:0 7px 18px #b487292e,inset 0 1px 0 #fff9;border-radius:15px}
+.logo:after{content:"";position:absolute;inset:4px;border:1px solid #fff8;border-radius:11px}
+.topbar h2{color:#171512}.topbar small{color:#887e6d}
+.avatar{background:#f4eddd;border:1px solid #e7d8b5;box-shadow:0 3px 12px #3b2d100d}
+.welcome{background:linear-gradient(135deg,#fffefa,#f7f0df);border:1px solid #eadbb8;border-radius:24px;box-shadow:0 8px 24px #4b39100a}
+.welcome>p:first-child,.watch-kicker{color:#a77916;background:#f8efd9;border:1px solid #ead8a8;border-radius:999px;padding:8px 12px;letter-spacing:1.5px}
+.welcome h1,.balance h1,.watch-intro h2{color:#171512}
+.welcome p:last-child,.balance p,.balance small,.watch-intro>p{color:#81796b}
+.balance{background:radial-gradient(circle at 92% 0%,#ffffff20,transparent 36%),linear-gradient(135deg,#24211a 0%,#11100e 65%,#080807 100%);border:1px solid #4c412b;border-radius:25px;box-shadow:0 16px 32px #1b160e24,inset 0 1px 0 #ffffff15;color:#fff}
+.balance:before{border-color:#d9b75b55;box-shadow:0 0 0 23px #d9b75b0c,0 0 0 49px #d9b75b08}
+.balance:after{border-color:#d9b75b35}
+.balance p,.balance small{color:#d4c7a5}
+.balance h1{color:#fff}.balance h1 span{color:#f0d58e;background:#f0d58e12;border:1px solid #d9b75b45;border-radius:8px;padding:4px 7px}
+.section h3{color:#211d16}.section>p{color:#81796b}
+.activity{background:#fffefa;border:1px solid #ece4d3;border-radius:17px;box-shadow:0 5px 16px #3b2d1009;color:#171512}
+.activity-icon{background:linear-gradient(145deg,#fbf5e7,#f2e7c9);border:1px solid #eadbb8}
+.activity-icon svg{color:#a77916}
+.activity-info strong{color:#171512}.activity-info small{color:#898170}
+.activity>span{background:#f6eedb;color:#a77916;border-radius:50%;padding:3px 8px}
+.action-button{background:linear-gradient(110deg,#e6c66f,#c99b2e 58%,#a77916);color:#171512;border:1px solid #e8ce85;border-radius:14px;box-shadow:0 8px 18px #b4872926,inset 0 1px 0 #fff8;font-weight:900}
+.action-button:disabled{background:#eee8da;color:#948a77;border-color:#e5dcc8;box-shadow:none}
+.notice{background:#f8f1e2;border:1px solid #eadbb8;box-shadow:none}
+.notice p{color:#5f5134}.notice button{color:#a77916}
+input,select,textarea{background:#fffefa!important;border:1px solid #e5dcc8!important;color:#171512!important;border-radius:12px!important}
+input::placeholder,textarea::placeholder{color:#9b9385!important}
+input:focus,select:focus,textarea:focus{border-color:#c99b2e!important;background:#fff!important;box-shadow:0 0 0 3px #c99b2e1c!important}
+footer{background:rgba(255,254,250,.97);border-top:1px solid #e9dfc9;box-shadow:0 -7px 22px #3b2d100c;backdrop-filter:blur(20px)}
+footer button{color:#948b7b}
+footer button[style*="8b50"]{color:#a77916;background:transparent}
+footer button[style*="8b50"] .nav-icon{background:linear-gradient(145deg,#f5e7c3,#ead39a);border:1px solid #e3ca8e;color:#8d6412;box-shadow:0 3px 10px #b487291a}
+footer .nav-icon svg{stroke-width:1.9}
+.watch-intro{background:linear-gradient(135deg,#fffefa,#f7f0df);border:1px solid #eadbb8;border-radius:23px}
+.watch-intro h2{color:#171512}.watch-intro>p{color:#81796b}
+.watch-stats>div{background:#fffefa;border-color:#ece4d3}
+.watch-stats small{color:#898170}.watch-stats strong{color:#171512}.watch-stats em{color:#a77916}
+.watch-action-card,.withdraw-balance-card,.withdraw-form,.withdraw-history-item,.tasks-community-card,.tasks-provider-card,.tasks-balance-strip,.tasks-provider-placeholder{background:#fffefa!important;border-color:#ece4d3!important;color:#171512}
+.tasks-heading h2,.tasks-screen-heading h3,.tasks-community-card>h3{color:#171512}
+.tasks-heading p,.tasks-community-card>p,.tasks-provider-copy>span{color:#81796b}
+.tasks-provider-card{box-shadow:0 7px 18px #3b2d100c}
+.tasks-provider-copy>strong{color:#171512}.tasks-provider-copy>small{color:#a77916}
+.tasks-provider-arrow{background:#f6eedb;color:#a77916}
+.tasks-provider-offerwall,.tasks-provider-clix{background:#fffefa!important}
+.tasks-community-card label{color:#514936!important}
+.tasks-community-card textarea,.tasks-community-card input[type=file]{background:#fffefa!important;border-color:#e5dcc8!important;color:#171512!important}
+.tasks-back-button,.tasks-screen-heading>button{background:#f7f0df;border-color:#eadbb8;color:#8d6412}
+.tasks-live-label{background:#f5edda;color:#8d6412}
+.tasks-partner-frame{border-color:#e9dfc9}
+.withdraw-info-strip,.withdraw-history,.withdraw-method{background:#f8f4eb;border-color:#e9dfc9;color:#514936}
+.withdraw-info-strip p,.withdraw-secure-note,.withdraw-history-date{color:#81796b}
+.admin-dashboard{color:#171512}
+.admin-dashboard .admin-hero{background:linear-gradient(135deg,#24211a,#11100e);border:1px solid #4c412b;box-shadow:0 15px 32px #1b160e20}
+.admin-dashboard .admin-hero>span{color:#f0d58e}
+.admin-dashboard .admin-hero p{color:#d4c7a5}
+.admin-dashboard .admin-tabs button{background:#fffefa;border-color:#e9dfc9;color:#514936}
+.admin-dashboard .admin-tabs button.active{background:#171512;border-color:#171512;color:#f0d58e}
+.admin-dashboard .admin-grid>div{background:#fffefa;border-color:#e9dfc9}
+.admin-dashboard .admin-grid small{color:#81796b}
+.admin-dashboard .admin-grid strong{color:#171512}
+.admin-dashboard h3{color:#171512}
+.admin-dashboard .balance{background:linear-gradient(135deg,#24211a,#11100e)!important;border-color:#4c412b;color:#fff!important}
+.admin-dashboard .balance h1,.admin-dashboard .balance h2,.admin-dashboard .balance h3,.admin-dashboard .balance strong{color:#fff!important}
+.admin-dashboard .balance p,.admin-dashboard .balance small,.admin-dashboard .balance label{color:#d4c7a5!important}
+.admin-dashboard .balance input,.admin-dashboard .balance select,.admin-dashboard .balance textarea{background:#fffefa!important;border-color:#e5dcc8!important;color:#171512!important}
+.admin-dashboard .balance pre{background:#11100e!important;border-color:#4c412b!important;color:#f4ead2!important}
+.admin-dashboard .balance .action-button{background:linear-gradient(110deg,#e6c66f,#c99b2e)!important;color:#171512!important;border-color:#e8ce85!important}
+.admin-dashboard .notice{background:#f8f1e2;border-color:#eadbb8;color:#514936}
+.admin-dashboard .notice p{color:#514936}
+.admin-dashboard .admin-grid>div:first-child{background:linear-gradient(135deg,#24211a,#11100e)!important;border-color:#4c412b!important}
+.admin-dashboard .admin-grid>div:first-child small{color:#f0d58e!important}
+.admin-dashboard .admin-grid>div:first-child strong{color:#fff!important}
+.admin-dashboard a{color:#9a711c}
+.section .watch-intro+div{background:linear-gradient(145deg,#fffefa,#f7f0df)!important;border:1px solid #eadbb8!important;border-radius:23px!important;box-shadow:0 12px 28px #4b39100a}
+.section .watch-intro+div h2{color:#a77916!important}
+.section .watch-intro+div>div>div{background:#fffefa!important;border:1px solid #ece4d3;border-radius:15px!important;color:#171512}
+.section .watch-intro+div>div>div strong{color:#171512!important}
+.section .watch-intro+div>div>div span{color:#81796b!important}
+.section .watch-intro+div button.action-button{background:linear-gradient(110deg,#e6c66f,#c99b2e)!important;color:#171512!important}
+.section .watch-intro+div small{color:#81796b!important}
+.section .watch-intro+div+div{background:#fffefa;border:1px solid #ece4d3;border-radius:18px}
+@media(hover:hover){.activity:hover{border-color:#d9c48f;box-shadow:0 9px 22px #3b2d1012;transform:translateY(-1px)}.action-button:hover{filter:brightness(1.04)}}
