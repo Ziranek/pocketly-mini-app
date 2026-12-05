@@ -2766,3 +2766,24 @@ body{background:#fbfaf7!important}
 }
 .app .watch-page .watch-progress-meta{color:#554a36!important}
 .app .watch-page .watch-progress-meta span:last-child{color:#754900!important}
+
+
+/* High-visibility progress bar: dark track makes the gold progress unmistakable */
+.app .watch-page .watch-progress-track{
+  height:18px!important;padding:2px!important;
+  background:#332b1c!important;border:1px solid #201a10!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.7)!important;
+}
+.app .watch-page .watch-progress-fill{
+  height:100%!important;min-height:12px!important;
+  background:linear-gradient(90deg,#ffe18a 0%,#ffc52e 45%,#e58a00 100%)!important;
+  border-radius:999px!important;
+  box-shadow:0 0 9px rgba(255,190,35,.8),inset 0 1px 1px rgba(255,255,255,.75)!important;
+}
+.app .watch-page .watch-progress-meta span:first-child{color:#433720!important;font-weight:800!important}
+.app .watch-page .watch-progress-meta span:last-child{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:48px!important;padding:5px 9px!important;border-radius:999px!important;
+  background:#332b1c!important;color:#ffda70!important;
+}
