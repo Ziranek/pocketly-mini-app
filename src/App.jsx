@@ -1135,7 +1135,15 @@ function App() {
             <div className="watch-orbit watch-orbit-two"></div>
             <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
               onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= 20 || connectionStatus !== "Verified and connected"}>
-              <span className="watch-play-icon watch-tv-icon"><PocketIcon name="tv" size={34} strokeWidth={1.9} /></span>
+              <span className="watch-play-icon watch-tv-icon watch-grenade-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+                  <path d="M28 14 34 9l10 2 5 8-5 5-12-3-4-7Z" fill="#ffbd62" stroke="#ffe2a8" strokeWidth="2.2" strokeLinejoin="round"/>
+                  <path d="m31 20 12 3 3 7c7 5 10 14 6 22-5 10-18 12-28 7-10-5-14-17-8-27 4-7 10-11 15-12Z" fill="url(#pocketlyGrenadeBody)" stroke="#ffd18a" strokeWidth="2.4"/>
+                  <path d="m31 20 12 3M21 34c5-5 13-7 20-3M18 43c1 7 7 13 14 15" stroke="#ffe2ad" strokeWidth="2.3" strokeLinecap="round" opacity=".7"/>
+                  <path d="m46 11 4-6m3 10 7-2m-8-5 2-6" stroke="#fff0b0" strokeWidth="2.5" strokeLinecap="round"/>
+                  <defs><linearGradient id="pocketlyGrenadeBody" x1="17" y1="23" x2="53" y2="59" gradientUnits="userSpaceOnUse"><stop stopColor="#ffb44f"/><stop offset=".55" stopColor="#ed5a20"/><stop offset="1" stopColor="#8f2618"/></linearGradient></defs>
+                </svg>
+              </span>
               <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
               <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : "Earn 10 points after verification"}</small>
             </button>
