@@ -1467,6 +1467,16 @@ function App() {
             </div>
           </div>
 
+          <div className="profile-details-heading"><div><span>ACCOUNT</span><h3>Personal information</h3></div><span className="profile-details-lock"><PocketIcon name="lock" size={15} /> Secure</span></div>
+          <div className="profile-details-card">
+            <ProfileRow icon="user" label="Full name" value={fullName} />
+            <ProfileRow icon="at-sign" label="Username" value={username ? `@${username}` : null} />
+            <ProfileRow icon="id-card" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
+            <ProfileRow icon="globe" label="Language" value={language ? language.toUpperCase() : null} />
+            <ProfileRow icon="shield-check" label="Verification" value={connectionStatus} />
+          </div>
+
+
           <section className="achievement-section">
             <div className="achievement-heading"><div><span>YOUR MILESTONES</span><h3>Achievements &amp; badges</h3><p>Earn badges as you make progress on Pocketly.</p></div><span className="achievement-trophy">🏆</span></div>
             {achievementsLoading && !achievementStats ? <div className="achievement-loading">Loading your achievements…</div> : (
@@ -1493,15 +1503,6 @@ function App() {
               </div>
             )}
           </section>
-
-          <div className="profile-details-heading"><div><span>ACCOUNT</span><h3>Personal information</h3></div><span className="profile-details-lock"><PocketIcon name="lock" size={15} /> Secure</span></div>
-          <div className="profile-details-card">
-            <ProfileRow icon="user" label="Full name" value={fullName} />
-            <ProfileRow icon="at-sign" label="Username" value={username ? `@${username}` : null} />
-            <ProfileRow icon="id-card" label="Telegram ID" value={telegramId ? String(telegramId) : null} />
-            <ProfileRow icon="globe" label="Language" value={language ? language.toUpperCase() : null} />
-            <ProfileRow icon="shield-check" label="Verification" value={connectionStatus} />
-          </div>
 
           <div className="profile-security-note"><span><PocketIcon name="shield-check" size={19} /></span><div><strong>Your account is protected</strong><p>Your Telegram account is verified through Pocketly's secure backend before account rewards are processed.</p></div></div>
         </section>
