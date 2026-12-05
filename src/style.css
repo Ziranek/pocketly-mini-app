@@ -2751,3 +2751,18 @@ body{background:#fbfaf7!important}
 @media(prefers-reduced-motion:reduce){
   .app .watch-page .watch-progress-fill::after{animation:none!important}
 }
+
+
+/* Stronger contrast for the daily progress indicator */
+.app .watch-page .watch-progress-track{
+  height:16px!important;padding:2px!important;
+  background:#ded3bc!important;border:1px solid #cfc09f!important;
+  box-shadow:inset 0 2px 4px rgba(45,35,17,.16)!important;
+}
+.app .watch-page .watch-progress-fill{
+  min-width:0!important;
+  background:linear-gradient(90deg,#f2c94c 0%,#d99a08 48%,#986000 100%)!important;
+  box-shadow:0 1px 8px rgba(153,96,0,.42),inset 0 1px 0 rgba(255,255,255,.48)!important;
+}
+.app .watch-page .watch-progress-meta{color:#554a36!important}
+.app .watch-page .watch-progress-meta span:last-child{color:#754900!important}
