@@ -1306,9 +1306,8 @@ function App() {
 
     if (tab === "Invite") {
       return (
-        <section className="section">
-          <h3>Invite and earn</h3>
-          <p>Share Pocketly with friends and earn referral rewards.</p>
+        <section className="section invite-page">
+          <div className="invite-hero"><span>GROW WITH POCKETLY</span><h2>Invite and earn</h2><p>Share Pocketly with friends and earn referral rewards.</p></div>
 
           <div className="balance">
             <p>YOUR PERSONAL REFERRAL LINK</p>
