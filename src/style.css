@@ -1803,3 +1803,40 @@ html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!import
 .app main .section .watch-kicker { color: #956b00 !important; background: #faf5e9 !important; }
 .app main .action-button,
 .app main button.action-button { color: #171717 !important; }
+
+
+/* POCKETLY ATM BALANCE CARD — home screen only */
+.app main .balance.balance-atm-card{
+  position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;
+  box-sizing:border-box!important;min-height:218px!important;overflow:hidden!important;
+  margin:8px 0 26px!important;padding:21px 22px 18px!important;
+  border:1px solid #65512a!important;border-radius:25px!important;
+  color:#fff!important;background:
+    radial-gradient(ellipse at 94% 7%,rgba(221,177,76,.19),transparent 33%),
+    linear-gradient(132deg,#242424 0%,#090909 54%,#17140e 100%)!important;
+  box-shadow:0 15px 28px rgba(15,13,9,.19),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+.app main .balance.balance-atm-card:before{
+  content:""!important;position:absolute!important;z-index:-1!important;width:280px!important;height:280px!important;
+  right:-112px!important;top:48px!important;border:1px solid rgba(219,178,83,.45)!important;border-radius:50%!important;
+  box-shadow:0 0 0 16px rgba(219,178,83,.055),0 0 0 34px rgba(219,178,83,.035),0 0 0 55px rgba(219,178,83,.02)!important;
+}
+.app main .balance.balance-atm-card:after{
+  content:"P"!important;position:absolute!important;z-index:-1!important;right:25px!important;bottom:-28px!important;
+  width:auto!important;height:auto!important;border:0!important;border-radius:0!important;
+  color:rgba(224,185,91,.10)!important;font-family:Manrope,sans-serif!important;font-size:132px!important;
+  font-weight:900!important;line-height:1!important;transform:rotate(-9deg)!important;
+}
+.app main .balance-atm-card .atm-card-top{display:flex;align-items:center;justify-content:space-between;min-height:24px}
+.app main .balance-atm-card .atm-card-brand{color:#f4d88e!important;font-size:10px!important;font-weight:900!important;letter-spacing:2px!important}
+.app main .balance-atm-card .atm-card-brand i{margin-left:5px;color:#bdb7aa!important;font-size:8px!important;font-style:normal!important;letter-spacing:1.2px!important}
+.app main .balance-atm-card .atm-card-contactless{color:#d8b65f!important;font-size:18px!important;font-weight:800!important;letter-spacing:-5px!important;transform:rotate(90deg)!important}
+.app main .balance-atm-card .atm-card-chip{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important;gap:2px!important;width:34px!important;height:27px!important;margin:13px 0 10px!important;padding:3px!important;box-sizing:border-box!important;border:1px solid #d7b65e!important;border-radius:6px!important;background:linear-gradient(135deg,#f8e6a9,#b88a2b)!important}
+.app main .balance-atm-card .atm-card-chip span{border:1px solid rgba(89,61,14,.5)!important;border-radius:2px!important}
+.app main .balance-atm-card .atm-card-label{margin:0!important;color:#c5c0b5!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.65px!important}
+.app main .balance.balance-atm-card h1{position:relative!important;z-index:1!important;margin:7px 0 8px!important;color:#fff!important;font-family:Manrope,sans-serif!important;font-size:clamp(39px,10vw,47px)!important;font-weight:850!important;letter-spacing:-2px!important;line-height:1.05!important;font-variant-numeric:tabular-nums!important;text-shadow:0 2px 12px rgba(0,0,0,.3)!important}
+.app main .balance.balance-atm-card h1 span{display:inline-block!important;padding:5px 8px!important;border:1px solid rgba(225,190,103,.42)!important;border-radius:8px!important;background:rgba(216,177,86,.12)!important;color:#edc96d!important;font-size:10px!important;letter-spacing:1px!important;vertical-align:middle!important}
+.app main .balance-atm-card .atm-card-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-top:auto!important;padding-top:7px!important;border-top:1px solid rgba(226,191,110,.18)!important}
+.app main .balance-atm-card .atm-card-bottom small{color:#bcb5a6!important;font-size:8px!important;font-weight:800!important;letter-spacing:1.55px!important}
+.app main .balance-atm-card .atm-card-mark{color:#d9b65d!important;font-family:Manrope,sans-serif!important;font-size:19px!important;font-weight:900!important}
+@media(max-width:380px){.app main .balance.balance-atm-card{min-height:205px!important;padding:19px 18px 16px!important;border-radius:22px!important}.app main .balance.balance-atm-card h1{font-size:39px!important}}
