@@ -15,6 +15,7 @@ const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
     user: <><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
     settings: <><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></>,
     play: <><path d="m8 5 11 7-11 7V5Z"/></>,
+    tv: <><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="m8 21 4-3 4 3M8 9l3 2-3 2V9Zm6 0h3"/></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>,
     id: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16c.8-2 5.2-2 6 0m3-5h3m-3 3h3"/></>,
     globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></>,
@@ -1134,7 +1135,7 @@ function App() {
             <div className="watch-orbit watch-orbit-two"></div>
             <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
               onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= 20 || connectionStatus !== "Verified and connected"}>
-              <span className="watch-play-icon"><PocketIcon name="play" size={31} strokeWidth={2.2} /></span>
+              <span className="watch-play-icon watch-tv-icon"><PocketIcon name="tv" size={34} strokeWidth={1.9} /></span>
               <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
               <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : "Earn 10 points after verification"}</small>
             </button>
