@@ -73,6 +73,7 @@ export default async function handler(req, res) {
     }
 
     const initData = req.body?.initData;
+    const referralCode = typeof req.body?.referralCode === "string" ? req.body.referralCode : null;
 
     if (typeof initData !== "string" || !initData) {
       return res.status(400).json({ error: "Telegram data is missing" });
@@ -104,7 +105,7 @@ export default async function handler(req, res) {
 
     const { data: existingProfile, error: lookupError } = await supabase
       .from("profiles")
-      .select("telegram_id")
+      .select("telegram_id, referred_by_telegram_id")
       .eq("telegram_id", user.id)
       .maybeSingle();
 
@@ -135,9 +136,31 @@ export default async function handler(req, res) {
       }
 
       profile = data;
+
+      // Recover a referral when the member already registered before opening the Mini App.
+      if (!existingProfile.referred_by_telegram_id && /^ref_\\d+$/.test(referralCode || "")) {
+        const candidate = Number(referralCode.slice(4));
+        if (Number.isSafeInteger(candidate) && candidate !== user.id) {
+          const { data: inviter, error: inviterError } = await supabase
+            .from("profiles").select("telegram_id").eq("telegram_id", candidate).maybeSingle();
+          if (inviterError) {
+            console.error("Pocketly referral recovery lookup:", inviterError.message);
+            return res.status(500).json({ error: "Could not verify referral" });
+          }
+          if (inviter) {
+            const { error: referralUpdateError } = await supabase
+              .from("profiles").update({ referred_by_telegram_id: candidate })
+              .eq("telegram_id", user.id).is("referred_by_telegram_id", null);
+            if (referralUpdateError) {
+              console.error("Pocketly referral recovery update:", referralUpdateError.message);
+              return res.status(500).json({ error: "Could not save referral" });
+            }
+          }
+        }
+      }
     } else {
       let referrerId = null;
-      const startParam = verified.startParam;
+      const startParam = verified.startParam || referralCode;
 
       if (
         typeof startParam === "string" &&
