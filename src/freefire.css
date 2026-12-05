@@ -112,3 +112,10 @@ footer button[style*="087b50"] .nav-icon,footer button.active .nav-icon,footer b
 @media(max-width:390px){.topbar{padding-left:16px;padding-right:16px}main{padding-left:14px;padding-right:14px}.welcome{padding:20px 16px 22px}.welcome h1{font-size:clamp(29px,8vw,35px)}.balance{padding:22px 18px}.activity{gap:10px;padding:11px}.activity-icon{flex-basis:41px;width:41px;height:41px}footer button{flex-basis:56px;min-width:56px}footer small{font-size:8px}}
 @media(max-width:340px){.app main .achievement-grid,.app main .profile-quick-stats{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Re-skin legacy inline accent colours still present in older page components. */
+.app main [style*="#087b50"],.app main [style*="#39b980"],.app main [style*="#0b9560"],.app main [style*="#16845a"]{color:#ff9878!important;background-color:rgba(255,99,61,.13)!important;border-color:rgba(255,128,88,.3)!important}
+.app main [style*="#f0c36d"],.app main [style*="#e5a83b"],.app main [style*="#ffbd62"],.app main [style*="#ffe2a8"],.app main [style*="#ffd18a"],.app main [style*="#ffe2ad"],.app main [style*="#fff0b0"],.app main [style*="#ffb44f"]{color:#ff9878!important;border-color:rgba(255,128,88,.3)!important}
+.app main .balance div[style*="#f4f7f5"]{color:#f7f9fc!important;background:#101720!important;border:1px solid #3a4858!important}
+.app main .activity-info div[style*="#087b50"],.app main .activity-info div[style*="#39b980"]{background:linear-gradient(90deg,#ff9878,#ff593e)!important}
+.app main button[style*="#192c22"]{color:#fff!important;background:linear-gradient(110deg,#ff8055,#e84936)!important;border-color:rgba(255,188,165,.38)!important}
