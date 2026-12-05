@@ -3168,3 +3168,28 @@ html,body,.app{color:var(--pk-ink)!important}
  .app :is(p,small,label,.activity-info small){color:#282319!important}
  .app :is(input,textarea,select){border-color:#776b54!important}
 }
+
+
+/* Final readability fix: force high-contrast text above legacy component rules */
+#root .app{color:#17140e!important}
+#root .app main :is(h1,h2,h3,h4,h5,h6,strong,b,label,p,small,li,dt,dd,.muted,.caption,.subtitle,.helper-text){
+  color:#29251d!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#root .app .topbar :is(h1,h2,h3,h4,p,small,strong,b){color:#211e18!important}
+#root .app .balance :is(h1,h2,h3,h4,p,small,strong,b,label,span){color:#fff!important}
+#root .app .balance h1 span{color:#ffdc78!important}
+#root .app .invite-hero :is(h1,h2,h3,p,small,strong,b,span){color:#fff!important}
+#root .app .invite-hero>span{color:#ffdc78!important}
+#root .app .invite-total-card :is(h1,h2,h3,p,small,strong,b,span){color:#fff!important}
+#root .app .invite-total-card p,#root .app .invite-total-card h1 span{color:#ffdc78!important}
+#root .app .watch-play-button :is(strong,small,span){color:#241804!important}
+#root .app .admin-hero :is(h1,h2,h3,h4,p,small,strong,b,span){color:#fff!important}
+#root .app .admin-hero>span{color:#ffdc78!important}
+#root .app .admin-dashboard .balance:has(>p:first-child) :is(h1,h2,h3,h4,p,small,strong,b,span){color:#fff!important}
+#root .app .admin-dashboard .balance:has(>p:first-child) p:first-child{color:#ffdc78!important}
+#root .app :is(input,textarea,select){color:#17140e!important;background:#fff!important}
+#root .app :is(input,textarea,select)::placeholder{color:#625b4f!important;opacity:1!important}
+#root .app footer :is(button,small){color:#403a30!important}
+#root .app footer button[style*="a87905"]{color:#795300!important}
