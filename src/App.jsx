@@ -36,6 +36,8 @@ function App() {
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
   const [qualifiedReferrals, setQualifiedReferrals] = useState(0);
+  const [achievementStats, setAchievementStats] = useState(null);
+  const [achievementsLoading, setAchievementsLoading] = useState(false);
 
   const [withdrawPoints, setWithdrawPoints] = useState("2000");
   const [payoutMethod, setPayoutMethod] = useState("Bank Transfer");
@@ -83,7 +85,7 @@ function App() {
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
-  useEffect(() => { if (tab === "Check-in") loadCheckin(); }, [tab]);
+  useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); }, [tab]);
 
   useEffect(() => {
     if (!copySuccess) return;
@@ -331,6 +333,22 @@ function App() {
       if (response.ok) { const data = await response.json(); setCheckin(v => ({ ...v, ...data })); }
     } catch (error) { console.error("Pocketly check-in status:", error); }
   };
+  const loadAchievements = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return;
+    setAchievementsLoading(true);
+    try {
+      const response = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "achievements" }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load achievements");
+      setAchievementStats(result.stats);
+    } catch (error) {
+      console.error("Pocketly achievements:", error);
+    } finally {
+      setAchievementsLoading(false);
+    }
+  };
+
   const refreshBalance = async () => {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) return null;
@@ -1448,6 +1466,33 @@ function App() {
               <div><small>ACCOUNT STATUS</small><strong>{connectionStatus === "Verified and connected" ? "Verified" : "Connected"}</strong></div>
             </div>
           </div>
+
+          <section className="achievement-section">
+            <div className="achievement-heading"><div><span>YOUR MILESTONES</span><h3>Achievements &amp; badges</h3><p>Earn badges as you make progress on Pocketly.</p></div><span className="achievement-trophy">🏆</span></div>
+            {achievementsLoading && !achievementStats ? <div className="achievement-loading">Loading your achievements…</div> : (
+              <div className="achievement-grid">
+                {[
+                  {id:"ad1",icon:"🎬",name:"First Watch",desc:"Complete your first rewarded ad",value:achievementStats?.ads||0,target:1},
+                  {id:"ad10",icon:"⚡",name:"Ad Explorer",desc:"Complete 10 rewarded ads",value:achievementStats?.ads||0,target:10},
+                  {id:"ad50",icon:"🌟",name:"Ad Champion",desc:"Complete 50 rewarded ads",value:achievementStats?.ads||0,target:50},
+                  {id:"task",icon:"🎯",name:"Task Finisher",desc:"Get your first task approved",value:achievementStats?.tasks||0,target:1},
+                  {id:"streak",icon:"🔥",name:"7-Day Streak",desc:"Reach a 7-day check-in streak",value:achievementStats?.bestStreak||0,target:7},
+                  {id:"invite",icon:"🤝",name:"Connector",desc:"Refer your first friend",value:achievementStats?.referrals||0,target:1},
+                  {id:"cashout",icon:"💳",name:"First Cashout",desc:"Receive your first paid withdrawal",value:achievementStats?.withdrawals||0,target:1}
+                ].map(item => {
+                  const unlocked = item.value >= item.target;
+                  const progress = Math.min(100, item.value / item.target * 100);
+                  return <div className={`achievement-badge-card${unlocked ? " is-unlocked" : ""}`} key={item.id}>
+                    <div className="achievement-badge-icon">{item.icon}</div>
+                    <div className="achievement-badge-copy"><strong>{item.name}</strong><small>{item.desc}</small></div>
+                    <span className={`achievement-status${unlocked ? " unlocked" : ""}`}>{unlocked ? "UNLOCKED" : "LOCKED"}</span>
+                    <div className="achievement-progress"><span style={{width: `${progress}%`}} /></div>
+                    <small className="achievement-progress-label">{Math.min(item.value,item.target)} / {item.target} completed</small>
+                  </div>;
+                })}
+              </div>
+            )}
+          </section>
 
           <div className="profile-details-heading"><div><span>ACCOUNT</span><h3>Personal information</h3></div><span className="profile-details-lock"><PocketIcon name="lock" size={15} /> Secure</span></div>
           <div className="profile-details-card">
