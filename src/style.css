@@ -2088,3 +2088,96 @@ html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!import
 .app main .achievement-progress-label{display:block!important;margin-top:6px!important;color:#716b61!important;font-size:9px!important}
 .app main .achievement-loading{padding:22px 8px!important;text-align:center!important;color:#6f695f!important;font-size:12px!important}
 @media(max-width:360px){.app main .achievement-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* POCKETLY VISUAL SYSTEM REFRESH — calm fintech neutrals + disciplined green */
+:root{
+ --pk-bg:#f3f7f4;--pk-surface:#ffffff;--pk-surface-soft:#edf5ef;
+ --pk-ink:#142820;--pk-body:#40534a;--pk-muted:#64746b;
+ --pk-line:#dfe9e1;--pk-green:#087b50;--pk-green-dark:#07543a;
+ --pk-green-soft:#e4f3e9;--pk-gold:#d4ad54;--pk-gold-soft:#fbf3df;
+ --pk-danger:#c43d43;--pk-warning:#a96513;
+}
+html,body,.app{background:var(--pk-bg)!important;color:var(--pk-ink)!important}
+.app main{color:var(--pk-ink)!important}
+.topbar{background:#fff!important;border-bottom:1px solid var(--pk-line)!important}
+.topbar h2{color:var(--pk-ink)!important}
+.topbar small{color:var(--pk-muted)!important}
+.logo{background:linear-gradient(145deg,#159765,#087b50 62%,#07543a)!important;box-shadow:0 6px 15px rgba(8,123,80,.16)!important}
+.avatar{background:var(--pk-green-soft)!important;border-color:#d4e9db!important}
+.welcome>p:first-child{color:var(--pk-green)!important}
+.welcome h1{color:var(--pk-ink)!important}
+.welcome p:last-child{color:var(--pk-muted)!important}
+.section h3,.section h2,.section h4{color:var(--pk-ink)!important}
+.section>p{color:var(--pk-body)!important}
+.activity,.profile-details-card,.withdraw-form,.withdraw-history,.tasks-provider-card,.tasks-community-card,.watch-how,.watch-balance-row,.activity-card,.transaction-card{
+ background:var(--pk-surface)!important;border-color:var(--pk-line)!important;color:var(--pk-ink)!important;
+ box-shadow:0 5px 16px rgba(20,48,32,.045)!important;
+}
+.activity-info strong,.activity h3,.activity h4{color:var(--pk-ink)!important}
+.activity-info small,.activity p,.activity small{color:var(--pk-muted)!important}
+.activity-icon,.profile-info-icon,.profile-quick-icon{
+ background:var(--pk-green-soft)!important;border-color:#d7eadc!important;color:var(--pk-green-dark)!important;
+}
+.action-button{background:linear-gradient(135deg,#0b9560,#08734c)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 7px 16px rgba(8,123,80,.16)!important}
+.notice{background:#eaf5ed!important;border-color:#d5e9da!important}
+.notice p{color:#254b36!important}
+.notice button{color:var(--pk-green-dark)!important}
+footer{background:rgba(255,255,255,.97)!important;border-top:1px solid var(--pk-line)!important;box-shadow:0 -6px 20px rgba(20,48,32,.05)!important}
+footer button{color:#66766d!important}
+footer button.active,footer button[aria-current="page"]{color:var(--pk-green)!important;background:var(--pk-green-soft)!important}
+input,select,textarea{color:var(--pk-ink)!important;background:#fff!important;border-color:#d7e1d9!important}
+input::placeholder,textarea::placeholder{color:#77877d!important;opacity:1!important}
+label{color:#354a3e!important}
+.badge,.pill,.status-pill{border-radius:999px}
+.app main .profile-page-heading h2,.app main .profile-details-heading h3{color:var(--pk-ink)!important}
+.app main .profile-page-heading .profile-eyebrow,.app main .profile-details-heading>div>span{color:var(--pk-green-dark)!important}
+.app main .profile-page-heading p{color:var(--pk-muted)!important}
+.app main .profile-hero-card{
+ background:radial-gradient(ellipse at 90% 0%,rgba(212,173,84,.16),transparent 35%),linear-gradient(130deg,#172a22 0%,#0c1712 72%,#14261d 100%)!important;
+ border:1px solid rgba(212,173,84,.58)!important;
+ box-shadow:0 13px 26px rgba(14,35,23,.15),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.app main .profile-member-pill{color:#f1d58d!important;background:rgba(212,173,84,.13)!important;border-color:rgba(212,173,84,.28)!important}
+.app main .profile-avatar{background:linear-gradient(140deg,#f1d58d,#b78a35)!important}
+.app main .profile-quick-stat{background:#fff!important;border-color:var(--pk-line)!important;box-shadow:0 5px 14px rgba(20,48,32,.04)!important}
+.app main .profile-quick-stat small{color:#627269!important}
+.app main .profile-quick-stat strong{color:var(--pk-ink)!important}
+.app main .profile-quick-stat strong em{color:var(--pk-green)!important}
+.app main .profile-details-card{background:#fff!important;border-color:var(--pk-line)!important}
+.app main .profile-info-icon{background:var(--pk-green-soft)!important;color:var(--pk-green-dark)!important}
+.app main .profile-info-copy small{color:#66766d!important}
+.app main .profile-info-copy strong{color:#172b21!important}
+.app main .profile-info-row{border-bottom-color:#e9f0ea!important}
+.app main .profile-details-lock{color:#5d7065!important}
+.app main .achievement-section{background:#fff!important;border-color:var(--pk-line)!important;box-shadow:0 7px 20px rgba(20,48,32,.045)!important}
+.app main .achievement-heading>div>span{color:var(--pk-green-dark)!important}
+.app main .achievement-heading h3{color:var(--pk-ink)!important}
+.app main .achievement-heading p{color:var(--pk-muted)!important}
+.app main .achievement-trophy{background:var(--pk-gold-soft)!important;color:#946b1f!important}
+.app main .achievement-badge-card{background:#f4f7f4!important;border-color:#e1e9e2!important}
+.app main .achievement-badge-card.is-unlocked{background:#f4fbf6!important;border-color:#b9dec5!important;box-shadow:inset 0 0 0 1px rgba(8,123,80,.06)!important}
+.app main .achievement-badge-icon{background:#e8ede9!important}
+.app main .achievement-badge-card.is-unlocked .achievement-badge-icon{background:#dff1e5!important}
+.app main .achievement-badge-copy strong{color:var(--pk-ink)!important}
+.app main .achievement-badge-copy small{color:#5f7066!important}
+.app main .achievement-status{background:#e9eeea!important;color:#58685e!important}
+.app main .achievement-status.unlocked{background:#dff1e5!important;color:#08613f!important}
+.app main .achievement-progress{background:#e2ebe4!important}
+.app main .achievement-progress span{background:linear-gradient(90deg,#20a56c,#087b50)!important}
+.app main .achievement-progress-label{color:#5f7066!important}
+.app main .profile-security-note{background:linear-gradient(130deg,#123d2c,#09271b)!important;border-color:#236447!important}
+.app main .profile-security-note strong{color:#fff!important}
+.app main .profile-security-note p{color:#d9e9df!important}
+.app main .withdraw-page{color:var(--pk-ink)!important}
+.app main .withdraw-page :is(h1,h2,h3,h4,strong,b,label){color:var(--pk-ink)!important;opacity:1!important}
+.app main .withdraw-page :is(p,small,span){opacity:1!important}
+.app main .withdraw-page .withdraw-balance-card{background:radial-gradient(ellipse at 88% 8%,rgba(212,173,84,.18),transparent 32%),linear-gradient(130deg,#172a22,#091710 68%,#14261d)!important}
+.app main .withdraw-page .withdraw-balance-card>strong{color:#fff!important}
+.app main .withdraw-page .withdraw-balance-card>small{color:#d9e9df!important}
+.app main .withdraw-page .withdraw-minimum{background:#f5f8f5!important;border-color:#dfe9e1!important}
+.app main .withdraw-page .withdraw-minimum span,.app main .withdraw-page .withdraw-minimum small{color:#52665a!important}
+.app main .withdraw-page .withdraw-minimum b{color:#087b50!important}
+.app main .withdraw-page .withdraw-info-strip{background:#edf5ef!important;border-color:#dce9df!important}
+.app main .withdraw-page .withdraw-info-strip p{color:#40574a!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
