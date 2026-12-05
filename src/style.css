@@ -1840,3 +1840,49 @@ html,body,#root,.app,.app main{background:#faf9f6!important;color:#171717!import
 .app main .balance-atm-card .atm-card-bottom small{color:#bcb5a6!important;font-size:8px!important;font-weight:800!important;letter-spacing:1.55px!important}
 .app main .balance-atm-card .atm-card-mark{color:#d9b65d!important;font-family:Manrope,sans-serif!important;font-size:19px!important;font-weight:900!important}
 @media(max-width:380px){.app main .balance.balance-atm-card{min-height:205px!important;padding:19px 18px 16px!important;border-radius:22px!important}.app main .balance.balance-atm-card h1{font-size:39px!important}}
+
+
+/* PREMIUM BLACK CARD SYSTEM — featured wallet and action cards */
+.app main .balance.balance-atm-card{
+  min-height:226px!important;
+  padding:22px 23px 19px!important;
+  border:1px solid rgba(220,181,91,.72)!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(229,190,105,.20),transparent 30%),
+    radial-gradient(ellipse at 8% 100%,rgba(196,148,49,.12),transparent 38%),
+    linear-gradient(135deg,#242321 0%,#080808 48%,#17130c 100%)!important;
+  box-shadow:0 16px 32px rgba(14,12,8,.24),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+.app main .balance.balance-atm-card .atm-card-brand{font-size:11px!important;letter-spacing:2.2px!important;color:#f5d98e!important}
+.app main .balance.balance-atm-card .atm-card-chip{width:43px!important;height:33px!important;margin:15px 0 12px!important}
+.app main .balance.balance-atm-card .atm-card-label{font-size:10px!important;letter-spacing:1.8px!important;color:#d4cbb9!important}
+.app main .balance.balance-atm-card h1{font-size:clamp(42px,11vw,52px)!important;letter-spacing:-2.2px!important}
+.app main .balance.balance-atm-card h1 span{font-size:11px!important;color:#f2cd70!important;background:rgba(225,184,87,.14)!important;border-color:rgba(225,184,87,.48)!important}
+.app main .balance.balance-atm-card .atm-card-bottom{border-top-color:rgba(225,184,87,.25)!important}
+.app main .balance.balance-atm-card .atm-card-bottom small{color:#d2c5a9!important}
+.app main .home-bonus-card{
+  position:relative!important;overflow:hidden!important;
+  background:linear-gradient(125deg,#22211f 0%,#090909 70%,#17130c 100%)!important;
+  border:1px solid rgba(215,177,89,.55)!important;border-radius:21px!important;
+  padding:20px!important;color:#fff!important;
+  box-shadow:0 12px 24px rgba(15,13,9,.16),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.app main .home-bonus-card:after{
+  content:"P"!important;position:absolute!important;right:12px!important;bottom:-38px!important;
+  font-size:132px!important;line-height:1!important;font-weight:900!important;
+  color:rgba(226,188,100,.075)!important;pointer-events:none!important;
+}
+.app main .home-bonus-card :is(h1,h2,h3,h4,strong,b){color:#fff!important}
+.app main .home-bonus-card :is(p,small){color:#d0c9bc!important}
+.app main .home-bonus-card .watch-kicker{display:inline-flex!important;margin-bottom:9px!important;background:rgba(220,177,79,.15)!important;border:1px solid rgba(220,177,79,.35)!important;color:#f0cc76!important}
+.app main .home-bonus-card .action-button{position:relative!important;z-index:1!important;background:linear-gradient(110deg,#f2d27d,#c79632)!important;border:1px solid #e5bd62!important;color:#17120a!important;font-weight:800!important}
+.app main .watch-action-card{
+  background:linear-gradient(135deg,#22211f 0%,#080808 65%,#17130c 100%)!important;
+  border:1px solid rgba(215,177,89,.6)!important;border-radius:22px!important;
+  box-shadow:0 14px 28px rgba(15,13,9,.2),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.app main .watch-action-card .watch-play-button{background:transparent!important;border:0!important;color:#fff!important}
+.app main .watch-action-card .watch-play-button :is(strong,small){color:#fff!important}
+.app main .watch-action-card .watch-disclaimer{color:#c8c0b2!important}
+.app main .watch-action-card .watch-orbit{border-color:rgba(224,185,91,.18)!important}
