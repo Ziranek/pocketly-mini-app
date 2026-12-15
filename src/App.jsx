@@ -1716,6 +1716,8 @@ function App() {
         {navigation.map((item) => (
           <button
             key={item.name}
+            className={tab === item.name ? "active" : ""}
+            aria-current={tab === item.name ? "page" : undefined}
             onClick={() => {
               setTab(item.name);
               setMessage("");
