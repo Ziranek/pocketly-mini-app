@@ -1188,3 +1188,90 @@ html,body,#root,.app{background:var(--pk-bg)!important;color:var(--pk-ink)!impor
 @media(prefers-reduced-motion:reduce){
  .app :is(.nav-icon,.earn-option-icon,.tasks-provider-icon,.activity-icon,.withdraw-method-icon,.profile-info-icon,.profile-heading-icon,.profile-quick-icon,.editorial-routine-icon,.achievement-badge-icon){transition:none!important}
 }
+
+
+/* GLOBAL NO-GOLD AUDIT — final palette lock for every Pocketly route */
+.app{
+ --pk-gold:#5146E5!important;--pk-gold-bright:#54D9E8!important;--pk-gold-soft:#EEF0FF!important;
+ --pk-champagne:#E5EAF5!important;--pk-champagne-deep:#C8D2E5!important;
+ --green:#5146E5!important;--deep:#312E81!important;
+}
+.app :is(.welcome:after,.welcome:before,.home-bonus-card:before,.home-bonus-card:after){
+ background:#54D9E8!important;box-shadow:0 0 0 7px rgba(84,217,232,.12)!important
+}
+.app :is(.home-quick-icon,.home-lower-links b,.earn-balance-strip em,.earn-option-arrow,.earn-note,.tasks-provider-arrow,.tasks-community-meta strong,.tasks-community-card a,.history-positive,.checkin-reward-day strong,.achievement-status.unlocked,.invite-link-panel>div,.invite-link-panel .invite-copy-button,.admin-dashboard .activity b,.notice button){
+ color:#5146E5!important;-webkit-text-fill-color:#5146E5!important
+}
+.app :is(.home-quick-card,.home-bonus-card,.earn-balance-strip,.earn-option,.tasks-provider-card,.tasks-community-card,.tasks-provider-placeholder,.tasks-partner-frame,.withdraw-history-item,.withdraw-method,.withdraw-form,.activity-filter,.checkin-reward-day,.invite-link-panel>div,.invite-total-card,.admin-dashboard .admin-hero,.admin-dashboard .admin-tabs button,.admin-dashboard .admin-grid>div,.admin-dashboard .notice,.admin-dashboard .balance pre){
+ border-color:#E0E6F1!important
+}
+.app :is(.home-quick-card,.home-bonus-card,.earn-balance-strip,.earn-option,.tasks-provider-card,.tasks-community-card,.tasks-provider-placeholder,.tasks-partner-frame,.withdraw-history-item,.withdraw-method,.withdraw-form,.checkin-reward-day,.invite-link-panel>div,.admin-dashboard .admin-tabs button,.admin-dashboard .admin-grid>div,.admin-dashboard .notice,.admin-dashboard .balance pre){
+ background:#FFFFFF!important;color:#172033!important
+}
+.app :is(.home-quick-card,.home-bonus-card,.earn-balance-strip,.earn-option,.tasks-provider-card,.tasks-community-card,.tasks-provider-placeholder,.withdraw-history-item,.withdraw-method,.withdraw-form,.checkin-reward-day,.invite-link-panel>div,.admin-dashboard .admin-tabs button,.admin-dashboard .admin-grid>div,.admin-dashboard .notice,.admin-dashboard .balance pre) :is(h1,h2,h3,p,span,strong,small,b,em,label){
+ color:#172033!important;-webkit-text-fill-color:#172033!important
+}
+.app :is(.home-quick-card,.earn-option,.tasks-provider-card,.tasks-community-card) :is(small,p,.muted){
+ color:#66748C!important;-webkit-text-fill-color:#66748C!important
+}
+.app :is(.home-quick-icon,.earn-option-icon,.tasks-provider-icon,.tasks-provider-arrow,.checkin-reward-day,.activity-filter.active,.achievement-status.unlocked,.invite-link-panel>div){
+ background:#EEF0FF!important;border-color:#D9DEFF!important
+}
+.app :is(.home-quick-primary,.earn-option-featured,.invite-link-panel .invite-share-button,.invite-total-card,.admin-dashboard .admin-hero){
+ background:linear-gradient(135deg,#5146E5,#312E81)!important;border-color:#5146E5!important;color:#FFFFFF!important
+}
+.app :is(.home-quick-primary,.earn-option-featured,.invite-link-panel .invite-share-button,.invite-total-card,.admin-dashboard .admin-hero) :is(h1,h2,h3,p,span,strong,small,b,em){
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important
+}
+.app :is(.home-quick-primary,.earn-option-featured) :is(.home-quick-icon,.earn-option-icon){
+ background:linear-gradient(145deg,#8B83FF,#54D9E8)!important;color:#FFFFFF!important;border-color:rgba(255,255,255,.35)!important
+}
+.app .admin-dashboard .admin-hero>span{color:#A9F3F7!important;-webkit-text-fill-color:#A9F3F7!important}
+.app .admin-dashboard .admin-hero p{color:#E8ECFF!important;-webkit-text-fill-color:#E8ECFF!important}
+.app .admin-dashboard .admin-tabs button.active{
+ background:#5146E5!important;border-color:#5146E5!important;color:#FFFFFF!important
+}
+.app .admin-dashboard .admin-grid small{color:#66748C!important;-webkit-text-fill-color:#66748C!important}
+.app .admin-dashboard .admin-grid strong{color:#172033!important;-webkit-text-fill-color:#172033!important}
+.app :is(.tasks-back-button,.tasks-screen-heading>button,.tasks-fullscreen-back,.section-back-link,.tasks-back-link){
+ color:#4338CA!important;background:#FFFFFF!important;border-color:#DCE3EF!important
+}
+.app .tasks-fullscreen-brand-mark{background:linear-gradient(145deg,#756BFF,#5146E5)!important;color:#FFFFFF!important}
+.app .tasks-provider-offerwall,.app .tasks-provider-clix,.app .tasks-provider-community{
+ background:#FFFFFF!important;border-color:#E0E6F1!important
+}
+.app .tasks-provider-offerwall .tasks-provider-arrow,
+.app .tasks-provider-clix .tasks-provider-arrow,
+.app .tasks-provider-community .tasks-provider-arrow{
+ background:#EEF0FF!important;color:#5146E5!important
+}
+.app .activity-filter.active{background:#EEF0FF!important;color:#4338CA!important;border-color:#D9DEFF!important}
+.app .history-positive{color:#0E91A8!important;-webkit-text-fill-color:#0E91A8!important}
+.app .checkin-reward-day strong{color:#5146E5!important;-webkit-text-fill-color:#5146E5!important}
+.app .achievement-status.unlocked{background:#EAF7FB!important;color:#087E9B!important;border-color:#CBEAF0!important}
+.app .invite-link-panel>div{background:#EEF0FF!important;color:#312E81!important;border-color:#D9DEFF!important}
+.app .invite-link-panel .invite-copy-button{background:#EEF0FF!important;color:#4338CA!important}
+.app .invite-link-panel .invite-share-button{background:linear-gradient(135deg,#5146E5,#312E81)!important;color:#FFFFFF!important}
+.app .invite-total-card{background:linear-gradient(135deg,#5146E5,#312E81)!important}
+.app .admin-dashboard .activity b{color:#5146E5!important;-webkit-text-fill-color:#5146E5!important}
+.app .admin-dashboard .notice{background:#EEF0FF!important;border-color:#D9DEFF!important}
+.app .admin-dashboard .notice p{color:#344054!important;-webkit-text-fill-color:#344054!important}
+.app .admin-dashboard .admin-tabs button[style*="201, 155, 50"],
+.app .admin-dashboard .admin-tabs button[style*="#a87905"],
+.app button[style*="201, 155, 50"],
+.app button[style*="#a87905"]{
+ background:#5146E5!important;border-color:#5146E5!important;color:#FFFFFF!important
+}
+.app :is(.tasks-provider-arrow,.earn-option-arrow,.home-lower-links b,.earn-balance-strip em,.tasks-community-meta strong,.tasks-community-card a,.notice button,.achievement-status.unlocked,.checkin-reward-day strong){
+ text-decoration-color:#54D9E8!important
+}
+.app .watch-gold-dust{display:none!important}
+.app :is(.profile-member-pill,.achievement-status,.profile-details-lock){
+ background:#EEF0FF!important;color:#4338CA!important;border-color:#D9DEFF!important
+}
+.app .profile-details-lock{background:#EAF7FB!important;color:#087E9B!important;border-color:#CBEAF0!important}
+.app :is(.withdraw-balance-card,.editorial-balance-card){
+ background:linear-gradient(135deg,#5146E5,#312E81 70%,#123F59)!important;border-color:#5146E5!important
+}
+.app :is(.withdraw-balance-card,.editorial-balance-card) em{color:#A9F3F7!important}
+.app :is(.withdraw-balance-card,.editorial-balance-card) :is(small,p,span){color:#E8ECFF!important}
