@@ -1908,3 +1908,153 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
 @media(prefers-reduced-motion:reduce){
  .app main .section.editorial-home *, .app footer *{transition:none!important;animation:none!important}
 }
+
+/* EARN HUB SIGNATURE DESIGN */
+.app main .section.earn-hub{
+  gap:20px!important;padding-top:20px!important;
+  padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+}
+.app main .section.earn-hub>.page-heading{
+  position:relative!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;gap:9px!important;
+  padding:25px 22px!important;margin:0!important;min-height:170px!important;
+  border:1px solid #E2E5F5!important;border-radius:25px!important;
+  background:radial-gradient(circle at 100% 0%,rgba(117,107,255,.15),transparent 43%),linear-gradient(145deg,#FFFFFF 0%,#F6F7FF 100%)!important;
+  box-shadow:0 12px 28px rgba(30,35,90,.055)!important;
+}
+.app main .section.earn-hub>.page-heading:after{
+  content:"";position:absolute;right:-38px;bottom:-82px;width:190px;height:190px;
+  border-radius:50%;border:1px solid rgba(81,70,229,.10);
+  box-shadow:0 0 0 20px rgba(81,70,229,.025),0 0 0 42px rgba(81,70,229,.02);
+  pointer-events:none;
+}
+.app main .section.earn-hub>.page-heading .watch-kicker{
+  width:max-content;padding:7px 10px!important;border-radius:9px!important;
+  background:#EEF0FF!important;border:1px solid #D9DEFF!important;
+  color:#4338CA!important;font-size:10px!important;letter-spacing:.19em!important;font-weight:850!important;
+}
+.app main .section.earn-hub>.page-heading h2{
+  max-width:320px;margin:4px 0 0!important;color:#111827!important;
+  font-size:clamp(27px,7vw,34px)!important;line-height:1.12!important;
+  letter-spacing:-.045em!important;font-weight:820!important;
+}
+.app main .section.earn-hub>.page-heading p{
+  max-width:290px;margin:0!important;color:#667085!important;
+  font-size:13px!important;line-height:1.55!important;
+}
+.app main .section.earn-hub>.earn-balance-strip{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  margin:0!important;padding:17px 19px!important;min-height:76px!important;
+  border:1px solid #E1E5F0!important;border-radius:19px!important;
+  background:#FFFFFF!important;box-shadow:0 7px 18px rgba(16,24,40,.045)!important;
+}
+.app main .section.earn-hub>.earn-balance-strip>span{
+  color:#667085!important;font-size:10px!important;letter-spacing:.14em!important;
+  line-height:1.4!important;font-weight:800!important;
+}
+.app main .section.earn-hub>.earn-balance-strip>strong{
+  color:#312E81!important;font-size:22px!important;line-height:1!important;
+  letter-spacing:-.035em!important;font-weight:850!important;white-space:nowrap!important;
+}
+.app main .section.earn-hub>.earn-balance-strip>strong em{
+  color:#5146E5!important;font-size:10px!important;font-style:normal!important;
+  letter-spacing:.12em!important;font-weight:850!important;
+}
+.app main .section.earn-hub>.earn-options-grid{
+  display:grid!important;grid-template-columns:1fr!important;gap:11px!important;
+  margin:0!important;
+}
+.app main .section.earn-hub .earn-option{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:52px minmax(0,1fr) 28px!important;
+  align-items:center!important;column-gap:14px!important;
+  width:100%!important;min-height:91px!important;padding:15px 16px!important;
+  border:1px solid #E2E7F0!important;border-radius:20px!important;
+  background:#FFFFFF!important;box-shadow:0 7px 20px rgba(16,24,40,.045)!important;
+  text-align:left!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+.app main .section.earn-hub .earn-option:active{transform:scale(.99)!important}
+.app main .section.earn-hub .earn-option-icon{
+  grid-column:1!important;grid-row:1!important;
+  display:grid!important;place-items:center!important;
+  width:52px!important;height:52px!important;min-width:52px!important;
+  border-radius:17px!important;background:linear-gradient(145deg,#F0EFFF,#E8F8FC)!important;
+  border:1px solid #E0E5FF!important;color:#5146E5!important;
+}
+.app main .section.earn-hub .earn-option-icon svg{
+  width:24px!important;height:24px!important;stroke:currentColor!important;color:inherit!important;
+}
+.app main .section.earn-hub .earn-option-copy{
+  grid-column:2!important;grid-row:1!important;display:flex!important;
+  flex-direction:column!important;gap:5px!important;min-width:0!important;
+}
+.app main .section.earn-hub .earn-option-copy strong{
+  display:block!important;color:#172033!important;font-size:15px!important;
+  line-height:1.2!important;font-weight:800!important;letter-spacing:-.02em!important;
+}
+.app main .section.earn-hub .earn-option-copy small{
+  display:block!important;color:#667085!important;font-size:11px!important;
+  line-height:1.45!important;font-weight:550!important;
+}
+.app main .section.earn-hub .earn-option-arrow{
+  grid-column:3!important;grid-row:1!important;display:grid!important;place-items:center!important;
+  width:28px!important;height:28px!important;border-radius:10px!important;
+  background:#F3F4FF!important;color:#5146E5!important;font-size:20px!important;font-weight:700!important;
+}
+.app main .section.earn-hub .earn-option-featured{
+  border:1px solid #4B43D6!important;
+  background:linear-gradient(112deg,#5146E5 0%,#4338CA 58%,#312E81 100%)!important;
+  box-shadow:0 12px 25px rgba(67,56,202,.20)!important;
+}
+.app main .section.earn-hub .earn-option-featured:before{
+  content:"";position:absolute;z-index:-1;right:-42px;top:-70px;width:170px;height:170px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025);
+}
+.app main .section.earn-hub .earn-option-featured .earn-option-icon{
+  background:#FFFFFF!important;border:1px solid rgba(255,255,255,.75)!important;
+  color:#4338CA!important;box-shadow:0 5px 13px rgba(22,18,95,.16)!important;
+}
+.app main .section.earn-hub .earn-option-featured .earn-option-icon svg{
+  stroke:#4338CA!important;color:#4338CA!important;
+}
+.app main .section.earn-hub .earn-option-featured .earn-option-copy strong{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+.app main .section.earn-hub .earn-option-featured .earn-option-copy small{
+  color:#E5E7FF!important;-webkit-text-fill-color:#E5E7FF!important;
+}
+.app main .section.earn-hub .earn-option-featured .earn-option-arrow{
+  color:#FFFFFF!important;background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+}
+.app main .section.earn-hub .earn-note{
+  display:flex!important;align-items:flex-start!important;gap:11px!important;
+  margin:0!important;padding:15px 16px!important;border:1px solid #D9EAF1!important;
+  border-radius:16px!important;background:linear-gradient(110deg,#EFFBFD,#F4F5FF)!important;
+  color:#155E75!important;
+}
+.app main .section.earn-hub .earn-note>svg{flex:0 0 auto;margin-top:1px!important;color:#087E9B!important}
+.app main .section.earn-hub .earn-note p{
+  margin:0!important;color:#31566A!important;font-size:11px!important;
+  line-height:1.55!important;font-weight:550!important;
+}
+@media(min-width:560px){
+ .app main .section.earn-hub>.earn-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+ .app main .section.earn-hub .earn-option{min-height:118px!important;grid-template-columns:46px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:11px!important;padding:16px!important}
+ .app main .section.earn-hub .earn-option-icon{grid-row:1 / span 2!important;width:46px!important;height:46px!important;min-width:46px!important}
+ .app main .section.earn-hub .earn-option-copy{grid-column:2!important;grid-row:1 / span 2!important}
+ .app main .section.earn-hub .earn-option-arrow{position:absolute!important;right:12px!important;top:12px!important}
+}
+@media(max-width:390px){
+ .app main .section.earn-hub{gap:16px!important;padding-top:17px!important}
+ .app main .section.earn-hub>.page-heading{padding:21px 18px!important;min-height:158px!important;border-radius:22px!important}
+ .app main .section.earn-hub .earn-option{min-height:84px!important;grid-template-columns:46px minmax(0,1fr) 25px!important;column-gap:11px!important;padding:12px!important;border-radius:18px!important}
+ .app main .section.earn-hub .earn-option-icon{width:46px!important;height:46px!important;min-width:46px!important;border-radius:15px!important}
+ .app main .section.earn-hub .earn-option-copy strong{font-size:14px!important}
+ .app main .section.earn-hub .earn-option-copy small{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .app main .section.earn-hub .earn-option{transition:none!important}
+}
