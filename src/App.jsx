@@ -1292,21 +1292,6 @@ function App() {
             </div>
           </div>
 
-          <section className="wallet-activity-chart" aria-label="Balance activity chart">
-            <div className="wallet-chart-heading"><div><span>YOUR WALLET</span><h3>Balance activity</h3><p>Your rewards journey, at a glance.</p></div><span className="wallet-chart-icon"><PocketIcon name="activity" size={19}/></span></div>
-            <div className="wallet-chart-visual">
-              <svg viewBox="0 0 320 112" preserveAspectRatio="none" role="img" aria-label="Activity chart will appear when transactions are recorded">
-                <defs><linearGradient id="walletChartStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#5146E5"/><stop offset="100%" stopColor="#22C5D9"/></linearGradient><linearGradient id="walletChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#5146E5" stopOpacity=".15"/><stop offset="100%" stopColor="#5146E5" stopOpacity="0"/></linearGradient></defs>
-                {[18,46,74,102].map(y=><line key={y} x1="0" y1={y} x2="320" y2={y} className="wallet-chart-gridline"/>)} 
-                <path d="M0 90 C38 90 43 90 70 90 S112 90 140 90 S190 90 220 90 S275 90 320 90 L320 112 L0 112Z" fill="url(#walletChartFill)"/>
-                <path d="M0 90 C38 90 43 90 70 90 S112 90 140 90 S190 90 220 90 S275 90 320 90" fill="none" stroke="url(#walletChartStroke)" strokeWidth="2.5" strokeDasharray="4 6" strokeLinecap="round"/>
-                <circle cx="320" cy="90" r="4" fill="#22C5D9"/>
-              </svg>
-              <div className="wallet-chart-empty"><span><PocketIcon name="chart" size={17}/></span><strong>Your growth graph starts here</strong><small>Verified rewards and transactions will build your chart.</small></div>
-            </div>
-            <div className="wallet-chart-legend"><span><i/> Balance history</span><small>Updates with recorded activity</small></div>
-          </section>
-
           <div className="withdraw-info-strip">
             <PocketIcon name="shield" size={19}/>
             <p>Requests are reviewed manually. Processing usually takes 24–72 hours.</p>
