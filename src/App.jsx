@@ -1041,6 +1041,11 @@ function App() {
               <span className="earn-option-copy"><strong>Task Centre</strong><small>Community and partner offers</small></span>
               <span className="earn-option-arrow">→</span>
             </button>
+            <button className="earn-option" onClick={() => setTab("Invite")}>
+              <span className="earn-option-icon"><PocketIcon name="users" size={23}/></span>
+              <span className="earn-option-copy"><strong>Invite Friends</strong><small>Share your referral link and earn rewards</small></span>
+              <span className="earn-option-arrow">→</span>
+            </button>
           </div>
           <div className="earn-note"><PocketIcon name="shield" size={18}/><p>Rewards are added after the relevant provider or Pocketly confirms completion.</p></div>
         </section>
