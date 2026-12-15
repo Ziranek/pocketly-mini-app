@@ -2618,3 +2618,50 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
 .app main .section .achievement-badge-card.is-unlocked:after{content:"";position:absolute;top:0;left:13px;right:13px;height:2px;border-radius:5px;background:linear-gradient(90deg,#8B72FF,#54D9E8)}
 @media(max-width:390px){.app main .section .achievement-section{padding:14px!important}.app main .section .achievement-grid{gap:8px}.app main .section .achievement-badge-card{padding:10px!important}.app main .section .achievement-badge-copy strong{font-size:11px}}
 @media(max-width:340px){.app main .section .achievement-grid{grid-template-columns:1fr}}
+
+
+/* Task Centre — premium mission hub */
+.app main .section.tasks-hub{gap:0}
+.app main .section.tasks-hub>.section-back-link{margin-bottom:12px}
+.app main .section.tasks-hub .tasks-heading{display:block;position:relative;overflow:hidden;padding:22px!important;margin:0 0 13px!important;background:radial-gradient(circle at 92% 8%,rgba(84,217,232,.18),transparent 34%),linear-gradient(135deg,#292052 0%,#1B2547 58%,#122F42 100%)!important;border:1px solid rgba(139,114,255,.32)!important;border-radius:22px!important}
+.app main .section.tasks-hub .tasks-heading:after{content:"";position:absolute;width:125px;height:125px;right:-35px;bottom:-54px;border:1px solid rgba(124,226,244,.2);border-radius:50%;box-shadow:0 0 0 15px rgba(124,226,244,.035),0 0 0 31px rgba(139,114,255,.035);pointer-events:none}
+.app main .section.tasks-hub .tasks-heading .watch-kicker{color:#85EAF4!important;font-size:9px!important;letter-spacing:2px!important}
+.app main .section.tasks-hub .tasks-heading h2{margin:9px 0 7px!important;color:#fff!important;font-size:25px!important;line-height:1.12!important;letter-spacing:-.7px!important;font-weight:900!important;max-width:290px}
+.app main .section.tasks-hub .tasks-heading p{margin:0!important;max-width:285px;color:#C2CBE0!important;font-size:12px!important;line-height:1.55!important;opacity:1!important}
+.app main .section.tasks-hub .tasks-balance-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px;padding:13px 15px;border:1px solid rgba(139,114,255,.2);border-radius:15px;background:linear-gradient(110deg,#202B46,#172238);box-shadow:0 7px 18px rgba(0,0,0,.12)}
+.app main .section.tasks-hub .tasks-balance-strip>span{color:#AAB8D3!important;font-size:9px;font-weight:900;letter-spacing:1.25px}
+.app main .section.tasks-hub .tasks-balance-strip strong{color:#F5F7FF!important;font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.app main .section.tasks-hub .tasks-balance-strip em{color:#80E8F2!important;font-size:10px;font-style:normal;letter-spacing:1px}
+.app main .section.tasks-hub .tasks-provider-list{display:grid;grid-template-columns:1fr;gap:12px}
+.app main .section.tasks-hub .tasks-provider-card{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-width:0;padding:16px!important;text-align:left;border:1px solid rgba(151,169,211,.17)!important;border-radius:18px!important;background:linear-gradient(145deg,#202B46,#151E32)!important;box-shadow:0 9px 22px rgba(0,0,0,.16)!important;transition:transform .18s ease,border-color .18s ease}
+.app main .section.tasks-hub .tasks-provider-card:active{transform:scale(.985)}
+.app main .section.tasks-hub .tasks-provider-icon{width:52px;height:52px;display:grid;place-items:center;flex:0 0 52px;border-radius:16px!important;background:linear-gradient(145deg,rgba(139,114,255,.24),rgba(84,217,232,.11))!important;color:#B9B0FF!important;border:1px solid rgba(139,114,255,.27)!important}
+.app main .section.tasks-hub .tasks-provider-community .tasks-provider-icon{color:#7DEBF3!important;background:linear-gradient(145deg,rgba(84,217,232,.19),rgba(139,114,255,.12))!important}
+.app main .section.tasks-hub .tasks-provider-offerwall .tasks-provider-icon{color:#B6A8FF!important}
+.app main .section.tasks-hub .tasks-provider-clix .tasks-provider-icon{color:#9CCBFF!important}
+.app main .section.tasks-hub .tasks-provider-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.app main .section.tasks-hub .tasks-provider-copy small{color:#7FE5F0!important;font-size:8px!important;font-weight:900;letter-spacing:1.35px}
+.app main .section.tasks-hub .tasks-provider-copy strong{color:#F4F6FF!important;font-size:14px!important;font-weight:850;line-height:1.25}
+.app main .section.tasks-hub .tasks-provider-copy>span{color:#AAB6CE!important;font-size:10px!important;line-height:1.45}
+.app main .section.tasks-hub .tasks-provider-arrow{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:10px;background:rgba(139,114,255,.13);color:#C7C0FF!important;font-size:18px;font-weight:800}
+.app main .section.tasks-hub .tasks-back-button{width:100%;min-height:43px;margin:0 0 13px;border:1px solid rgba(151,169,211,.2)!important;border-radius:12px;background:#1B2740!important;color:#DDE5FA!important;font-weight:800}
+.app main .section.tasks-hub .tasks-community-screen{display:grid;gap:12px}
+.app main .section.tasks-hub .tasks-screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0 3px}
+.app main .section.tasks-hub .tasks-screen-heading h3{margin:4px 0 0;color:#F5F7FF!important;font-size:19px;font-weight:900}
+.app main .section.tasks-hub .tasks-screen-heading button{min-height:36px;padding:7px 12px;border:1px solid rgba(139,114,255,.3);border-radius:11px;background:#242D4B;color:#DCD8FF;font-size:11px;font-weight:800}
+.app main .section.tasks-hub .tasks-community-card{padding:16px!important;background:linear-gradient(150deg,#202B46,#151E32)!important;border:1px solid rgba(151,169,211,.17)!important;border-radius:18px!important}
+.app main .section.tasks-hub .tasks-community-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.app main .section.tasks-hub .tasks-community-meta strong{color:#78E8F2!important;font-size:12px;font-weight:900}
+.app main .section.tasks-hub .tasks-community-card h3{margin:0 0 6px;color:#F5F7FF!important;font-size:16px;font-weight:850}
+.app main .section.tasks-hub .tasks-community-card>p{margin:0 0 11px;color:#AEBAD1!important;font-size:12px;line-height:1.55}
+.app main .section.tasks-hub .tasks-community-card>a{display:inline-block;margin:0 0 9px;color:#8CEAF4!important;font-size:11px;font-weight:800;text-decoration:none}
+.app main .section.tasks-hub .tasks-community-card label{display:block;margin:13px 0 6px!important;color:#C8D2E8!important;font-size:11px!important;font-weight:800!important}
+.app main .section.tasks-hub .tasks-community-card textarea,.app main .section.tasks-hub .tasks-community-card input[type=file]{color:#EAF0FF!important;background:#10192B!important;border:1px solid rgba(160,177,216,.22)!important;border-radius:12px!important}
+.app main .section.tasks-hub .tasks-community-card .action-button{width:100%;margin-top:12px}
+.app main .section.tasks-hub .tasks-community-card .notice{margin-top:10px}
+.app main .section.tasks-hub .tasks-file-name{display:block;margin-top:6px;color:#8CEAF4!important;font-size:10px}
+.app main .section.tasks-hub .tasks-fullscreen-wall{display:flex;flex-direction:column;gap:8px;min-height:70vh}
+.app main .section.tasks-hub .tasks-fullscreen-back{align-self:flex-start;position:relative;z-index:2;min-height:38px;padding:8px 13px;border:1px solid rgba(151,169,211,.2);border-radius:11px;background:#1B2740;color:#E7ECFA;font-weight:800}
+.app main .section.tasks-hub .tasks-fullscreen-frame{width:100%;flex:1;min-height:72vh;border:0;border-radius:13px;background:#fff}
+.app main .section.tasks-hub .tasks-fullscreen-loading{display:grid;place-items:center;gap:12px;min-height:55vh;padding:22px;text-align:center;border:1px solid rgba(151,169,211,.18);border-radius:17px;background:#172238;color:#EAF0FF}
+@media(max-width:390px){.app main .section.tasks-hub .tasks-heading{padding:18px!important}.app main .section.tasks-hub .tasks-heading h2{font-size:22px!important}.app main .section.tasks-hub .tasks-provider-card{padding:13px!important;gap:10px}.app main .section.tasks-hub .tasks-provider-icon{width:46px;height:46px;flex-basis:46px}.app main .section.tasks-hub .tasks-provider-copy strong{font-size:13px!important}}
