@@ -2585,3 +2585,36 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
  .app main .section.invite-page .invite-stats-grid>.balance{padding:13px!important}
  .app main .section.invite-page .invite-stats-grid h1{font-size:26px!important}
 }
+
+
+/* Achievement Vault — rarity-led collectible badge system */
+.app main .section .achievement-section{padding:19px!important;overflow:hidden;background:linear-gradient(155deg,#151E35,#10182A)!important;border:1px solid rgba(139,114,255,.24)!important}
+.app main .section .achievement-heading>div>span{display:block;color:#8F9DFF!important;font-size:9px!important;font-weight:900!important;letter-spacing:2px!important}
+.app main .section .achievement-heading h3{font-size:22px!important;line-height:1.15!important;letter-spacing:-.6px!important;color:#F5F7FF!important}
+.app main .section .achievement-heading p{color:#AAB6D0!important;font-size:12px!important;line-height:1.5!important;max-width:260px}
+.app main .section .achievement-vault-note{display:flex;align-items:center;gap:11px;margin:15px 0;padding:12px;border:1px solid rgba(84,217,232,.18);border-radius:13px;background:rgba(84,217,232,.06)}
+.app main .section .achievement-vault-note>span{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:rgba(84,217,232,.13);color:#70EAF5;font-size:19px}
+.app main .section .achievement-vault-note strong{display:block;color:#C9F9FF!important;font-size:9px;letter-spacing:1.5px}
+.app main .section .achievement-vault-note small{display:block;margin-top:3px;color:#9EABC4!important;font-size:10px;line-height:1.45}
+.app main .section .achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.app main .section .achievement-badge-card{position:relative;display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:9px;padding:13px!important;overflow:hidden;background:linear-gradient(150deg,#202B46,#151E32)!important;border:1px solid rgba(151,169,211,.16)!important;border-radius:16px!important;box-shadow:0 8px 18px rgba(0,0,0,.18)!important}
+.app main .section .achievement-badge-topline{display:flex;width:100%;align-items:center;justify-content:space-between;gap:4px}
+.app main .section .achievement-rarity{font-size:8px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#AAB7D4}
+.app main .section .achievement-status{font-size:8px;font-weight:900;letter-spacing:.8px;color:#8995AE}
+.app main .section .achievement-status.unlocked{color:#77E8F1!important}
+.app main .section .achievement-badge-icon{width:49px;height:49px;border-radius:15px!important;background:linear-gradient(145deg,rgba(139,114,255,.2),rgba(84,217,232,.1))!important;color:#B8B0FF!important;border:1px solid rgba(139,114,255,.3)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 7px 16px rgba(0,0,0,.18)}
+.app main .section .achievement-badge-copy strong{display:block;color:#F3F5FF!important;font-size:12px;line-height:1.25}
+.app main .section .achievement-badge-copy small{display:block;margin-top:4px;color:#A4B0C8!important;font-size:10px;line-height:1.4;min-height:28px}
+.app main .section .achievement-progress{width:100%;height:5px;border-radius:20px;background:#0B1221!important;overflow:hidden}
+.app main .section .achievement-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8B72FF,#54D9E8)!important;box-shadow:0 0 10px rgba(84,217,232,.3)}
+.app main .section .achievement-progress-label{color:#8795B2!important;font-size:9px!important;font-weight:700}
+.app main .section .achievement-badge-card.rarity-epic .achievement-rarity{color:#B5A2FF!important}
+.app main .section .achievement-badge-card.rarity-epic .achievement-badge-icon{color:#C4B5FF!important;border-color:rgba(174,143,255,.35)!important;background:linear-gradient(145deg,rgba(139,114,255,.28),rgba(84,217,232,.08))!important}
+.app main .section .achievement-badge-card.rarity-legendary .achievement-rarity{color:#73E8F3!important}
+.app main .section .achievement-badge-card.rarity-legendary .achievement-badge-icon{color:#76EDF4!important;border-color:rgba(84,217,232,.4)!important;background:linear-gradient(145deg,rgba(84,217,232,.2),rgba(139,114,255,.14))!important}
+.app main .section .achievement-badge-card.rarity-mythic .achievement-rarity{color:#FF9CCB!important}
+.app main .section .achievement-badge-card.rarity-mythic .achievement-badge-icon{color:#FFB0D7!important;border-color:rgba(255,120,190,.35)!important;background:linear-gradient(145deg,rgba(255,120,190,.18),rgba(139,114,255,.16))!important}
+.app main .section .achievement-badge-card.is-unlocked{border-color:rgba(84,217,232,.42)!important;box-shadow:0 0 0 1px rgba(84,217,232,.08),0 9px 22px rgba(0,0,0,.2)!important}
+.app main .section .achievement-badge-card.is-unlocked:after{content:"";position:absolute;top:0;left:13px;right:13px;height:2px;border-radius:5px;background:linear-gradient(90deg,#8B72FF,#54D9E8)}
+@media(max-width:390px){.app main .section .achievement-section{padding:14px!important}.app main .section .achievement-grid{gap:8px}.app main .section .achievement-badge-card{padding:10px!important}.app main .section .achievement-badge-copy strong{font-size:11px}}
+@media(max-width:340px){.app main .section .achievement-grid{grid-template-columns:1fr}}
