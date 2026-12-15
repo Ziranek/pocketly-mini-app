@@ -1551,47 +1551,74 @@ function App() {
     }
 
     return (
-      <>
-        <section className="welcome home-welcome">
-          <p>{telegramUser?.first_name ? `WELCOME BACK, ${telegramUser.first_name.toUpperCase()}` : "WELCOME TO POCKETLY"}</p>
-          <h1>Your rewards.<br/>Your possibilities.</h1>
-          <p>One simple place to earn, track and enjoy your rewards.</p>
-        </section>
-
-        <BalanceCard title="YOUR POINT BALANCE" />
-
-        <section className="home-quick-section">
-          <div className="home-section-heading"><div><span className="watch-kicker">GET STARTED</span><h3>Quick actions</h3></div><button onClick={() => setTab("Earn")}>See all <span>→</span></button></div>
-          <div className="home-quick-grid">
-            <button className="home-quick-card home-quick-primary" onClick={() => setTab("Watch")} disabled={adLoading}>
-              <span className="home-quick-icon"><PocketIcon name="play" size={21}/></span><strong>Watch Ads</strong><small>Earn points</small>
-            </button>
-            <button className="home-quick-card" onClick={() => { loadCheckin(); setTab("Check-in"); }}>
-              <span className="home-quick-icon"><PocketIcon name="gift" size={21}/></span><strong>Daily Check-in</strong><small>Claim your bonus</small>
-            </button>
-            <button className="home-quick-card" onClick={() => setTab("Tasks")}>
-              <span className="home-quick-icon"><PocketIcon name="globe" size={21}/></span><strong>Task Centre</strong><small>Explore offers</small>
-            </button>
-            <button className="home-quick-card" onClick={() => setTab("Invite")}>
-              <span className="home-quick-icon"><PocketIcon name="users" size={21}/></span><strong>Invite Friends</strong><small>Share Pocketly</small>
-            </button>
+      <section className="section editorial-home">
+        <div className="editorial-greeting">
+          <div>
+            <span className="editorial-eyebrow">YOUR REWARDS SPACE</span>
+            <h1>Hello{telegramUser?.first_name ? `, ${telegramUser.first_name}` : " there"}.</h1>
+            <p>A little progress, every day.</p>
           </div>
-        </section>
+          <button className="editorial-profile-button" onClick={() => setTab("Profile")} aria-label="Open profile">
+            {profilePhoto ? <img src={profilePhoto} alt="" /> : <PocketIcon name="user" size={21} />}
+          </button>
+        </div>
 
-        <section className="home-bonus-card">
-          <div><span className="watch-kicker">YOUR DAILY BONUS</span><h3>Build your check-in streak.</h3><p>Come back each day and unlock up to 50 PTS.</p></div>
-          <button className="action-button" onClick={() => { loadCheckin(); setTab("Check-in"); }}>View daily rewards <span>→</span></button>
-        </section>
+        <div className="editorial-balance-card">
+          <div className="editorial-balance-top"><span>AVAILABLE BALANCE</span><span className="editorial-card-mark">P</span></div>
+          <div className="editorial-balance-value">{points.toLocaleString()} <small>PTS</small></div>
+          <div className="editorial-balance-bottom">
+            <span>Keep building your balance</span>
+            <button onClick={() => setTab("Wallet")}>View wallet <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
 
-        <section className="home-lower-links">
-          <button onClick={() => setTab("Activity")}><span className="home-lower-icon"><PocketIcon name="mail" size={19}/></span><span><strong>Recent activity</strong><small>Review your earning history</small></span><b>→</b></button>
-          <button onClick={() => setTab("Wallet")}><span className="home-lower-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>Wallet & withdrawals</strong><small>Manage your payout details</small></span><b>→</b></button>
-        </section>
-      </>
+        <div className="editorial-home-actions">
+          <button className="editorial-primary-action" onClick={() => setTab("Earn")}><span><PocketIcon name="plus" size={18}/></span><strong>Start earning</strong><small>Explore opportunities</small></button>
+          <button className="editorial-secondary-action" onClick={() => setTab("Wallet")}><span><PocketIcon name="arrow-up-right" size={18}/></span><strong>Withdraw</strong><small>Cash out your points</small></button>
+        </div>
+
+        <div className="editorial-section-heading">
+          <div><span className="editorial-eyebrow">MAKE TODAY COUNT</span><h2>Your earning routine</h2></div>
+          <button onClick={() => setTab("Earn")}>See all <span>→</span></button>
+        </div>
+        <div className="editorial-routine-list">
+          <button onClick={() => setTab("Watch")} disabled={adLoading}>
+            <span className="editorial-routine-icon"><PocketIcon name="play" size={19}/></span>
+            <span><strong>Watch & earn</strong><small>Verified ads · 10 PTS each</small></span>
+            <span className="editorial-routine-arrow">↗</span>
+          </button>
+          <button onClick={() => { loadCheckin(); setTab("Check-in"); }}>
+            <span className="editorial-routine-icon"><PocketIcon name="gift" size={19}/></span>
+            <span><strong>Daily check-in</strong><small>Keep your streak going</small></span>
+            <span className="editorial-routine-arrow">↗</span>
+          </button>
+          <button onClick={() => setTab("Tasks")}>
+            <span className="editorial-routine-icon"><PocketIcon name="globe" size={19}/></span>
+            <span><strong>Explore tasks</strong><small>Community and partner offers</small></span>
+            <span className="editorial-routine-arrow">↗</span>
+          </button>
+          <button onClick={() => setTab("Invite")}>
+            <span className="editorial-routine-icon"><PocketIcon name="users" size={19}/></span>
+            <span><strong>Invite a friend</strong><small>Share Pocketly and earn together</small></span>
+            <span className="editorial-routine-arrow">↗</span>
+          </button>
+        </div>
+
+        <div className="editorial-daily-card">
+          <div className="editorial-daily-copy"><span className="editorial-eyebrow">YOUR DAILY AD GOAL</span><h3>{Math.max(20 - adsUsedToday, 0)} ads remaining</h3><p>{Math.min(adsUsedToday, 20)} of 20 verified ad opportunities completed today.</p></div>
+          <div className="editorial-goal-ring" style={{"--goal-progress": `${Math.min(adsUsedToday / 20, 1) * 100}%`}}><strong>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}<small>%</small></strong></div>
+          <button onClick={() => setTab("Watch")}>Continue watching <span>→</span></button>
+        </div>
+
+        <div className="editorial-home-footer">
+          <span>POCKETLY NOTE</span>
+          <p>Rewards are credited after the relevant provider confirms a completed activity.</p>
+        </div>
+      </section>
     );
   };
 
-  const navigation = isAdmin
+  const navigation  const navigation = isAdmin
     ? [ { name: "Admin", icon: "settings" } ]
     : [
         { name: "Home", icon: "home" },
