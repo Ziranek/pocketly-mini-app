@@ -1540,26 +1540,27 @@ function App() {
 
 
           <section className="achievement-section">
-            <div className="achievement-heading"><div><span>YOUR MILESTONES</span><h3>Achievements &amp; badges</h3><p>Earn badges as you make progress on Pocketly.</p></div><span className="achievement-trophy">🏆</span></div>
-            {achievementsLoading && !achievementStats ? <div className="achievement-loading">Loading your achievements…</div> : (
+            <div className="achievement-heading"><div><span>POCKETLY // ACHIEVEMENT VAULT</span><h3>Legends are earned.</h3><p>Seven rare milestones. No shortcuts. Every badge is backed by verified activity.</p></div><span className="achievement-trophy">🏆</span></div>
+            <div className="achievement-vault-note"><span>✦</span><div><strong>THE LONG GAME</strong><small>Progress is tracked from completed activity. Locked badges reveal exactly what it takes to claim them.</small></div></div>
+            {achievementsLoading && !achievementStats ? <div className="achievement-loading">Scanning your progress…</div> : (
               <div className="achievement-grid">
                 {[
-                  {id:"ad1",icon:"play",name:"First Watch",desc:"Complete your first rewarded ad",value:achievementStats?.ads||0,target:1},
-                  {id:"ad10",icon:"sparkles",name:"Ad Explorer",desc:"Complete 10 rewarded ads",value:achievementStats?.ads||0,target:10},
-                  {id:"ad50",icon:"trophy",name:"Ad Champion",desc:"Complete 50 rewarded ads",value:achievementStats?.ads||0,target:50},
-                  {id:"task",icon:"target",name:"Task Finisher",desc:"Get your first task approved",value:achievementStats?.tasks||0,target:1},
-                  {id:"streak",icon:"flame",name:"7-Day Streak",desc:"Reach a 7-day check-in streak",value:achievementStats?.bestStreak||0,target:7},
-                  {id:"invite",icon:"users",name:"Connector",desc:"Refer your first friend",value:achievementStats?.referrals||0,target:1},
-                  {id:"cashout",icon:"wallet",name:"First Cashout",desc:"Receive your first paid withdrawal",value:achievementStats?.withdrawals||0,target:1}
+                  {id:"ad25",icon:"play",name:"Signal Hunter",rarity:"Rare",desc:"Complete 25 credited ad views",value:achievementStats?.ads||0,target:25},
+                  {id:"ad100",icon:"zap",name:"Neon Vanguard",rarity:"Epic",desc:"Complete 100 credited ad views",value:achievementStats?.ads||0,target:100},
+                  {id:"ad500",icon:"crown",name:"Apex Overlord",rarity:"Mythic",desc:"Complete 500 credited ad views",value:achievementStats?.ads||0,target:500},
+                  {id:"task10",icon:"target",name:"Questbreaker",rarity:"Epic",desc:"Get 10 tasks approved",value:achievementStats?.tasks||0,target:10},
+                  {id:"streak14",icon:"flame",name:"Ember Eternal",rarity:"Epic",desc:"Reach a 14-day check-in streak",value:achievementStats?.bestStreak||0,target:14},
+                  {id:"invite5",icon:"users",name:"Rift Architect",rarity:"Legendary",desc:"Bring 5 people into Pocketly",value:achievementStats?.referrals||0,target:5},
+                  {id:"cashout3",icon:"wallet",name:"Vault Sovereign",rarity:"Legendary",desc:"Receive 3 successful paid withdrawals",value:achievementStats?.withdrawals||0,target:3}
                 ].map(item => {
                   const unlocked = item.value >= item.target;
                   const progress = Math.min(100, item.value / item.target * 100);
-                  return <div className={`achievement-badge-card${unlocked ? " is-unlocked" : ""}`} key={item.id}>
+                  return <div className={`achievement-badge-card rarity-${item.rarity.toLowerCase()}${unlocked ? " is-unlocked" : ""}`} key={item.id}>
+                    <div className="achievement-badge-topline"><span className="achievement-rarity">{item.rarity}</span><span className={`achievement-status${unlocked ? " unlocked" : ""}`}>{unlocked ? "CLAIMED" : "SEALED"}</span></div>
                     <div className="achievement-badge-icon"><PocketIcon name={item.icon} size={25}/></div>
                     <div className="achievement-badge-copy"><strong>{item.name}</strong><small>{item.desc}</small></div>
-                    <span className={`achievement-status${unlocked ? " unlocked" : ""}`}>{unlocked ? "UNLOCKED" : "LOCKED"}</span>
                     <div className="achievement-progress"><span style={{width: `${progress}%`}} /></div>
-                    <small className="achievement-progress-label">{Math.min(item.value,item.target)} / {item.target} completed</small>
+                    <small className="achievement-progress-label">{Math.min(item.value,item.target).toLocaleString()} / {item.target.toLocaleString()} verified</small>
                   </div>;
                 })}
               </div>
