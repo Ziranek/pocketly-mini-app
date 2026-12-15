@@ -951,3 +951,79 @@ html,body,#root,.app{background:var(--pk-bg)!important;color:var(--pk-ink)!impor
  .app .watch-page .watch-play-button{min-height:176px!important}
 }
 @media(prefers-reduced-motion:reduce){.app .watch-page .watch-play-button:not(:disabled){animation:none!important}}
+
+
+/* WATCH PAGE OVERRIDE — higher specificity than legacy global section rules */
+.app main .section.watch-page{background:transparent!important;color:#172033!important}
+.app main .section.watch-page .watch-progress-card{
+ background:linear-gradient(145deg,#FFFFFF,#F8FAFF)!important;border:1px solid #E0E6F1!important;
+ box-shadow:0 8px 22px rgba(35,45,91,.055)!important
+}
+.app main .section.watch-page .watch-progress-heading>div strong{color:#172033!important;-webkit-text-fill-color:#172033!important}
+.app main .section.watch-page .watch-progress-heading>div small{color:#66748C!important;-webkit-text-fill-color:#66748C!important}
+.app main .section.watch-page .watch-progress-meta span:first-child{color:#526078!important;-webkit-text-fill-color:#526078!important}
+.app main .section.watch-page .watch-progress-meta span:last-child{color:#4036B8!important;-webkit-text-fill-color:#4036B8!important;background:#EEF0FF!important;border:1px solid #D9DEFF!important}
+.app main .section.watch-page .watch-progress-remaining{
+ background:linear-gradient(135deg,#5146E5,#3932A6)!important;border:1px solid #5146E5!important;
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important
+}
+.app main .section.watch-page .watch-progress-remaining span{color:#E6E9FF!important;-webkit-text-fill-color:#E6E9FF!important}
+.app main .section.watch-page .watch-progress-track{background:#E7EAF3!important;border:0!important}
+.app main .section.watch-page .watch-progress-fill{background:linear-gradient(90deg,#5146E5,#13A2B7)!important}
+.app main .section.watch-page .watch-action-card{
+ background:radial-gradient(ellipse at 50% 0%,rgba(123,117,255,.22),transparent 54%),linear-gradient(145deg,#171D3A 0%,#24265D 55%,#123F59 100%)!important;
+ border:1px solid rgba(112,133,255,.38)!important;box-shadow:0 16px 32px rgba(37,39,103,.18),inset 0 1px 0 rgba(255,255,255,.12)!important
+}
+.app main .section.watch-page .watch-play-button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:12px!important;width:min(100%,310px)!important;min-height:0!important;aspect-ratio:1/1!important;
+ padding:25px!important;border-radius:50%!important;
+ background:radial-gradient(circle at 34% 24%,#8D83FF 0%,#6255EC 42%,#3730A3 100%)!important;
+ border:7px solid rgba(255,255,255,.20)!important;
+ outline:1px solid rgba(117,230,242,.55)!important;outline-offset:6px!important;
+ box-shadow:0 16px 34px rgba(8,12,42,.4),0 0 0 14px rgba(83,76,218,.12),inset 0 2px 2px rgba(255,255,255,.35),inset 0 -12px 22px rgba(22,18,89,.25)!important;
+ animation:wa-tv-glow 3s ease-in-out infinite!important
+}
+.app main .section.watch-page .watch-play-button::before{
+ content:""!important;position:absolute!important;inset:0!important;border-radius:50%!important;
+ background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 42%,rgba(87,224,235,.12))!important
+}
+.app main .section.watch-page .watch-play-icon{
+ width:68px!important;height:68px!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#FFFFFF,#DDFBFF)!important;color:#5146E5!important;
+ border:1px solid #FFFFFF!important;box-shadow:0 8px 20px rgba(7,12,48,.32)!important
+}
+.app main .section.watch-page .watch-play-icon svg{stroke:#5146E5!important;fill:none!important}
+.app main .section.watch-page .watch-play-button strong{
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;font-size:20px!important;
+ font-weight:900!important;text-shadow:0 2px 8px rgba(18,15,65,.25)!important
+}
+.app main .section.watch-page .watch-play-button small{
+ color:#F0F4FF!important;-webkit-text-fill-color:#F0F4FF!important;font-size:11px!important;
+ font-weight:700!important;text-align:center!important
+}
+.app main .section.watch-page .watch-disclaimer{color:#D9E9FF!important;-webkit-text-fill-color:#D9E9FF!important}
+.app main .section.watch-page .watch-disclaimer svg{color:#78E5EB!important}
+.app main .section.watch-page .watch-how{background:#FFFFFF!important;border:1px solid #E0E6F1!important}
+.app main .section.watch-page .watch-how h3{color:#172033!important}
+.app main .section.watch-page .watch-step strong{color:#202942!important}
+.app main .section.watch-page .watch-step small{color:#66748C!important}
+.app main .section.watch-page .watch-balance-row{background:#FFFFFF!important;border:1px solid #E0E6F1!important}
+.app main .section.watch-page .watch-balance-row :is(small,strong){color:#172033!important}
+.app main .section.watch-page .watch-balance-row button{background:#EEF0FF!important;color:#4338CA!important;border-color:#D9DEFF!important}
+.app main .section.watch-page .watch-intro :is(h2,p){max-width:100%!important}
+.app main .section.watch-page .watch-intro h2{color:#172033!important;-webkit-text-fill-color:#172033!important}
+.app main .section.watch-page .watch-intro>p{color:#526078!important;-webkit-text-fill-color:#526078!important}
+.app main .section.watch-page .watch-intro .watch-kicker{color:#4036B8!important;background:#EEF0FF!important;border-color:#D9DEFF!important}
+.app main .section.watch-page .watch-intro-mark{color:#5146E5!important}
+.app main .section.watch-page .watch-stats>div{background:#FFFFFF!important;border:1px solid #E0E6F1!important}
+.app main .section.watch-page .watch-stats small{color:#65718A!important}
+.app main .section.watch-page .watch-stats strong{color:#242052!important}
+.app main .section.watch-page .watch-stats em{color:#0D8FA5!important}
+.app main .section.watch-page .section-back-link{background:#FFFFFF!important;color:#4338CA!important;border-color:#E0E6F1!important}
+.app main .section.watch-page .watch-play-button:not(:disabled){animation:wa-tv-glow 3s ease-in-out infinite!important}
+@media(max-width:390px){
+ .app main .section.watch-page .watch-play-button{width:min(100%,286px)!important}
+ .app main .section.watch-page .watch-play-icon{width:62px!important;height:62px!important}
+ .app main .section.watch-page .watch-play-button strong{font-size:18px!important}
+}
