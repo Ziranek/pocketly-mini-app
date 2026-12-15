@@ -2665,3 +2665,91 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
 .app main .section.tasks-hub .tasks-fullscreen-frame{width:100%;flex:1;min-height:72vh;border:0;border-radius:13px;background:#fff}
 .app main .section.tasks-hub .tasks-fullscreen-loading{display:grid;place-items:center;gap:12px;min-height:55vh;padding:22px;text-align:center;border:1px solid rgba(151,169,211,.18);border-radius:17px;background:#172238;color:#EAF0FF}
 @media(max-width:390px){.app main .section.tasks-hub .tasks-heading{padding:18px!important}.app main .section.tasks-hub .tasks-heading h2{font-size:22px!important}.app main .section.tasks-hub .tasks-provider-card{padding:13px!important;gap:10px}.app main .section.tasks-hub .tasks-provider-icon{width:46px;height:46px;flex-basis:46px}.app main .section.tasks-hub .tasks-provider-copy strong{font-size:13px!important}}
+
+
+/* Task Centre mobile contrast repair — scoped, high-specificity final layer */
+.app main .section.tasks-hub .tasks-balance-strip{
+  background:linear-gradient(115deg,#202B46 0%,#172238 100%)!important;
+  border:1px solid #344466!important;color:#F5F7FF!important;
+  box-shadow:0 8px 20px rgba(16,24,48,.12)!important;
+}
+.app main .section.tasks-hub .tasks-balance-strip>span{
+  color:#C0CAE0!important;-webkit-text-fill-color:#C0CAE0!important;
+}
+.app main .section.tasks-hub .tasks-balance-strip strong{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+.app main .section.tasks-hub .tasks-balance-strip em{
+  color:#78E8F2!important;-webkit-text-fill-color:#78E8F2!important;
+}
+.app main .section.tasks-hub .tasks-back-button{
+  background:#202B46!important;border:1px solid #465577!important;
+  color:#F4F6FF!important;-webkit-text-fill-color:#F4F6FF!important;
+  text-shadow:none!important;box-shadow:0 6px 16px rgba(16,24,48,.12)!important;
+}
+.app main .section.tasks-hub .tasks-community-screen{
+  display:grid!important;gap:13px!important;padding:16px!important;
+  background:#FFFFFF!important;border:1px solid #E1E6F0!important;
+  border-radius:22px!important;box-shadow:0 8px 24px rgba(25,35,80,.055)!important;
+}
+.app main .section.tasks-hub .tasks-screen-heading h3{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+  font-size:19px!important;font-weight:900!important;
+}
+.app main .section.tasks-hub .tasks-screen-heading .watch-kicker{
+  color:#4338CA!important;-webkit-text-fill-color:#4338CA!important;
+  background:#EEF0FF!important;border:1px solid #D9DEFF!important;
+}
+.app main .section.tasks-hub .tasks-screen-heading button{
+  background:#FFFFFF!important;border:1px solid #D8DDF0!important;
+  color:#4338CA!important;-webkit-text-fill-color:#4338CA!important;
+  border-radius:12px!important;font-weight:850!important;
+}
+.app main .section.tasks-hub .tasks-community-screen>.notice{
+  margin:0!important;padding:17px!important;
+  background:linear-gradient(110deg,#EAF8FC,#F0F1FF)!important;
+  border:1px solid #D5E7F0!important;border-radius:17px!important;
+}
+.app main .section.tasks-hub .tasks-community-screen>.notice p{
+  color:#294B60!important;-webkit-text-fill-color:#294B60!important;
+  font-size:13px!important;line-height:1.6!important;
+}
+.app main .section.tasks-hub .tasks-community-card{
+  background:#FFFFFF!important;border:1px solid #E1E6F0!important;
+  color:#172033!important;box-shadow:0 7px 18px rgba(25,35,80,.05)!important;
+}
+.app main .section.tasks-hub .tasks-community-card h3,
+.app main .section.tasks-hub .tasks-community-card label{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+}
+.app main .section.tasks-hub .tasks-community-card>p{
+  color:#526078!important;-webkit-text-fill-color:#526078!important;
+}
+.app main .section.tasks-hub .tasks-community-card textarea,
+.app main .section.tasks-hub .tasks-community-card input[type=file]{
+  background:#F8FAFF!important;color:#172033!important;
+  border:1px solid #D8DFEE!important;
+}
+.app main .section.tasks-hub .tasks-provider-card{
+  background:#FFFFFF!important;border:1px solid #E1E6F0!important;
+  color:#172033!important;box-shadow:0 8px 20px rgba(25,35,80,.055)!important;
+}
+.app main .section.tasks-hub .tasks-provider-copy small{
+  color:#5146E5!important;-webkit-text-fill-color:#5146E5!important;
+}
+.app main .section.tasks-hub .tasks-provider-copy strong{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+}
+.app main .section.tasks-hub .tasks-provider-copy>span{
+  color:#526078!important;-webkit-text-fill-color:#526078!important;
+}
+.app main .section.tasks-hub .tasks-provider-arrow{
+  background:#EEF0FF!important;color:#3730A3!important;
+}
+.app main .section.tasks-hub .tasks-fullscreen-back{
+  background:#202B46!important;color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
+@media(max-width:390px){
+  .app main .section.tasks-hub .tasks-community-screen{padding:13px!important}
+}
