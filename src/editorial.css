@@ -1275,3 +1275,34 @@ html,body,#root,.app{background:var(--pk-bg)!important;color:var(--pk-ink)!impor
 }
 .app :is(.withdraw-balance-card,.editorial-balance-card) em{color:#A9F3F7!important}
 .app :is(.withdraw-balance-card,.editorial-balance-card) :is(small,p,span){color:#E8ECFF!important}
+
+
+/* POCKETLY FINISHING POLISH — consistent depth, rhythm and interaction */
+.app{--pk-radius-lg:24px;--pk-radius-md:18px;--pk-radius-sm:14px;--pk-shadow-soft:0 12px 30px rgba(16,24,54,.09);--pk-shadow-lift:0 18px 38px rgba(42,45,112,.16)}
+.app main{padding:24px 18px 36px!important}
+.app main .section{display:flex;flex-direction:column;gap:16px}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading){border-radius:24px!important;padding:22px!important;position:relative;overflow:hidden;isolation:isolate}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading)::after{content:'';position:absolute;z-index:-1;width:180px;height:180px;right:-78px;top:-94px;border-radius:50%;background:radial-gradient(circle,rgba(84,217,232,.16),transparent 70%);pointer-events:none}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.home-quick-card,.home-bonus-card){border-radius:20px!important;box-shadow:var(--pk-shadow-soft)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.app main .section :is(.tasks-provider-card,.earn-option,.home-quick-card,.achievement-badge-card,.withdraw-method,.invite-person-card){position:relative;overflow:hidden}
+.app main .section :is(.tasks-provider-card,.earn-option,.home-quick-card,.achievement-badge-card,.withdraw-method,.invite-person-card)::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#8B72FF,#54D9E8);opacity:.85;pointer-events:none}
+.app main .section :is(.tasks-provider-card,.earn-option,.home-quick-card,.achievement-badge-card,.withdraw-method,.invite-person-card):active{transform:translateY(1px) scale(.992)!important;box-shadow:0 5px 14px rgba(42,45,112,.10)!important}
+.app main .section :is(h1,h2,h3){letter-spacing:-.55px!important}
+.app main .section :is(p,small){line-height:1.55}
+.app main .section :is(.watch-kicker,.profile-eyebrow,.editorial-eyebrow){letter-spacing:1.7px!important;font-size:9px!important}
+.app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-copy-button,.task-primary-button,.watch-start-button){border-radius:15px!important;min-height:50px!important;box-shadow:0 9px 20px rgba(81,70,229,.24),inset 0 1px 0 rgba(255,255,255,.2)!important;transition:transform .18s ease,filter .18s ease!important}
+.app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-copy-button,.task-primary-button,.watch-start-button):active{transform:scale(.985)!important;filter:brightness(1.06)}
+.app main .section :is(input,textarea,select){border-radius:14px!important;min-height:48px!important}
+.app .topbar{min-height:76px!important;padding-left:18px!important;padding-right:18px!important}
+.app .logo{border-radius:15px!important;box-shadow:0 8px 20px rgba(139,114,255,.32),inset 0 1px 0 rgba(255,255,255,.28)!important}
+.app footer{backdrop-filter:blur(22px)!important;background:rgba(11,16,32,.94)!important;border-top:1px solid rgba(180,197,232,.13)!important;box-shadow:0 -10px 28px rgba(0,0,0,.18)!important}
+.app footer button{transition:transform .18s ease,opacity .18s ease!important}
+.app footer button:active{transform:translateY(1px) scale(.96)!important}
+.app .watch-action-card{border-radius:28px!important;overflow:hidden!important;box-shadow:0 20px 42px rgba(17,22,66,.24),inset 0 1px 0 rgba(255,255,255,.10)!important}
+.app .watch-progress-card{border-radius:20px!important;padding:18px!important}
+.app .profile-hero-card{border-radius:26px!important;box-shadow:0 20px 42px rgba(20,25,78,.25),inset 0 1px 0 rgba(255,255,255,.16)!important}
+.app .withdraw-balance-card,.app .editorial-balance-card{border-radius:26px!important;box-shadow:0 18px 38px rgba(49,46,129,.22),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.app .achievement-badge-card{padding:17px!important}
+.app .achievement-badge-icon{box-shadow:0 9px 18px rgba(69,66,177,.25),inset 0 1px 0 rgba(255,255,255,.42)!important}
+@media(hover:hover){.app main .section :is(.tasks-provider-card,.earn-option,.home-quick-card,.achievement-badge-card,.withdraw-method,.invite-person-card):hover{transform:translateY(-2px)!important;box-shadow:var(--pk-shadow-lift)!important;border-color:rgba(139,114,255,.34)!important}}
+@media(prefers-reduced-motion:reduce){.app *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
