@@ -919,3 +919,330 @@ footer button[style*="#a87905"] .nav-icon {
   0%,100% { box-shadow: 0 0 0 6px rgba(117,76,106,.12),0 18px 36px rgba(69,36,63,.22),inset 0 2px 0 rgba(255,255,255,.24); }
   50% { box-shadow: 0 0 0 8px rgba(117,76,106,.15),0 21px 40px rgba(69,36,63,.29),inset 0 2px 0 rgba(255,255,255,.3); }
 }
+
+
+
+
+/* ==========================================================
+   POCKETLY MODERN LUXURY — unified visual system
+   Final consistency pass: plum / champagne / warm ivory.
+   No yellow-gold gradients or legacy gold accents.
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --pk-plum: #48283f;
+  --pk-plum-deep: #321b2f;
+  --pk-plum-soft: #f1eaf0;
+  --pk-champagne: #e9dfd2;
+  --pk-champagne-deep: #cbb9a7;
+  --pk-paper: #f7f4f1;
+  --pk-card: #fffdfb;
+  --pk-ink: #29232a;
+  --pk-muted: #716873;
+  --pk-line: #e8e0e5;
+  --pk-shadow: 0 10px 28px rgba(49, 27, 47, .065);
+}
+html, body, #root {
+  background: var(--pk-paper) !important;
+  color: var(--pk-ink) !important;
+}
+body, button, input, select, textarea {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.app {
+  background: var(--pk-paper) !important;
+  color: var(--pk-ink) !important;
+}
+.app main { background: transparent !important; }
+.app :is(h1,h2,h3,h4,h5,h6,strong,b,label) { color: var(--pk-ink); }
+.app :is(p,li,dt,dd) { color: #514953; }
+.app :is(small,.muted,.caption,.helper-text,.subtitle) { color: var(--pk-muted) !important; }
+
+/* Header and brand mark */
+.app .topbar {
+  background: rgba(255,253,251,.96) !important;
+  border-bottom: 1px solid var(--pk-line) !important;
+  box-shadow: 0 5px 22px rgba(49,27,47,.035) !important;
+}
+.app .topbar :is(h2,small) { color: var(--pk-ink) !important; }
+.app .topbar small { color: var(--pk-muted) !important; }
+.app .logo {
+  color: #fff !important;
+  background: linear-gradient(145deg,var(--pk-plum),var(--pk-plum-deep)) !important;
+  border: 1px solid rgba(50,27,47,.22) !important;
+  box-shadow: 0 7px 17px rgba(50,27,47,.19) !important;
+}
+.app .avatar { background: var(--pk-plum-soft) !important; border-color: var(--pk-line) !important; }
+
+/* Shared page headings and surfaces */
+.app :is(.welcome,.watch-intro,.tasks-heading,.withdraw-heading,.profile-page-heading) {
+  background: linear-gradient(145deg,#fffdfb,#f4eef2) !important;
+  border: 1px solid var(--pk-line) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--pk-shadow) !important;
+}
+.app .welcome :is(h1,p) { color: var(--pk-ink) !important; }
+.app .welcome > p:first-child,
+.app :is(.watch-kicker) {
+  color: var(--pk-plum) !important;
+  background: var(--pk-plum-soft) !important;
+  border: 1px solid #e2d5e0 !important;
+}
+.app :is(.watch-intro h2,.tasks-heading h2,.withdraw-heading h2,.profile-page-heading h2) {
+  color: var(--pk-ink) !important;
+}
+.app :is(.watch-intro>p,.tasks-heading p,.withdraw-heading p,.profile-page-heading p) {
+  color: var(--pk-muted) !important;
+}
+
+/* Every standard card uses the same white surface, border and shadow */
+.app :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,
+.watch-balance-row,.checkin-streak-card,.tasks-community-card,
+.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,
+.achievement-section,.activity-history-list,.withdraw-method,
+.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,
+.profile-security-note,.invite-person-card,.invite-stat-card) {
+  color: var(--pk-ink) !important;
+  background: var(--pk-card) !important;
+  border: 1px solid var(--pk-line) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 7px 22px rgba(49,27,47,.045) !important;
+}
+.app :is(.activity-info strong,.watch-stats strong,.watch-progress-heading strong,
+.watch-how strong,.tasks-provider-copy strong,.profile-quick-stat strong,
+.profile-details-card strong,.achievement-badge-copy strong) {
+  color: var(--pk-ink) !important;
+}
+.app :is(.activity-info small,.watch-stats small,.watch-progress-heading small,
+.watch-progress-meta,.watch-how small,.tasks-provider-copy span,
+.profile-quick-stat small,.profile-details-card small,
+.achievement-badge-copy small) { color: var(--pk-muted) !important; }
+.app :is(.activity-icon,.tasks-provider-icon,.profile-quick-icon,
+.profile-heading-icon,.achievement-trophy,.achievement-badge-icon) {
+  color: var(--pk-plum) !important;
+  background: var(--pk-plum-soft) !important;
+  border: 1px solid #e4d9e3 !important;
+}
+
+/* Balance and hero cards — rich plum, not charcoal/gold */
+.app .balance,
+.app .withdraw-balance-card,
+.app .invite-hero,
+.app .profile-hero-card,
+.app .admin-dashboard .admin-hero {
+  color: #fff !important;
+  background:
+    radial-gradient(circle at 92% 0%,rgba(233,223,210,.16),transparent 38%),
+    linear-gradient(145deg,var(--pk-plum),var(--pk-plum-deep)) !important;
+  border: 1px solid rgba(50,27,47,.18) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 16px 34px rgba(50,27,47,.16) !important;
+}
+.app .balance :is(p,small),
+.app .withdraw-balance-card :is(small,strong),
+.app .invite-hero :is(h2,p,span),
+.app .profile-hero-card :is(h2,p,.profile-verified-line),
+.app .admin-dashboard .admin-hero :is(h2,h3,p,span) { color: #fff !important; }
+.app .balance h1,.app .withdraw-balance-card h1 { color: #fff !important; }
+.app .balance h1 span,
+.app .withdraw-balance-card em,
+.app .invite-hero>span,
+.app .admin-dashboard .admin-hero>span {
+  color: var(--pk-champagne) !important;
+}
+
+/* Buttons: plum primary, soft champagne secondary */
+.app .action-button,
+.app .withdraw-submit,
+.app .invite-copy-button,
+.app .admin-dashboard .admin-tabs button.active {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: linear-gradient(135deg,var(--pk-plum),var(--pk-plum-deep)) !important;
+  border: 1px solid var(--pk-plum-deep) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 8px 19px rgba(50,27,47,.17) !important;
+}
+.app :is(.tasks-back-button,.tasks-fullscreen-back,.activity-filter,
+.activity-filter-row button,.invite-share-button) {
+  color: var(--pk-plum) !important;
+  background: #fffdfb !important;
+  border: 1px solid var(--pk-line) !important;
+}
+.app .activity-filter.active {
+  color: var(--pk-plum) !important;
+  background: var(--pk-plum-soft) !important;
+  border-color: #d9c9d7 !important;
+}
+
+/* Forms and focus states */
+.app :is(input,textarea,select) {
+  color: var(--pk-ink) !important;
+  background: #fffdfb !important;
+  border: 1px solid #dcd2db !important;
+  border-radius: 13px !important;
+}
+.app :is(input,textarea,select)::placeholder { color: #89808a !important; opacity: 1 !important; }
+.app :is(input,textarea,select):focus {
+  border-color: #9a7894 !important;
+  box-shadow: 0 0 0 4px rgba(72,40,63,.10) !important;
+}
+.app :is(button,a):focus-visible {
+  outline: 3px solid rgba(72,40,63,.28) !important;
+  outline-offset: 3px;
+}
+
+/* Watch Ads — plum feature card and button; champagne only as a quiet detail */
+.app .watch-action-card {
+  background: linear-gradient(145deg,#fffdfb,#f1eaf0) !important;
+  border: 1px solid #e2d5e0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--pk-shadow) !important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button {
+  width: clamp(190px,62vw,224px) !important;
+  height: clamp(190px,62vw,224px) !important;
+  min-height: 0 !important;
+  padding: 20px !important;
+  border-radius: 50% !important;
+  border: 3px solid #f5eee7 !important;
+  color: #fff !important;
+  background: radial-gradient(circle at 32% 22%,#76546f 0%,#48283f 52%,#321b2f 100%) !important;
+  box-shadow: 0 0 0 7px rgba(72,40,63,.10),0 16px 32px rgba(50,27,47,.25),inset 0 2px 5px rgba(255,255,255,.16) !important;
+  animation: pk-plum-pulse 3s ease-in-out infinite !important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button .watch-play-icon,
+.app main .watch-page .watch-action-card button.watch-play-button .watch-tv-icon {
+  color: var(--pk-plum) !important;
+  background: linear-gradient(145deg,#f7f1eb,#e9dfd2) !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+  box-shadow: 0 7px 16px rgba(20,10,20,.18) !important;
+}
+.app main .watch-page .watch-action-card button.watch-play-button :is(strong,small) {
+  color: #fff !important;
+  text-shadow: none !important;
+}
+.app .watch-page .watch-gold-dust { opacity: .5 !important; }
+.app .watch-page .watch-gold-dust i {
+  background: #eee2d7 !important;
+  box-shadow: 0 0 7px 2px rgba(233,223,210,.65) !important;
+}
+.app .watch-progress-track,.app .achievement-progress,.app .rewards-progress-track {
+  background: #eee8ed !important;
+  border-radius: 99px !important;
+}
+.app .watch-progress-fill,.app .achievement-progress span,.app .rewards-progress-track span {
+  background: linear-gradient(90deg,#76546f,#48283f) !important;
+  border-radius: inherit !important;
+}
+.app .watch-progress-remaining,.app .watch-disclaimer { color: var(--pk-muted) !important; }
+@keyframes pk-plum-pulse {
+  0%,100% { box-shadow: 0 0 0 7px rgba(72,40,63,.09),0 16px 32px rgba(50,27,47,.23),inset 0 2px 5px rgba(255,255,255,.16); }
+  50% { box-shadow: 0 0 0 11px rgba(72,40,63,.07),0 19px 36px rgba(50,27,47,.29),inset 0 2px 5px rgba(255,255,255,.20); }
+}
+
+/* Referral, tasks, achievements and admin: remove legacy yellow/gold treatments */
+.app .invite-link-panel > div {
+  color: var(--pk-ink) !important;
+  background: #f7f3f6 !important;
+  border: 1px solid var(--pk-line) !important;
+}
+.app .invite-link-panel .invite-copy-button {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.app .invite-link-panel .invite-share-button {
+  color: var(--pk-plum) !important;
+  background: var(--pk-plum-soft) !important;
+  border-color: var(--pk-line) !important;
+}
+.app .invite-stats-grid .balance {
+  color: var(--pk-ink) !important;
+  background: #fffdfb !important;
+  border: 1px solid var(--pk-line) !important;
+  box-shadow: 0 7px 22px rgba(49,27,47,.045) !important;
+}
+.app .invite-stats-grid .balance :is(p,h1) { color: var(--pk-ink) !important; }
+.app .invite-stats-grid .invite-total-card {
+  background: linear-gradient(145deg,var(--pk-plum),var(--pk-plum-deep)) !important;
+}
+.app .invite-stats-grid .invite-total-card :is(p,h1,span) { color: #fff !important; }
+.app .invite-person-card .activity-info :is(strong,small) { color: var(--pk-ink) !important; }
+.app .tasks-community-meta strong,.app .tasks-community-card a,
+.app .tasks-provider-arrow,.app .history-positive,
+.app .achievement-status.unlocked { color: var(--pk-plum) !important; }
+.app .achievement-status.unlocked { background: var(--pk-plum-soft) !important; }
+.app .checkin-reward-day {
+  background: #fffdfb !important;
+  border: 1px solid var(--pk-line) !important;
+}
+.app .checkin-reward-day strong { color: var(--pk-plum) !important; }
+.app .notice {
+  color: var(--pk-ink) !important;
+  background: #f5f0f4 !important;
+  border: 1px solid var(--pk-line) !important;
+}
+.app .notice p { color: #514953 !important; }
+.app .notice button { color: var(--pk-plum) !important; }
+
+/* Navigation */
+.app footer {
+  background: rgba(255,253,251,.97) !important;
+  border-top: 1px solid var(--pk-line) !important;
+  box-shadow: 0 -8px 24px rgba(49,27,47,.055) !important;
+}
+.app footer button { color: #817783 !important; }
+.app footer button[style*="rgb(201, 155, 50)"],
+.app footer button[style*="#a87905"],
+.app footer button[style*="rgb(139, 80"] { color: var(--pk-plum) !important; }
+.app footer button[style*="rgb(201, 155, 50)"] .nav-icon,
+.app footer button[style*="#a87905"] .nav-icon {
+  background: var(--pk-plum-soft) !important;
+  border: 1px solid #e2d5e0 !important;
+}
+.app footer small { color: inherit !important; }
+
+/* Admin cards */
+.app .admin-dashboard .admin-grid>div {
+  background: #fffdfb !important;
+  border: 1px solid var(--pk-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 7px 22px rgba(49,27,47,.045) !important;
+}
+.app .admin-dashboard .admin-grid :is(small,strong) { color: var(--pk-ink) !important; }
+.app .admin-dashboard .admin-tabs button {
+  color: var(--pk-plum) !important;
+  background: #fffdfb !important;
+  border: 1px solid var(--pk-line) !important;
+}
+.app .admin-dashboard .admin-tabs button.active {
+  color: #fff !important;
+  background: var(--pk-plum) !important;
+}
+
+/* Override old hard-coded inline colour remnants when their parent has a known UI role */
+.app :is(.welcome,.watch-intro,.tasks-heading,.withdraw-heading,.profile-page-heading,
+.activity,.watch-stats,.watch-progress-card,.watch-how,.checkin-streak-card,
+.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,
+.profile-details-card,.achievement-section,.activity-history-list,
+.invite-link-panel,.invite-person-card,.profile-quick-stat,.achievement-badge-card) [style*="rgb(201"],
+.app :is(.welcome,.watch-intro,.tasks-heading,.withdraw-heading,.profile-page-heading,
+.activity,.watch-stats,.watch-progress-card,.watch-how,.checkin-streak-card,
+.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,
+.profile-details-card,.achievement-section,.activity-history-list,
+.invite-link-panel,.invite-person-card,.profile-quick-stat,.achievement-badge-card) [style*="#c99b32"] {
+  color: var(--pk-plum) !important;
+}
+@media (hover:hover) {
+  .app .activity:hover { transform: translateY(-2px); border-color: #d6c5d4 !important; }
+}
+@media (max-width:390px) {
+  .app main { padding-left: 14px !important; padding-right: 14px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app *, .app *::before, .app *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
