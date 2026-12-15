@@ -1188,7 +1188,7 @@ function App() {
 
           <div className="watch-how">
             <h3>How earning works</h3>
-            <div className="watch-step"><span>01</span><div><strong>Start an advertisement</strong><small>Tap the gold button to load an available sponsored ad.</small></div></div>
+            <div className="watch-step"><span>01</span><div><strong>Start an advertisement</strong><small>Tap the Watch Ads button to load an available sponsored ad.</small></div></div>
             <div className="watch-step"><span>02</span><div><strong>Complete the ad</strong><small>Follow the ad provider's instructions until it finishes.</small></div></div>
             <div className="watch-step"><span>03</span><div><strong>Get verified</strong><small>Pocketly checks the provider's reward event before adding points.</small></div></div>
           </div>
