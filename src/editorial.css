@@ -1306,3 +1306,77 @@ html,body,#root,.app{background:var(--pk-bg)!important;color:var(--pk-ink)!impor
 .app .achievement-badge-icon{box-shadow:0 9px 18px rgba(69,66,177,.25),inset 0 1px 0 rgba(255,255,255,.42)!important}
 @media(hover:hover){.app main .section :is(.tasks-provider-card,.earn-option,.home-quick-card,.achievement-badge-card,.withdraw-method,.invite-person-card):hover{transform:translateY(-2px)!important;box-shadow:var(--pk-shadow-lift)!important;border-color:rgba(139,114,255,.34)!important}}
 @media(prefers-reduced-motion:reduce){.app *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* ACCESSIBILITY CONTRAST FIX — home actions and persistent navigation */
+.app main .section .editorial-home-actions > button.editorial-primary-action,
+.app main .section .editorial-home-actions > button.editorial-primary-action:hover,
+.app main .section .editorial-home-actions > button.editorial-primary-action:focus-visible {
+  background: linear-gradient(135deg,#5146E5 0%,#312E81 100%) !important;
+  border: 1px solid #4338CA !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 9px 22px rgba(49,46,129,.24),inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+.app main .section .editorial-home-actions > button.editorial-primary-action :is(strong,small) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+.app main .section .editorial-home-actions > button.editorial-primary-action > span {
+  background: #FFFFFF !important;
+  color: #4338CA !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+}
+.app main .section .editorial-home-actions > button.editorial-secondary-action {
+  background: #FFFFFF !important;
+  border: 1px solid #D5DDF0 !important;
+  color: #172033 !important;
+  box-shadow: 0 7px 18px rgba(24,39,75,.07) !important;
+}
+.app main .section .editorial-home-actions > button.editorial-secondary-action :is(strong,small) {
+  color: #172033 !important;
+  -webkit-text-fill-color: #172033 !important;
+  opacity: 1 !important;
+}
+.app main .section .editorial-home-actions > button.editorial-secondary-action small {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+.app main .section .editorial-home-actions > button.editorial-secondary-action > span {
+  background: #EEF2FF !important;
+  color: #4338CA !important;
+  border: 1px solid #DCE3FF !important;
+}
+.app footer button {
+  color: #D4DDF0 !important;
+  -webkit-text-fill-color: #D4DDF0 !important;
+  opacity: 1 !important;
+}
+.app footer button small {
+  color: #D4DDF0 !important;
+  -webkit-text-fill-color: #D4DDF0 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+.app footer button .nav-icon {
+  color: #B9C6DF !important;
+}
+.app footer button[aria-current="page"],
+.app footer button.active {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.app footer button[aria-current="page"] .nav-icon,
+.app footer button.active .nav-icon {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg,#756BFF,#5146E5) !important;
+  box-shadow: 0 5px 14px rgba(81,70,229,.32) !important;
+}
+.app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-copy-button,.task-primary-button,.watch-start-button) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.app main .section :is(.secondary-button,.outline-button,.share-button,.activity-filter,.admin-tabs button:not(.active)) {
+  color: #344054 !important;
+  -webkit-text-fill-color: #344054 !important;
+}
