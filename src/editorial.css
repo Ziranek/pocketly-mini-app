@@ -1,215 +1,273 @@
-/* Pocketly Editorial Light — complete interface system */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--ed-paper:#F5F7FB;--ed-white:#fff;--ed-ink:#242126;--ed-muted:#77717a;--ed-line:#E4E9F1;--ed-plum:#5267D8;--ed-plum-deep:#17243A;--ed-lilac:#EAF0FF;--ed-sand:#f1ede7;--ed-shadow:0 12px 32px rgba(37,29,38,.055)}
-html,body,#root,.app{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
-body,button,input,select,textarea{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif!important}
-.app{max-width:560px!important;padding-bottom:calc(94px + env(safe-area-inset-bottom))!important;background:var(--ed-paper)!important}
-.topbar{min-height:76px!important;padding:calc(16px + env(safe-area-inset-top)) 23px 15px!important;background:rgba(248,247,244,.94)!important;border:0!important;border-bottom:1px solid var(--ed-line)!important;box-shadow:none!important;backdrop-filter:blur(16px)}
-.logo{width:40px!important;height:40px!important;border-radius:13px!important;background:var(--ed-plum)!important;box-shadow:none!important;font-family:'Playfair Display',serif!important;font-size:24px!important}
-.logo:after{display:none!important}
-.topbar h2{font-size:18px!important;font-weight:700!important;letter-spacing:-.55px!important;color:var(--ed-ink)!important}
-.topbar small{font-size:10px!important;color:var(--ed-muted)!important;letter-spacing:.15px}
-.avatar{width:40px!important;height:40px!important;background:#EAF0FF!important;border:1px solid #e1d8e1!important;box-shadow:none!important;color:var(--ed-plum)!important}
-main{padding:25px 21px 34px!important}
-.app main .section{margin-top:0!important}
-.app main .section :is(h1,h2,h3,h4){font-family:'DM Sans',sans-serif!important;color:var(--ed-ink)!important;letter-spacing:-.65px}
-.app main .section :is(p,small){color:var(--ed-muted)}
-.app main .section :is(.watch-kicker,.profile-eyebrow,.editorial-eyebrow){color:var(--ed-plum)!important;letter-spacing:1.55px!important;font-size:9px!important;font-weight:700!important}
-.app .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading,.invite-hero){padding:22px!important;border:1px solid var(--ed-line)!important;border-radius:22px!important;background:var(--ed-white)!important;box-shadow:none!important}
-.app .section :is(.page-heading h2,.tasks-heading h2,.watch-intro h2,.withdraw-heading h2,.profile-page-heading h2){font-size:27px!important;line-height:1.18!important;font-weight:650!important}
-.app .section :is(.page-heading p,.tasks-heading p,.watch-intro p,.withdraw-heading p,.profile-page-heading p){font-size:12px!important;line-height:1.7!important}
-.app .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card){background:var(--ed-white)!important;border:1px solid var(--ed-line)!important;border-radius:17px!important;box-shadow:none!important}
-.app .section .action-button,.app .section .withdraw-submit,.app .section .invite-copy-button{background:var(--ed-plum)!important;color:#fff!important;border:1px solid var(--ed-plum)!important;border-radius:13px!important;box-shadow:none!important;min-height:50px!important}
-.app .section :is(.activity-icon,.tasks-provider-icon,.profile-quick-icon,.profile-heading-icon,.achievement-trophy,.achievement-badge-icon,.withdraw-method-icon){background:var(--ed-lilac)!important;color:var(--ed-plum)!important;border:1px solid #e5dce5!important}
-.app .section :is(input,textarea,select){background:#fff!important;border:1px solid #ded8df!important;border-radius:11px!important;color:var(--ed-ink)!important}
-.app .section :is(input,textarea,select):focus{border-color:#8d7188!important;box-shadow:0 0 0 3px rgba(81,57,77,.1)!important}
-.app .section :is(.notice,.earn-note,.withdraw-info-strip,.profile-security-note){background:#f0ecf0!important;border:1px solid #e6dfe7!important;border-radius:14px!important;color:var(--ed-ink)!important}
-.app .section .balance:not(.invite-stats-grid .balance){background:var(--ed-plum-deep)!important;border:0!important;border-radius:19px!important;box-shadow:none!important}
-.app footer{max-width:560px!important;min-height:calc(74px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.96)!important;border-top:1px solid var(--ed-line)!important;box-shadow:0 -5px 20px rgba(37,29,38,.035)!important;backdrop-filter:blur(18px)}
-.app footer button{color:#8c858e!important}
-.app footer button[style*="rgb(201, 155, 50)"],.app footer button[style*="#a87905"]{color:var(--ed-plum)!important}
-.app footer .nav-icon{width:34px!important;height:27px!important;border-radius:9px!important}
-.app footer small{font-size:9px!important;font-weight:600!important}
-.app .section-back-link,.app .tasks-back-button,.app .tasks-fullscreen-back{background:transparent!important;border:0!important;color:var(--ed-plum)!important;font-weight:650!important}
-.app .section .watch-action-card{background:linear-gradient(145deg,#fff,#f0ebf0)!important;border:1px solid #e6dfe7!important;border-radius:22px!important;box-shadow:none!important}
-.app .section .watch-play-button{background:var(--ed-plum-deep)!important;border:4px solid #e8e0e8!important;box-shadow:0 0 0 6px rgba(81,57,77,.07)!important;animation:ed-gentle-pulse 3.5s ease-in-out infinite!important}
-.app .section .watch-play-icon,.app .section .watch-tv-icon{background:#f0e9ef!important;color:var(--ed-plum)!important}
-.app .section .watch-gold-dust i{background:#d9c6d5!important;box-shadow:0 0 8px #d9c6d5!important}
-.app .section .watch-progress-track,.app .section .achievement-progress,.app .section .rewards-progress-track{background:#eee9ed!important}
-.app .section .watch-progress-fill,.app .section .achievement-progress span,.app .section .rewards-progress-track span{background:var(--ed-plum)!important}
-.app .section .activity-filter.active{background:var(--ed-lilac)!important;color:var(--ed-plum)!important;border-color:#dfd4df!important}
-.app .section .tasks-provider-card{padding:17px!important}
-.app .section .tasks-provider-copy strong{font-size:14px!important}
-.app .section .tasks-provider-copy>span{font-size:11px!important;line-height:1.6!important}
-.app .section .invite-hero,.app .section .profile-page-heading{background:#fff!important}
-.app .section .invite-link-panel{background:var(--ed-plum-deep)!important;color:#fff!important}
-.app .section .invite-link-panel p,.app .section .invite-link-panel small{color:#f1eaf1!important}
-.app .section .profile-hero-card,.app .section .withdraw-balance-card,.app .section .invite-hero,.app .section .admin-dashboard .admin-hero{background:var(--ed-plum-deep)!important;border-radius:20px!important;box-shadow:none!important}
-.app .section .profile-hero-card :is(h2,p,span),.app .section .withdraw-balance-card :is(small,strong),.app .section .invite-hero :is(h2,p,span){color:#fff!important}
-.app .section .profile-hero-card .profile-member-pill{background:rgba(255,255,255,.1)!important}
-.app .section .admin-tabs button.active{background:var(--ed-plum)!important;color:#fff!important}
-.app .section .admin-tabs button{background:#fff!important;color:var(--ed-plum)!important;border:1px solid var(--ed-line)!important}
-.app .section .admin-grid>div{background:#fff!important;border:1px solid var(--ed-line)!important;border-radius:15px!important;box-shadow:none!important}
-.app .section .admin-grid :is(small,strong){color:var(--ed-ink)!important}
-.app .section .history-positive,.app .section .tasks-community-meta strong,.app .section .achievement-status.unlocked{color:var(--ed-plum)!important}
-.app .section .achievement-status.unlocked{background:var(--ed-lilac)!important}
-.app .section .home-quick-card,.app .section .home-bonus-card,.app .section .home-lower-links button{background:#fff!important;border:1px solid var(--ed-line)!important;box-shadow:none!important;border-radius:16px!important}
-.editorial-home{display:flex;flex-direction:column;gap:23px}
-.editorial-greeting{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:3px 1px 1px}
-.editorial-greeting h1{font-size:30px!important;font-weight:600!important;line-height:1.15;margin:8px 0 5px;letter-spacing:-1.1px!important}
-.editorial-greeting p{font-size:12px;color:var(--ed-muted)!important}
-.editorial-profile-button{width:43px;height:43px;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:1px solid #e3dce3;background:var(--ed-lilac);color:var(--ed-plum)}
-.editorial-profile-button img{width:100%;height:100%;object-fit:cover}
-.editorial-balance-card{padding:22px;border-radius:20px;background:var(--ed-plum-deep);color:#fff;box-shadow:0 12px 26px rgba(56,38,56,.12)}
-.editorial-balance-top,.editorial-balance-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.editorial-balance-top>span:first-child{font-size:9px;font-weight:700;letter-spacing:1.6px;color:#e2d6e1}
-.editorial-card-mark{font-family:'Playfair Display',serif;font-size:20px;color:#d8c5d5}
-.editorial-balance-value{margin:17px 0 18px;font-size:clamp(38px,10vw,47px);font-weight:600;letter-spacing:-2px;color:#fff;font-variant-numeric:tabular-nums}
-.editorial-balance-value small{font-size:11px;letter-spacing:1px;color:#d8c5d5}
-.editorial-balance-bottom{padding-top:13px;border-top:1px solid rgba(255,255,255,.16)}
-.editorial-balance-bottom>span{font-size:10px;color:#d8cbd8}
-.editorial-balance-bottom button{border:0;background:transparent;color:#fff;font-size:11px;font-weight:650}
-.editorial-home-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.editorial-home-actions button{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;padding:14px 12px;border:1px solid var(--ed-line);border-radius:15px;background:#fff;color:var(--ed-ink)}
-.editorial-home-actions button>span{grid-row:span 2;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--ed-lilac);color:var(--ed-plum)}
-.editorial-home-actions button strong{font-size:12px;font-weight:700}
-.editorial-home-actions button small{font-size:9px;color:var(--ed-muted)}
-.editorial-home-actions .editorial-primary-action{background:#f0ebf0;border-color:#e6dce6}
-.editorial-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}
-.editorial-section-heading h2{margin-top:6px;font-size:20px!important;font-weight:650!important}
-.editorial-section-heading>button{border:0;background:transparent;color:var(--ed-plum);font-size:11px;font-weight:700;white-space:nowrap}
-.editorial-routine-list{display:flex;flex-direction:column;gap:9px}
-.editorial-routine-list>button{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border:1px solid var(--ed-line);border-radius:15px;background:#fff;text-align:left}
-.editorial-routine-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:var(--ed-lilac);color:var(--ed-plum)}
-.editorial-routine-list>button>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
-.editorial-routine-list strong{font-size:12px;color:var(--ed-ink)}
-.editorial-routine-list small{font-size:10px;color:var(--ed-muted)}
-.editorial-routine-arrow{font-size:17px;color:#918590}
-.editorial-daily-card{display:grid;grid-template-columns:1fr 64px;gap:12px;padding:17px;border:1px solid var(--ed-line);border-radius:17px;background:#f0ecef}
-.editorial-daily-copy h3{font-size:17px!important;margin:7px 0 5px}
-.editorial-daily-copy p{font-size:10px;line-height:1.6}
-.editorial-goal-ring{width:62px;height:62px;display:grid;place-items:center;align-self:center;border-radius:50%;background:conic-gradient(var(--ed-plum) var(--goal-progress),#ddd5dc 0);position:relative}
-.editorial-goal-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#f0ecef}
-.editorial-goal-ring strong{position:relative;font-size:14px;color:var(--ed-plum)}
-.editorial-goal-ring small{font-size:8px}
-.editorial-daily-card>button{grid-column:1/-1;padding:11px 0 0;border:0;border-top:1px solid #ded6de;background:transparent;text-align:left;color:var(--ed-plum);font-size:11px;font-weight:700}
-.editorial-home-footer{padding:14px 2px 0;border-top:1px solid var(--ed-line)}
-.editorial-home-footer span{font-size:8px;font-weight:700;letter-spacing:1.4px;color:var(--ed-plum)}
-.editorial-home-footer p{margin-top:6px;font-size:10px;line-height:1.6}
-@keyframes ed-gentle-pulse{0%,100%{box-shadow:0 0 0 6px rgba(81,57,77,.06)}50%{box-shadow:0 0 0 10px rgba(81,57,77,.035)}}
-@media(max-width:380px){main{padding-left:16px!important;padding-right:16px!important}.editorial-greeting h1{font-size:27px!important}.editorial-balance-card{padding:19px}.editorial-home-actions button{padding:12px 9px;column-gap:8px}}
-@media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-
-
-/* POCKETLY — refined editorial light system
-   Palette: porcelain, midnight navy and clear periwinkle.
-   This layer intentionally avoids broad text-color overrides so content stays readable. */
+/* POCKETLY: premium gamified system */
 :root{
-  --ed-paper:#F5F7FB!important;
-  --ed-white:#FFFFFF!important;
-  --ed-ink:#17243A!important;
-  --ed-muted:#657187!important;
-  --ed-line:#E4E9F1!important;
-  --ed-plum:#5267D8!important;
-  --ed-plum-deep:#17243A!important;
-  --ed-lilac:#EAF0FF!important;
-  --ed-sand:#F0F3F8!important;
-  --ed-shadow:0 10px 28px rgba(23,36,58,.06)!important;
+  --pg-bg:#0B1020;
+  --pg-panel:#141C30;
+  --pg-panel-2:#19243B;
+  --pg-panel-3:#202D49;
+  --pg-ink:#F4F6FF;
+  --pg-muted:#A3AEC5;
+  --pg-line:rgba(180,197,232,.14);
+  --pg-violet:#8B72FF;
+  --pg-violet-2:#6E57E8;
+  --pg-cyan:#54D9E8;
+  --pg-coral:#FF8C9D;
+  --pg-good:#65D6B0;
+  --pg-shadow:0 14px 34px rgba(0,0,0,.22);
 }
-*,*::before,*::after{box-sizing:border-box}
-html,body,#root,.app{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
+*{box-sizing:border-box}
+html,body,#root{min-height:100%;background:var(--pg-bg)!important;color:var(--pg-ink)!important}
+body,button,input,select,textarea{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif!important}
 body{margin:0;overflow-x:hidden}
-.app{width:100%!important;max-width:560px!important;margin:0 auto!important;overflow-x:hidden}
-.app main{width:100%!important;min-width:0!important;padding:24px 20px 34px!important}
-.app main .section{width:100%!important;min-width:0!important;max-width:100%!important;color:var(--ed-ink)}
-.app main .section :is(h1,h2,h3,h4,h5,strong,label){color:var(--ed-ink)}
-.app main .section :is(p,small,.muted,.subtitle,.description){color:var(--ed-muted)}
+#root{width:100%;min-height:100vh}
+.app{
+  width:100%!important;max-width:560px!important;min-height:100vh!important;margin:0 auto!important;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  overflow-x:hidden;background:
+    radial-gradient(ellipse at 85% 0%,rgba(111,87,232,.16),transparent 34%),
+    radial-gradient(ellipse at 0% 42%,rgba(84,217,232,.07),transparent 30%),
+    var(--pg-bg)!important;color:var(--pg-ink)!important
+}
+.app .topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
+  min-height:72px;padding:calc(13px + env(safe-area-inset-top)) 20px 13px!important;
+  background:rgba(11,16,32,.92)!important;border:0!important;border-bottom:1px solid var(--pg-line)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;backdrop-filter:blur(18px)
+}
+.app .logo{
+  display:grid;place-items:center;width:42px!important;height:42px!important;flex:0 0 42px;
+  border-radius:14px!important;background:linear-gradient(145deg,var(--pg-violet),#5540C5)!important;
+  color:#fff!important;font:700 23px 'Space Grotesk',sans-serif!important;
+  box-shadow:0 7px 18px rgba(139,114,255,.28)!important
+}
+.app .logo:after{display:none!important}
+.app .topbar h2{margin:0;color:var(--pg-ink)!important;font:700 17px 'Space Grotesk',sans-serif!important;letter-spacing:-.35px}
+.app .topbar small{display:block;margin-top:2px;color:var(--pg-muted)!important;font-size:10px;letter-spacing:.2px}
+.app .avatar{width:40px!important;height:40px!important;margin-left:auto;border:1px solid rgba(139,114,255,.5)!important;background:var(--pg-panel-2)!important;color:var(--pg-cyan)!important;border-radius:50%!important}
+.app main{width:100%;min-width:0;padding:22px 18px 32px!important}
+.app main .section{width:100%;max-width:100%;min-width:0;margin:0!important;color:var(--pg-ink)}
+.app main .section :is(h1,h2,h3,h4,h5,strong,label){color:var(--pg-ink)}
+.app main .section :is(p,small,.muted,.subtitle,.description){color:var(--pg-muted)}
+.app main .section :is(h1,h2,h3,h4){font-family:'Space Grotesk','DM Sans',sans-serif!important;letter-spacing:-.45px}
 .app main .section :is(button,a){font-family:inherit}
-.app main .section button{max-width:100%;white-space:normal;line-height:1.35}
-.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading,.invite-hero,.profile-hero-card,.withdraw-balance-card,.admin-hero,.balance-card,.wallet-hero){
-  border-radius:20px!important;box-shadow:none!important
-}
+.app main .section button{max-width:100%;line-height:1.35;white-space:normal}
 .app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading){
-  padding:22px!important;background:#fff!important;border:1px solid var(--ed-line)!important
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:19px!important;margin:0 0 17px!important;border:1px solid var(--pg-line)!important;
+  border-radius:19px!important;background:linear-gradient(145deg,#19243B,#141C30)!important;
+  box-shadow:var(--pg-shadow)!important
 }
-.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading) :is(h1,h2,h3,p,small){color:var(--ed-ink)!important}
-.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div,.home-quick-card,.home-bonus-card,.home-lower-links button){
-  min-width:0!important;background:#fff!important;color:var(--ed-ink)!important;border:1px solid var(--ed-line)!important;border-radius:16px!important;box-shadow:none!important
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading) :is(h1,h2,h3,p,small){color:var(--pg-ink)!important}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading) p{opacity:.78;line-height:1.55}
+.app main .section :is(.watch-kicker,.profile-eyebrow,.editorial-eyebrow,.achievement-heading>div>span,.profile-details-heading>div>span){
+  display:inline-block;color:var(--pg-cyan)!important;font-size:9px!important;font-weight:800!important;
+  letter-spacing:1.55px!important;text-transform:uppercase
 }
-.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div) :is(h1,h2,h3,h4,strong,label){color:var(--ed-ink)!important}
-.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div) :is(p,small,span){color:var(--ed-muted)}
-.app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero){
-  background:linear-gradient(145deg,#243653 0%,#17243A 100%)!important;color:#fff!important;border:0!important
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div,.home-quick-card,.home-bonus-card){
+  min-width:0;background:linear-gradient(150deg,var(--pg-panel-2),var(--pg-panel))!important;
+  color:var(--pg-ink)!important;border:1px solid var(--pg-line)!important;border-radius:17px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)!important
 }
-.app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero) :is(h1,h2,h3,h4,p,small,strong,span,label,em){color:#fff!important}
-.app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero) :is(button,a){color:#fff!important}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div) :is(h1,h2,h3,h4,strong,label){color:var(--pg-ink)!important}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div) :is(p,small){color:var(--pg-muted)}
 .app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-copy-button,.task-primary-button,.watch-start-button,.admin-tabs button.active){
-  background:#5267D8!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #5267D8!important;border-radius:13px!important;box-shadow:none!important
+  min-height:48px;padding:12px 17px!important;border:1px solid transparent!important;border-radius:14px!important;
+  background:linear-gradient(115deg,var(--pg-violet),var(--pg-violet-2))!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;font-weight:800!important;
+  box-shadow:0 8px 20px rgba(110,87,232,.24)!important
 }
 .app main .section :is(.secondary-button,.outline-button,.share-button,.activity-filter,.admin-tabs button){
-  background:#fff!important;color:#344A9B!important;-webkit-text-fill-color:#344A9B!important;border:1px solid var(--ed-line)!important
+  min-height:40px;border:1px solid var(--pg-line)!important;border-radius:12px!important;
+  background:var(--pg-panel-2)!important;color:#D9DFFF!important;-webkit-text-fill-color:#D9DFFF!important
 }
-.app main .section :is(.activity-icon,.tasks-provider-icon,.profile-quick-icon,.profile-heading-icon,.achievement-trophy,.achievement-badge-icon,.withdraw-method-icon,.checkin-icon,.quick-action-icon,.editorial-routine-icon,.editorial-home-actions button>span){
-  background:#EAF0FF!important;color:#4359C2!important;border-color:#DCE5FF!important
+.app main .section :is(input,textarea,select){
+  width:100%;max-width:100%;min-width:0;min-height:46px;padding:12px 13px!important;
+  border:1px solid rgba(180,197,232,.22)!important;border-radius:12px!important;
+  background:#0F1729!important;color:var(--pg-ink)!important
 }
+.app main .section :is(input,textarea,select)::placeholder{color:#8491AA!important;opacity:1}
+.app main .section :is(input,textarea,select):focus{outline:0;border-color:var(--pg-violet)!important;box-shadow:0 0 0 3px rgba(139,114,255,.16)!important}
 .app main .section :is(.notice,.earn-note,.withdraw-info-strip,.profile-security-note,.success-banner){
-  background:#EEF2FF!important;color:#243653!important;border:1px solid #DCE5FF!important;border-radius:14px!important
+  padding:13px 14px;border:1px solid rgba(84,217,232,.2)!important;border-radius:14px!important;
+  background:rgba(84,217,232,.08)!important;color:#DDFBFF!important
 }
-.app main .section :is(.notice,.earn-note,.withdraw-info-strip,.profile-security-note,.success-banner) :is(p,small,strong){color:#243653!important}
-.app main .section :is(input,textarea,select){width:100%;max-width:100%;min-width:0;background:#fff!important;color:var(--ed-ink)!important;border:1px solid #D7DFEB!important;border-radius:11px!important}
-.app main .section :is(input,textarea,select)::placeholder{color:#8490A3!important;opacity:1}
-.app main .section :is(input,textarea,select):focus{border-color:#7184E7!important;box-shadow:0 0 0 3px rgba(82,103,216,.12)!important;outline:0}
-.app .topbar{background:rgba(255,255,255,.96)!important;border:0!important;border-bottom:1px solid var(--ed-line)!important}
-.app .logo{background:#17243A!important;color:#fff!important}
-.app .avatar,.app .editorial-profile-button{background:#EAF0FF!important;color:#4359C2!important;border:1px solid #DCE5FF!important}
-.app footer{background:rgba(255,255,255,.97)!important;border-top:1px solid var(--ed-line)!important;box-shadow:0 -5px 20px rgba(23,36,58,.04)!important}
-.app footer button{color:#7A8496!important}
-.app footer button[style*="rgb(201, 155, 50)"],.app footer button[style*="#a87905"]{color:#5267D8!important}
-.app footer button[style*="rgb(201, 155, 50)"] .nav-icon,.app footer button[style*="#a87905"] .nav-icon{background:#EAF0FF!important}
-.app footer small{color:inherit!important}
-.app .section-back-link,.app .tasks-back-button,.app .tasks-fullscreen-back{color:#4359C2!important}
-.app .watch-page .watch-action-card{background:linear-gradient(145deg,#fff,#EEF2FF)!important;border:1px solid #DCE5FF!important;border-radius:22px!important}
-.app .watch-page .watch-action-card button.watch-play-button{background:radial-gradient(circle at 35% 25%,#7184E7 0%,#4359C2 55%,#17243A 100%)!important;border:3px solid #EAF0FF!important;color:#fff!important;box-shadow:0 0 0 7px rgba(82,103,216,.10),0 15px 30px rgba(23,36,58,.18)!important}
-.app .watch-page .watch-action-card button.watch-play-button :is(strong,small){color:#fff!important}
-.app .watch-page .watch-action-card button.watch-play-button :is(.watch-play-icon,.watch-tv-icon){background:#EAF0FF!important;color:#4359C2!important}
-.app .watch-page .watch-gold-dust i{background:#AAB7FF!important;box-shadow:0 0 8px rgba(170,183,255,.75)!important}
-.app .watch-page :is(.watch-progress-fill,.achievement-progress span,.rewards-progress-track span){background:#5267D8!important}
-.app .watch-page :is(.watch-progress-track,.achievement-progress,.rewards-progress-track){background:#E8ECF4!important}
-.app main .section :is(.history-positive,.success,.status-success,.achievement-status.unlocked,.tasks-provider-arrow,.tasks-community-meta strong){color:#4359C2!important}
-.app main .section .achievement-status.unlocked{background:#EAF0FF!important}
-.app main .section .admin-tabs button.active{color:#fff!important}
-.app main .section .invite-link-panel{background:#17243A!important;color:#fff!important}
-.app main .section .invite-link-panel :is(h1,h2,h3,p,small,strong,span){color:#fff!important}
-.app main .section .invite-link-panel>div{background:#F2F5FF!important;color:#243653!important}
-.app main .section .invite-link-panel>div *{color:#243653!important;overflow-wrap:anywhere}
-.app main .section :is(.editorial-home-actions,.editorial-routine-list,.editorial-daily-card,.profile-quick-stats,.achievement-grid,.admin-grid){min-width:0}
-.app main .section :is(.editorial-home-actions,.editorial-routine-list)>button{min-width:0;overflow-wrap:anywhere}
-.app main .section .editorial-daily-card{background:#EEF2FF!important;border:1px solid #DCE5FF!important}
-.app main .section .editorial-daily-card :is(h3,p,strong,small){color:#243653!important}
-.app main .section .editorial-goal-ring strong{color:#4359C2!important}
-.app main .section .editorial-goal-ring:before{background:#EEF2FF!important}
-.app main .section .editorial-daily-card>button{color:#4359C2!important}
-.app main .section :is(.editorial-section-heading>button,.editorial-home-actions button,.editorial-routine-list>button,.editorial-balance-bottom button){font-family:inherit}
-.app main .section .editorial-home-actions button{min-height:76px;align-content:center}
-.app main .section .editorial-home-actions button strong{color:#17243A!important}
-.app main .section .editorial-home-actions button small{color:#657187!important}
-.app main .section .editorial-routine-list strong{color:#17243A!important}
-.app main .section .editorial-routine-list small{color:#657187!important}
-.app main .section .editorial-home-footer p{color:#657187!important}
-.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading) *{overflow-wrap:anywhere}
-.app main .section :is(.activity-info,.tasks-provider-copy,.achievement-badge-copy,.editorial-daily-copy,.editorial-greeting>div){min-width:0}
-.app main .section :is(.activity-info,.tasks-provider-copy,.achievement-badge-copy) :is(strong,small,span){overflow-wrap:anywhere}
-.app main .section :is(.profile-details-card,.withdraw-form,.withdraw-history,.achievement-grid,.activity-history-list,.admin-grid){width:100%;max-width:100%}
-.app main .section :is(.tasks-provider-card,.activity,.invite-person-card,.achievement-badge-card){display:flex;align-items:flex-start;gap:12px}
-.app main .section .achievement-badge-card{flex-wrap:wrap}
-.app main .section .achievement-badge-card .achievement-progress{flex:0 0 100%}
-@media(max-width:380px){
-  .app main{padding-left:15px!important;padding-right:15px!important}
-  .editorial-greeting h1{font-size:26px!important}
-  .editorial-balance-card{padding:19px}
+.app main .section :is(.notice,.earn-note,.withdraw-info-strip,.profile-security-note,.success-banner) :is(p,small,strong){color:#DDFBFF!important}
+.app main .section :is(.activity-icon,.tasks-provider-icon,.profile-quick-icon,.profile-heading-icon,.achievement-trophy,.achievement-badge-icon,.withdraw-method-icon,.checkin-icon,.quick-action-icon,.earn-option-icon){
+  display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(145deg,rgba(139,114,255,.2),rgba(84,217,232,.1))!important;
+  color:var(--pg-cyan)!important;border:1px solid rgba(139,114,255,.22)!important;border-radius:13px!important
+}
+.app main .section :is(.history-positive,.success,.status-success,.tasks-community-meta strong){color:var(--pg-good)!important}
+.app main .section .balance:not(.editorial-balance-card){background:linear-gradient(145deg,#202D49,#141C30)!important;color:var(--pg-ink)!important;border:1px solid var(--pg-line)!important;border-radius:18px!important}
+.app main .section .balance :is(h1,h2,h3,strong,p,small,span){color:inherit}
+.app main .section :is(.balance-atm-card,.atm-card-brand,.atm-card-label,.atm-card-mark){color:#fff!important}
+.app main .section .atm-card-chip{background:linear-gradient(135deg,#D8E2FF,#7F91C5)!important}
+.app main .section :is(.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.wallet-hero){
+  padding:20px!important;background:linear-gradient(135deg,#30275F 0%,#1A2444 60%,#123443 100%)!important;
+  border:1px solid rgba(139,114,255,.28)!important;border-radius:21px!important;box-shadow:0 14px 30px rgba(0,0,0,.2)!important
+}
+.app main .section :is(.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.wallet-hero) :is(h1,h2,h3,h4,p,small,strong,span,label){color:#fff!important}
+.app main .section .profile-member-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;background:rgba(84,217,232,.13)!important;color:#A8F5FC!important;border:1px solid rgba(84,217,232,.25)}
+.app main .section .profile-member-pill i{width:6px;height:6px;border-radius:50%;background:var(--pg-good)}
+.app main .section .profile-avatar{border:3px solid rgba(84,217,232,.6);box-shadow:0 0 0 5px rgba(84,217,232,.1)}
+.app main .section .profile-verified-line{color:#A8F5FC!important}
+.app main .section .profile-quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 20px}
+.app main .section .profile-details-heading,.app main .section .achievement-heading,.app main .section .withdraw-history-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px
+}
+.app main .section .profile-details-lock{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid var(--pg-line);border-radius:99px;color:var(--pg-cyan)!important;font-size:10px}
+.app main .section .profile-info-row,.app main .section .profile-info-row *{min-width:0}
+.app main .section .profile-info-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--pg-line)}
+.app main .section .profile-info-row:last-child{border-bottom:0}
+.app main .section .profile-info-copy :is(strong,small){display:block;overflow-wrap:anywhere}
+.app main .section .achievement-section{padding:16px!important;margin-top:18px}
+.app main .section .achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app main .section .achievement-badge-card{
+  position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto auto;
+  align-items:center;gap:9px 10px;padding:13px!important;overflow:hidden
+}
+.app main .section .achievement-badge-icon{
+  width:42px;height:42px;display:grid;place-items:center;grid-row:1;grid-column:1;
+  border-radius:13px!important;background:linear-gradient(145deg,#342C65,#1C3150)!important;
+  border:1px solid rgba(139,114,255,.32)!important;color:#B9AEFF!important;font-size:21px
+}
+.app main .section .achievement-badge-copy{grid-row:1;grid-column:2;min-width:0}
+.app main .section .achievement-badge-copy strong{display:block;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.app main .section .achievement-badge-copy small{display:block;margin-top:3px;font-size:9px;line-height:1.35}
+.app main .section .achievement-status{
+  grid-column:1/-1;justify-self:start;padding:4px 7px;border-radius:99px;
+  background:rgba(163,174,197,.1)!important;color:#A3AEC5!important;border:1px solid var(--pg-line);
+  font-size:8px!important;font-weight:800;letter-spacing:.7px
+}
+.app main .section .achievement-status.unlocked{background:rgba(84,217,232,.12)!important;color:#8CF0F5!important;border-color:rgba(84,217,232,.28)!important}
+.app main .section .achievement-progress{grid-column:1/-1;height:5px;border-radius:99px;background:#0B1222!important;overflow:hidden}
+.app main .section .achievement-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pg-violet),var(--pg-cyan))!important}
+.app main .section .achievement-progress-label{grid-column:1/-1;font-size:9px!important;color:var(--pg-muted)!important}
+.app main .section .tasks-provider-list,.app main .section .earn-options-grid{display:grid;grid-template-columns:1fr;gap:11px}
+.app main .section .tasks-provider-card,.app main .section .earn-option{display:flex;align-items:center;gap:13px;padding:15px!important;min-width:0}
+.app main .section .tasks-provider-copy,.app main .section .earn-option-copy{flex:1;min-width:0}
+.app main .section .tasks-provider-copy strong,.app main .section .earn-option-copy strong{display:block;font-size:13px;color:var(--pg-ink)!important}
+.app main .section .tasks-provider-copy>span,.app main .section .earn-option-copy small{display:block;margin-top:4px;font-size:10px;line-height:1.45;color:var(--pg-muted)!important}
+.app main .section .tasks-provider-arrow,.app main .section .earn-option-arrow{color:var(--pg-cyan)!important}
+.app main .section .watch-action-card{
+  position:relative;overflow:hidden;padding:24px 18px!important;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(139,114,255,.23),transparent 60%),linear-gradient(145deg,#1B2642,#121A2D)!important;
+  border:1px solid rgba(139,114,255,.25)!important;border-radius:24px!important;box-shadow:var(--pg-shadow)!important
+}
+.app main .section .watch-play-button{
+  position:relative;background:radial-gradient(circle at 35% 25%,#A18DFF 0%,#7057E9 54%,#34276E 100%)!important;
+  border:5px solid rgba(220,215,255,.25)!important;color:#fff!important;
+  box-shadow:0 0 0 8px rgba(139,114,255,.12),0 16px 34px rgba(0,0,0,.3)!important;
+  animation:pg-pulse 3s ease-in-out infinite!important
+}
+.app main .section .watch-play-button :is(strong,small){color:#fff!important}
+.app main .section :is(.watch-play-icon,.watch-tv-icon){background:rgba(255,255,255,.16)!important;color:#fff!important}
+.app main .section .watch-orbit{border-color:rgba(84,217,232,.28)!important}
+.app main .section .watch-gold-dust i{background:var(--pg-cyan)!important;box-shadow:0 0 9px rgba(84,217,232,.7)!important}
+.app main .section :is(.watch-progress-track,.achievement-progress,.rewards-progress-track){background:#0B1222!important}
+.app main .section :is(.watch-progress-fill,.rewards-progress-track span){background:linear-gradient(90deg,var(--pg-violet),var(--pg-cyan))!important}
+.app main .section .activity-filter.active{background:rgba(139,114,255,.2)!important;color:#DCD5FF!important;border-color:rgba(139,114,255,.35)!important}
+.app main .section .admin-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.app main .section .admin-tabs button{padding:9px 12px!important}
+.app main .section .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app main .section .admin-grid>div{padding:13px}
+.app main .section .admin-grid :is(small,strong){color:var(--pg-ink)!important}
+.app main .section .invite-link-panel{padding:18px!important;background:linear-gradient(140deg,#30275F,#17243B)!important;border:1px solid rgba(139,114,255,.25)!important}
+.app main .section .invite-link-panel>div{background:#0C1426!important;color:#DDE4FF!important;border:1px solid var(--pg-line);overflow-wrap:anywhere}
+.app main .section .invite-link-panel>div *{color:#DDE4FF!important;overflow-wrap:anywhere}
+.app main .section .invite-link-panel :is(p,small){color:#C5CBE0!important}
+.app main .section .invite-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app footer{
+  position:fixed;z-index:80;left:50%;bottom:0;transform:translateX(-50%);
+  display:flex;justify-content:space-around;align-items:center;gap:4px;
+  width:min(100%,560px);min-height:calc(76px + env(safe-area-inset-bottom));
+  padding:8px 9px calc(8px + env(safe-area-inset-bottom))!important;
+  background:rgba(15,22,40,.96)!important;border:0!important;border-top:1px solid var(--pg-line)!important;
+  box-shadow:0 -12px 28px rgba(0,0,0,.22)!important;backdrop-filter:blur(20px)
+}
+.app footer button{
+  display:flex;flex:1;min-width:0;max-width:92px;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:6px 3px!important;border:0!important;border-radius:13px!important;background:transparent!important;
+  color:#8995AE!important;font-size:10px!important
+}
+.app footer button[style*="rgb(201, 155, 50)"],.app footer button[style*="#a87905"]{color:#B9AEFF!important}
+.app footer .nav-icon{width:36px;height:29px;display:grid;place-items:center;border-radius:10px;color:inherit}
+.app footer button[style*="rgb(201, 155, 50)"] .nav-icon,.app footer button[style*="#a87905"] .nav-icon{background:rgba(139,114,255,.18)!important;color:#B9AEFF!important}
+.app footer small{font-size:9px!important;font-weight:700!important;color:inherit!important}
+.app .section-back-link,.app .tasks-back-button,.app .tasks-fullscreen-back{background:transparent!important;border:0!important;color:var(--pg-cyan)!important;font-weight:700!important}
+.app .tasks-fullscreen-wall{background:var(--pg-bg)!important}
+.app .tasks-fullscreen-brand{background:var(--pg-panel)!important;color:var(--pg-ink)!important}
+.app .tasks-fullscreen-brand :is(span,strong,small){color:var(--pg-ink)!important}
+.app main .section :is(.withdraw-status,.history-status){display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;background:rgba(139,114,255,.13);color:#D0C7FF!important;font-size:9px;font-weight:800}
+.app main .section .withdraw-status.status-paid,.app main .section .withdraw-status.status-approved{background:rgba(101,214,176,.12);color:#80E5C0!important}
+.app main .section .withdraw-status.status-rejected{background:rgba(255,140,157,.12);color:#FF9EAD!important}
+.editorial-home{display:flex;flex-direction:column;gap:19px}
+.editorial-greeting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 1px}
+.editorial-greeting h1{margin:7px 0 4px;font:700 clamp(25px,7vw,31px) 'Space Grotesk',sans-serif!important;line-height:1.12;letter-spacing:-1px!important;color:var(--pg-ink)!important}
+.editorial-greeting p{margin:0;font-size:11px;color:var(--pg-muted)!important}
+.editorial-profile-button{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;overflow:hidden;border-radius:15px!important;background:linear-gradient(145deg,#30275F,#17243B)!important;color:var(--pg-cyan)!important;border:1px solid rgba(139,114,255,.4)!important}
+.editorial-profile-button img{width:100%;height:100%;object-fit:cover}
+.editorial-balance-card{
+  position:relative;overflow:hidden;padding:21px!important;border-radius:22px!important;
+  background:radial-gradient(circle at 100% 0%,rgba(84,217,232,.2),transparent 36%),linear-gradient(130deg,#30275F 0%,#1A2545 58%,#123441 100%)!important;
+  border:1px solid rgba(139,114,255,.32)!important;box-shadow:0 18px 36px rgba(0,0,0,.24)!important;color:#fff!important
+}
+.editorial-balance-card:after{content:"";position:absolute;width:160px;height:160px;right:-65px;bottom:-90px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 38px rgba(255,255,255,.02)}
+.editorial-balance-top,.editorial-balance-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.editorial-balance-top>span:first-child{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#C9D4F0!important}
+.editorial-card-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.1);font:700 18px 'Space Grotesk';color:#fff!important}
+.editorial-balance-value{position:relative;z-index:1;margin:17px 0 18px;font:700 clamp(36px,10vw,46px) 'Space Grotesk',sans-serif!important;letter-spacing:-1.8px;color:#fff!important;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.editorial-balance-value small{font:700 10px 'DM Sans';letter-spacing:1px;color:#BFD8F4!important}
+.editorial-balance-bottom{padding-top:13px;border-top:1px solid rgba(255,255,255,.18)}
+.editorial-balance-bottom>span{font-size:10px;color:#D1D9EE!important}
+.editorial-balance-bottom button{border:0;background:transparent;color:#A9F5FB!important;font-size:10px;font-weight:800;white-space:nowrap}
+.editorial-home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editorial-home-actions button{
+  display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;align-items:center;
+  min-width:0;min-height:76px;padding:12px 10px!important;text-align:left;
+  border:1px solid var(--pg-line)!important;border-radius:16px!important;background:var(--pg-panel)!important;color:var(--pg-ink)!important
+}
+.editorial-home-actions button>span{grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(139,114,255,.17);color:#C1B7FF}
+.editorial-home-actions button strong{font-size:11px;font-weight:800;color:var(--pg-ink)!important;overflow-wrap:anywhere}
+.editorial-home-actions button small{font-size:9px;color:var(--pg-muted)!important;overflow-wrap:anywhere}
+.editorial-home-actions .editorial-primary-action{background:linear-gradient(135deg,#6E57E8,#4939A8)!important;border-color:rgba(173,158,255,.35)!important;box-shadow:0 9px 22px rgba(110,87,232,.2)}
+.editorial-home-actions .editorial-primary-action strong,.editorial-home-actions .editorial-primary-action small{color:#fff!important}
+.editorial-section-heading{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.editorial-section-heading h2{margin:5px 0 0;font-size:19px!important;font-weight:700!important;color:var(--pg-ink)!important}
+.editorial-section-heading>button{border:0;background:transparent;color:var(--pg-cyan)!important;font-size:10px;font-weight:800;white-space:nowrap}
+.editorial-routine-list{display:flex;flex-direction:column;gap:9px}
+.editorial-routine-list>button{
+  display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:12px!important;
+  border:1px solid var(--pg-line)!important;border-radius:15px!important;background:linear-gradient(145deg,var(--pg-panel-2),var(--pg-panel))!important;text-align:left
+}
+.editorial-routine-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:rgba(84,217,232,.1);color:var(--pg-cyan)}
+.editorial-routine-list>button>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.editorial-routine-list strong{font-size:11px;color:var(--pg-ink)!important}
+.editorial-routine-list small{font-size:9px;color:var(--pg-muted)!important}
+.editorial-routine-arrow{font-size:17px;color:var(--pg-cyan)!important}
+.editorial-daily-card{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:11px;padding:15px!important;border:1px solid rgba(84,217,232,.2)!important;border-radius:18px!important;background:linear-gradient(130deg,rgba(84,217,232,.1),rgba(139,114,255,.1))!important}
+.editorial-daily-copy{min-width:0}
+.editorial-daily-copy h3{margin:6px 0 4px;font-size:16px!important;color:var(--pg-ink)!important}
+.editorial-daily-copy p{margin:0;font-size:9px;line-height:1.55;color:var(--pg-muted)!important}
+.editorial-goal-ring{width:60px;height:60px;display:grid;place-items:center;align-self:center;border-radius:50%;background:conic-gradient(var(--pg-cyan) var(--goal-progress),#28334B 0);position:relative}
+.editorial-goal-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#17243B}
+.editorial-goal-ring strong{position:relative;font:700 13px 'Space Grotesk';color:#fff!important}
+.editorial-goal-ring small{font-size:8px;color:var(--pg-cyan)!important}
+.editorial-daily-card>button{grid-column:1/-1;padding:10px 0 0;border:0;border-top:1px solid var(--pg-line);background:transparent;text-align:left;color:var(--pg-cyan)!important;font-size:10px;font-weight:800}
+.editorial-home-footer{padding:13px 2px 0;border-top:1px solid var(--pg-line)}
+.editorial-home-footer span{font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--pg-cyan)!important}
+.editorial-home-footer p{margin:6px 0 0;font-size:9px;line-height:1.55;color:var(--pg-muted)!important}
+.app :is(button,a,[role="button"]):focus-visible{outline:2px solid var(--pg-cyan)!important;outline-offset:3px}
+@keyframes pg-pulse{0%,100%{box-shadow:0 0 0 7px rgba(139,114,255,.11),0 16px 34px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 12px rgba(84,217,232,.08),0 18px 38px rgba(0,0,0,.32)}}
+@media(max-width:390px){
+  .app main{padding-left:14px!important;padding-right:14px!important}
+  .app main .section .achievement-grid{gap:8px}
+  .app main .section .achievement-badge-card{padding:10px!important;grid-template-columns:36px minmax(0,1fr);gap:8px}
+  .app main .section .achievement-badge-icon{width:36px;height:36px;font-size:18px}
+  .editorial-home{gap:16px}
   .editorial-home-actions{gap:8px}
-  .editorial-home-actions button{padding:11px 9px;column-gap:7px}
-  .app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading){padding:17px!important}
+  .editorial-home-actions button{grid-template-columns:31px minmax(0,1fr);column-gap:7px;padding:10px 8px!important}
+  .editorial-home-actions button>span{width:31px;height:31px}
 }
+@media(max-width:340px){.app main .section .achievement-grid{grid-template-columns:1fr}.app footer button{font-size:9px!important}}
 @media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
