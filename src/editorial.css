@@ -1730,3 +1730,181 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
   border-color:#756BFF!important;box-shadow:0 0 0 3px rgba(81,70,229,.12)!important;
 }
 .app footer{bottom:calc(12px + env(safe-area-inset-bottom))!important}
+
+
+/* HOME SCREEN FINISH — spacing, action icon clarity and scroll-safe navigation */
+.app main{
+  padding-bottom:calc(148px + env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom));
+}
+.app main .section.editorial-home{
+  display:flex!important;flex-direction:column!important;gap:20px!important;
+  padding-top:24px!important;padding-bottom:calc(30px + env(safe-area-inset-bottom))!important;
+}
+.app main .section.editorial-home .editorial-greeting{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;margin:0!important;padding:2px 2px 0!important;
+}
+.app main .section.editorial-home .editorial-greeting h1{
+  margin:12px 0 6px!important;font-size:clamp(29px,7vw,36px)!important;
+  line-height:1.12!important;letter-spacing:-.045em!important;color:#111827!important;
+}
+.app main .section.editorial-home .editorial-greeting p{
+  margin:0!important;font-size:14px!important;line-height:1.5!important;color:#667085!important;
+}
+.app main .section.editorial-home .editorial-profile-button{
+  flex:0 0 54px!important;width:54px!important;height:54px!important;
+  display:grid!important;place-items:center!important;border-radius:17px!important;
+  background:#EEF0FF!important;border:1px solid #D9DEFF!important;
+  color:#5146E5!important;box-shadow:0 5px 14px rgba(49,46,129,.08)!important;
+}
+.app main .section.editorial-home .editorial-balance-card{
+  margin:0!important;min-height:220px!important;padding:25px!important;
+  border-radius:26px!important;
+  background:linear-gradient(132deg,#5146E5 0%,#3730A3 64%,#123F59 100%)!important;
+  box-shadow:0 16px 34px rgba(49,46,129,.17)!important;
+}
+.app main .section.editorial-home .editorial-balance-top>span:first-child{
+  color:#E9EAFE!important;font-size:11px!important;letter-spacing:.22em!important;font-weight:800!important;
+}
+.app main .section.editorial-home .editorial-balance-value{
+  margin:22px 0 25px!important;color:#FFFFFF!important;font-size:clamp(46px,12vw,58px)!important;
+  line-height:1!important;font-weight:800!important;letter-spacing:-.05em!important;
+}
+.app main .section.editorial-home .editorial-balance-value small{
+  color:#DCE5FF!important;font-size:13px!important;letter-spacing:.12em!important;font-weight:800!important;
+}
+.app main .section.editorial-home .editorial-balance-bottom{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding-top:16px!important;border-top:1px solid rgba(255,255,255,.2)!important;
+}
+.app main .section.editorial-home .editorial-balance-bottom>span{
+  color:#F1F3FF!important;font-size:12px!important;font-weight:550!important;
+}
+.app main .section.editorial-home .editorial-balance-bottom button{
+  color:#A5F3FC!important;font-size:12px!important;font-weight:800!important;
+}
+.app main .section.editorial-home .editorial-home-actions{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+  margin:0!important;
+}
+.app main .section.editorial-home .editorial-home-actions>button{
+  min-width:0!important;min-height:88px!important;
+  display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;align-content:center!important;align-items:center!important;
+  column-gap:10px!important;row-gap:5px!important;padding:15px 12px!important;
+  text-align:left!important;border-radius:19px!important;
+}
+.app main .section.editorial-home .editorial-home-actions>button>span:first-child{
+  grid-column:1!important;grid-row:1 / span 2!important;
+  width:42px!important;height:42px!important;min-width:42px!important;
+  display:grid!important;place-items:center!important;border-radius:14px!important;
+  background:#FFFFFF!important;border:1px solid rgba(255,255,255,.7)!important;
+  color:#4338CA!important;-webkit-text-fill-color:#4338CA!important;
+}
+.app main .section.editorial-home .editorial-home-actions>button>span:first-child svg{
+  width:23px!important;height:23px!important;stroke:#4338CA!important;color:#4338CA!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-primary-action{
+  background:linear-gradient(135deg,#5B50EF 0%,#4338CA 100%)!important;
+  border:1px solid #4338CA!important;box-shadow:0 9px 20px rgba(81,70,229,.2)!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-primary-action :is(strong,small){
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:1!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-secondary-action{
+  background:#FFFFFF!important;border:1px solid #DCE2EF!important;
+  box-shadow:0 7px 18px rgba(16,24,40,.055)!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-secondary-action>span:first-child{
+  background:#EEF0FF!important;border-color:#D9DEFF!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-secondary-action>span:first-child svg{
+  stroke:#5146E5!important;color:#5146E5!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-secondary-action strong{
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+}
+.app main .section.editorial-home .editorial-home-actions>.editorial-secondary-action small{
+  color:#596579!important;-webkit-text-fill-color:#596579!important;
+}
+.app main .section.editorial-home .editorial-home-actions>button strong{
+  min-width:0!important;font-size:13px!important;line-height:1.25!important;font-weight:800!important;
+}
+.app main .section.editorial-home .editorial-home-actions>button small{
+  min-width:0!important;font-size:10px!important;line-height:1.35!important;font-weight:600!important;
+}
+.app main .section.editorial-home .editorial-section-heading{
+  margin:4px 0 0!important;align-items:center!important;
+}
+.app main .section.editorial-home .editorial-section-heading h2{
+  color:#111827!important;font-size:18px!important;letter-spacing:-.025em!important;
+}
+.app main .section.editorial-home .editorial-routine-list{gap:10px!important}
+.app main .section.editorial-home .editorial-routine-list>button{
+  min-height:68px!important;padding:13px!important;border-radius:17px!important;
+  background:#FFFFFF!important;border:1px solid #E2E7F0!important;
+  box-shadow:0 5px 14px rgba(16,24,40,.035)!important;
+}
+.app main .section.editorial-home .editorial-routine-icon{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  display:grid!important;place-items:center!important;border-radius:14px!important;
+  background:#EAF8FB!important;color:#087E9B!important;border:1px solid #D5F0F5!important;
+}
+.app main .section.editorial-home .editorial-routine-list strong{
+  color:#172033!important;font-size:13px!important;font-weight:800!important;
+}
+.app main .section.editorial-home .editorial-routine-list small{
+  color:#667085!important;font-size:11px!important;
+}
+.app footer{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;width:min(calc(100% - 28px),532px)!important;
+  min-height:76px!important;padding:9px 10px!important;
+  display:flex!important;align-items:center!important;justify-content:space-around!important;
+  gap:4px!important;border:1px solid rgba(222,228,240,.95)!important;
+  border-radius:23px!important;background:rgba(255,255,255,.97)!important;
+  box-shadow:0 10px 30px rgba(16,24,40,.13)!important;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:100!important;
+}
+.app footer button{
+  flex:1 1 0!important;min-width:0!important;min-height:56px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;padding:4px 2px!important;border:0!important;border-radius:15px!important;
+  background:transparent!important;color:#667085!important;-webkit-text-fill-color:#667085!important;
+}
+.app footer button .nav-icon{
+  width:38px!important;height:34px!important;display:grid!important;place-items:center!important;
+  border-radius:12px!important;background:transparent!important;color:inherit!important;
+}
+.app footer button .nav-icon svg{width:22px!important;height:22px!important}
+.app footer button small{
+  display:block!important;color:inherit!important;-webkit-text-fill-color:inherit!important;
+  font-size:10px!important;line-height:1.1!important;font-weight:700!important;
+}
+.app footer button.active,.app footer button[aria-current="page"]{
+  color:#4338CA!important;-webkit-text-fill-color:#4338CA!important;
+}
+.app footer button.active .nav-icon,.app footer button[aria-current="page"] .nav-icon{
+  background:#EEF0FF!important;color:#5146E5!important;
+  box-shadow:inset 0 0 0 1px #D9DEFF!important;
+}
+@media(max-width:390px){
+ .app main{padding-left:14px!important;padding-right:14px!important;padding-bottom:calc(154px + env(safe-area-inset-bottom))!important}
+ .app main .section.editorial-home{gap:17px!important;padding-top:19px!important}
+ .app main .section.editorial-home .editorial-balance-card{min-height:205px!important;padding:21px!important}
+ .app main .section.editorial-home .editorial-home-actions{gap:9px!important}
+ .app main .section.editorial-home .editorial-home-actions>button{
+   min-height:82px!important;grid-template-columns:36px minmax(0,1fr)!important;
+   column-gap:8px!important;padding:12px 9px!important;border-radius:17px!important
+ }
+ .app main .section.editorial-home .editorial-home-actions>button>span:first-child{width:36px!important;height:36px!important;min-width:36px!important}
+ .app main .section.editorial-home .editorial-home-actions>button strong{font-size:12px!important}
+ .app main .section.editorial-home .editorial-home-actions>button small{font-size:9px!important}
+ .app footer{width:calc(100% - 20px)!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+ .app footer button small{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .app main .section.editorial-home *, .app footer *{transition:none!important;animation:none!important}
+}
