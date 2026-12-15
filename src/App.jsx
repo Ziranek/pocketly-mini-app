@@ -18,7 +18,21 @@ const PocketIcon = ({ name, size = 20, strokeWidth = 1.8 }) => {
     mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>,
     id: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16c.8-2 5.2-2 6 0m3-5h3m-3 3h3"/></>,
     globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></>,
-    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>
+    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,
+    sparkles: <><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 3l.7 1.3L7 5l-1.3.7L5 7l-.7-1.3L3 5l1.3-.7L5 3Z"/></>,
+    chart: <><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-7"/><path d="M16 6h3v3"/></>,
+    ticket: <><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Z"/><path d="M13 8v2m0 4v2"/></>,
+    trophy: <><path d="M8 21h8m-4-4v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></>,
+    target: <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m16 8 5-5"/></>,
+    flame: <><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 3-2 4-2 4 0-4-2-7-5-9 1 5-3 7-3 12 0 4 3 7 7 7Z"/><path d="M12 22c-2 0-3-2-3-4 0-1 1-3 2-4 0 2 2 2 2 4s0 3-1 4Z"/></>,
+    medal: <><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M10 9l1.3 1.3L14 7.5"/></>,
+    coins: <><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3 1.2 0 2.3-.2 3.2-.5M3 12v5c0 1.7 2.7 3 6 3 1.2 0 2.3-.2 3.2-.5"/><ellipse cx="16" cy="15" rx="5" ry="2.5"/><path d="M11 15v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4"/></>,
+    calendar: <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m8 15 2 2 5-4"/></>,
+    "at-sign": <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M16 12v2a2 2 0 0 0 4 0v-2"/></>,
+    "id-card": <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 16c.8-2 6.2-2 7 0m3-6h3m-3 4h3"/></>,
+    lock: <><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></>,
+    plus: <><path d="M12 5v14M5 12h14"/></>,
+    "arrow-up-right": <><path d="M7 17 17 7M7 7h10v10"/></>
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...common}>{paths[name] || paths.home}</svg>;
 };
@@ -1054,9 +1068,9 @@ function App() {
 
     if (tab === "Tasks") {
       const providerCards = [
-        { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "🎯", tag: "POCKETLY TASKS" },
-        { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "🌐", tag: "PARTNER OFFERS" },
-        { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "⚡", tag: "OFFER PARTNER" },
+        { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "target", tag: "POCKETLY TASKS" },
+        { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "globe", tag: "PARTNER OFFERS" },
+        { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "sparkles", tag: "OFFER PARTNER" },
       ];
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
@@ -1074,7 +1088,7 @@ function App() {
             <div className="tasks-provider-list">
               {providerCards.map(provider => (
                 <button type="button" className={`tasks-provider-card tasks-provider-${provider.id}`} key={provider.id} onClick={() => setTaskProvider(provider.id)}>
-                  <span className="tasks-provider-icon" aria-hidden="true">{provider.icon}</span>
+                  <span className="tasks-provider-icon" aria-hidden="true"><PocketIcon name={provider.icon} size={25}/></span>
                   <span className="tasks-provider-copy"><small>{provider.tag}</small><strong>{provider.title}</strong><span>{provider.description}</span></span>
                   <span className="tasks-provider-arrow" aria-hidden="true">→</span>
                 </button>
@@ -1526,18 +1540,18 @@ function App() {
             {achievementsLoading && !achievementStats ? <div className="achievement-loading">Loading your achievements…</div> : (
               <div className="achievement-grid">
                 {[
-                  {id:"ad1",icon:"🎬",name:"First Watch",desc:"Complete your first rewarded ad",value:achievementStats?.ads||0,target:1},
-                  {id:"ad10",icon:"⚡",name:"Ad Explorer",desc:"Complete 10 rewarded ads",value:achievementStats?.ads||0,target:10},
-                  {id:"ad50",icon:"🌟",name:"Ad Champion",desc:"Complete 50 rewarded ads",value:achievementStats?.ads||0,target:50},
-                  {id:"task",icon:"🎯",name:"Task Finisher",desc:"Get your first task approved",value:achievementStats?.tasks||0,target:1},
-                  {id:"streak",icon:"🔥",name:"7-Day Streak",desc:"Reach a 7-day check-in streak",value:achievementStats?.bestStreak||0,target:7},
-                  {id:"invite",icon:"🤝",name:"Connector",desc:"Refer your first friend",value:achievementStats?.referrals||0,target:1},
-                  {id:"cashout",icon:"💳",name:"First Cashout",desc:"Receive your first paid withdrawal",value:achievementStats?.withdrawals||0,target:1}
+                  {id:"ad1",icon:"play",name:"First Watch",desc:"Complete your first rewarded ad",value:achievementStats?.ads||0,target:1},
+                  {id:"ad10",icon:"sparkles",name:"Ad Explorer",desc:"Complete 10 rewarded ads",value:achievementStats?.ads||0,target:10},
+                  {id:"ad50",icon:"trophy",name:"Ad Champion",desc:"Complete 50 rewarded ads",value:achievementStats?.ads||0,target:50},
+                  {id:"task",icon:"target",name:"Task Finisher",desc:"Get your first task approved",value:achievementStats?.tasks||0,target:1},
+                  {id:"streak",icon:"flame",name:"7-Day Streak",desc:"Reach a 7-day check-in streak",value:achievementStats?.bestStreak||0,target:7},
+                  {id:"invite",icon:"users",name:"Connector",desc:"Refer your first friend",value:achievementStats?.referrals||0,target:1},
+                  {id:"cashout",icon:"wallet",name:"First Cashout",desc:"Receive your first paid withdrawal",value:achievementStats?.withdrawals||0,target:1}
                 ].map(item => {
                   const unlocked = item.value >= item.target;
                   const progress = Math.min(100, item.value / item.target * 100);
                   return <div className={`achievement-badge-card${unlocked ? " is-unlocked" : ""}`} key={item.id}>
-                    <div className="achievement-badge-icon">{item.icon}</div>
+                    <div className="achievement-badge-icon"><PocketIcon name={item.icon} size={25}/></div>
                     <div className="achievement-badge-copy"><strong>{item.name}</strong><small>{item.desc}</small></div>
                     <span className={`achievement-status${unlocked ? " unlocked" : ""}`}>{unlocked ? "UNLOCKED" : "LOCKED"}</span>
                     <div className="achievement-progress"><span style={{width: `${progress}%`}} /></div>
