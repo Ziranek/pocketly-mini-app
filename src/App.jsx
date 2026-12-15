@@ -1618,7 +1618,7 @@ function App() {
     );
   };
 
-  const navigation  const navigation = isAdmin
+  const navigation = isAdmin
     ? [ { name: "Admin", icon: "settings" } ]
     : [
         { name: "Home", icon: "home" },
