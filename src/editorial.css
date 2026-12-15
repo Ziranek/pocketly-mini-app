@@ -408,3 +408,157 @@ body,button,input,select,textarea{font-family:Inter,-apple-system,BlinkMacSystem
  .app main .section .activity-info small{font-size:11px!important}
  .app footer button{min-width:0!important}
 }
+
+
+/* PROFILE + WALLET: page-specific colour tokens and consistent component treatment */
+.app main .section.profile-page,
+.app main .section.withdraw-page{
+  --page-bg:#F4F6FB;--page-card:#FFFFFF;--page-ink:#172033;--page-muted:#596579;
+  --page-border:#DFE5EF;--page-primary:#4F46E5;--page-primary-dark:#3730A3;
+  color:var(--page-ink)!important
+}
+.app main .section.profile-page .profile-page-heading,
+.app main .section.withdraw-page .withdraw-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;padding:20px!important;margin-bottom:16px!important;
+  border-radius:20px!important;background:#FFFFFF!important;border:1px solid var(--page-border)!important;
+  box-shadow:0 5px 16px rgba(25,39,70,.045)!important
+}
+.app main .section.profile-page .profile-page-heading :is(h1,h2,h3,p),
+.app main .section.withdraw-page .withdraw-heading :is(h1,h2,h3,p){color:var(--page-ink)!important}
+.app main .section.profile-page .profile-eyebrow,
+.app main .section.withdraw-page .watch-kicker{
+ display:inline-block!important;padding:5px 8px!important;border-radius:6px!important;
+ background:#EEF2FF!important;color:#4338CA!important;border:1px solid #DDE3FF!important;
+ font-size:9px!important;font-weight:850!important;letter-spacing:1.5px!important
+}
+.app main .section.profile-page .profile-heading-icon{
+ width:52px!important;height:52px!important;flex:0 0 52px!important;display:grid!important;place-items:center!important;
+ border-radius:15px!important;background:#EEF2FF!important;color:#4F46E5!important;border:1px solid #DDE3FF!important
+}
+.app main .section.profile-page .profile-hero-card{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ padding:22px 18px!important;margin:0 0 14px!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#4F46E5 0%,#3730A3 58%,#164E78 100%)!important;
+ border:1px solid #6675D8!important;box-shadow:0 10px 24px rgba(55,48,163,.16)!important;color:#FFFFFF!important
+}
+.app main .section.profile-page .profile-hero-card :is(h1,h2,h3,p,span,strong,small,div){color:#FFFFFF}
+.app main .section.profile-page .profile-hero-top{
+ width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important
+}
+.app main .section.profile-page .profile-member-pill{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+ padding:7px 10px!important;border-radius:99px!important;background:rgba(255,255,255,.14)!important;
+ border:1px solid rgba(255,255,255,.28)!important;color:#FFFFFF!important;font-size:10px!important;letter-spacing:1.1px!important
+}
+.app main .section.profile-page .profile-member-pill i{width:7px!important;height:7px!important;border-radius:50%!important;background:#8BE9F3!important}
+.app main .section.profile-page .profile-hero-mark{font-size:23px!important;font-weight:800!important;color:#FFFFFF!important}
+.app main .section.profile-page .profile-avatar{
+ width:88px!important;height:88px!important;display:grid!important;place-items:center!important;
+ margin:18px auto 12px!important;border-radius:50%!important;background:#FFFFFF!important;
+ border:4px solid rgba(255,255,255,.8)!important;box-shadow:0 0 0 4px rgba(165,180,252,.65)!important;color:#4338CA!important
+}
+.app main .section.profile-page .profile-avatar>span:first-child{color:#4338CA!important;font-size:30px!important;font-weight:800!important}
+.app main .section.profile-page .profile-avatar-check{background:#0891B2!important;color:#FFFFFF!important;border:2px solid #FFFFFF!important}
+.app main .section.profile-page .profile-hero-card h2{margin:5px 0!important;color:#FFFFFF!important;font-size:23px!important;font-weight:800!important;text-align:center!important}
+.app main .section.profile-page .profile-username{margin:2px 0 12px!important;color:#E5E9FF!important;text-align:center!important}
+.app main .section.profile-page .profile-verified-line{display:flex!important;align-items:center!important;gap:7px!important;color:#BDF5F6!important;font-size:12px!important;font-weight:700!important}
+.app main .section.profile-page .profile-quick-stats{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 22px!important
+}
+.app main .section.profile-page .profile-quick-stat{
+ display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;
+ padding:14px 12px!important;background:#FFFFFF!important;border:1px solid var(--page-border)!important;
+ border-radius:16px!important;box-shadow:0 4px 12px rgba(25,39,70,.04)!important
+}
+.app main .section.profile-page .profile-quick-icon{
+ width:38px!important;height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center!important;
+ border-radius:12px!important;background:#EEF2FF!important;color:#4F46E5!important;border:1px solid #DDE3FF!important
+}
+.app main .section.profile-page .profile-quick-stat :is(small,strong,em){display:block!important;color:#172033!important}
+.app main .section.profile-page .profile-quick-stat small{font-size:8px!important;letter-spacing:.8px!important;color:#667085!important}
+.app main .section.profile-page .profile-quick-stat strong{margin-top:4px!important;font-size:14px!important;font-weight:800!important;overflow-wrap:anywhere}
+.app main .section.profile-page .profile-quick-stat em{display:inline!important;color:#4338CA!important;font-size:9px!important;font-style:normal!important}
+.app main .section.profile-page .profile-details-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:20px 2px 10px!important
+}
+.app main .section.profile-page .profile-details-heading :is(span,h3){color:#172033!important}
+.app main .section.profile-page .profile-details-heading>div>span{font-size:9px!important;font-weight:850!important;letter-spacing:1.4px!important;color:#4338CA!important}
+.app main .section.profile-page .profile-details-heading h3{margin:4px 0 0!important;font-size:18px!important;font-weight:800!important}
+.app main .section.profile-page .profile-details-lock{display:flex!important;align-items:center!important;gap:5px!important;padding:6px 9px!important;border-radius:99px!important;background:#EAF7F1!important;color:#087F5B!important;border:1px solid #C8E9DA!important;font-size:10px!important}
+.app main .section.profile-page .profile-details-card{
+ padding:5px 15px!important;background:#FFFFFF!important;border:1px solid var(--page-border)!important;
+ border-radius:18px!important;box-shadow:0 4px 14px rgba(25,39,70,.04)!important
+}
+.app main .section.profile-page .profile-details-card :is(.profile-row,.profile-info-row){
+ display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;
+ padding:13px 0!important;border-bottom:1px solid #EDF0F5!important
+}
+.app main .section.profile-page .profile-details-card :is(.profile-row,.profile-info-row):last-child{border-bottom:0!important}
+.app main .section.profile-page .profile-details-card :is(strong,b){color:#172033!important}
+.app main .section.profile-page .profile-details-card :is(small,p,span){color:#596579!important;overflow-wrap:anywhere}
+.app main .section.profile-page .profile-details-card :is(svg,.profile-info-icon){color:#4F46E5!important}
+.app main .section.profile-page .achievement-section{
+ margin-top:18px!important;padding:17px!important;background:#FFFFFF!important;
+ border:1px solid var(--page-border)!important;border-radius:18px!important;box-shadow:0 4px 14px rgba(25,39,70,.04)!important
+}
+.app main .section.profile-page .achievement-section :is(h2,h3,strong){color:#172033!important}
+.app main .section.profile-page .achievement-section :is(p,small){color:#596579!important}
+.app main .section.profile-page .achievement-trophy{background:#EEF2FF!important;color:#4F46E5!important;border:1px solid #DDE3FF!important}
+
+.app main .section.withdraw-page .withdraw-balance-card{
+ margin:0 0 13px!important;padding:20px!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#4F46E5 0%,#3730A3 60%,#164E78 100%)!important;
+ border:1px solid #6675D8!important;box-shadow:0 10px 24px rgba(55,48,163,.16)!important;color:#FFFFFF!important
+}
+.app main .section.withdraw-page .withdraw-balance-card :is(small,strong,em,span,b){color:#FFFFFF!important}
+.app main .section.withdraw-page .withdraw-balance-card>small{display:block!important;color:#E2E7FF!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.4px!important}
+.app main .section.withdraw-page .withdraw-balance-card>strong{display:block!important;margin:9px 0 16px!important;font-size:34px!important;line-height:1.1!important;font-weight:850!important;letter-spacing:-1px!important}
+.app main .section.withdraw-page .withdraw-balance-card em{font-size:12px!important;font-style:normal!important;color:#BDF5F6!important}
+.app main .section.withdraw-page .withdraw-minimum{
+ padding-top:13px!important;border-top:1px solid rgba(255,255,255,.22)!important
+}
+.app main .section.withdraw-page .withdraw-minimum>div:first-child{display:flex!important;justify-content:space-between!important;gap:10px!important}
+.app main .section.withdraw-page .withdraw-minimum>div:first-child span{color:#E2E7FF!important;font-size:11px!important}
+.app main .section.withdraw-page .withdraw-minimum>div:first-child b{color:#FFFFFF!important;font-size:11px!important}
+.app main .section.withdraw-page .withdraw-minimum>small{display:block!important;margin-top:8px!important;color:#DDE5FF!important;font-size:10px!important}
+.app main .section.withdraw-page .rewards-progress-track{height:7px!important;overflow:hidden!important;border-radius:99px!important;background:rgba(255,255,255,.2)!important}
+.app main .section.withdraw-page .rewards-progress-track span{display:block!important;height:100%!important;border-radius:99px!important;background:#8BE9F3!important}
+.app main .section.withdraw-page .withdraw-info-strip{
+ display:flex!important;align-items:center!important;gap:11px!important;padding:13px 15px!important;margin-bottom:15px!important;
+ border-radius:14px!important;background:#EAF7FB!important;border:1px solid #CBEAF0!important;color:#155E75!important
+}
+.app main .section.withdraw-page .withdraw-info-strip :is(p,svg){color:#155E75!important}
+.app main .section.withdraw-page .withdraw-form,
+.app main .section.withdraw-page .withdraw-history{
+ padding:17px!important;margin:0 0 14px!important;border-radius:18px!important;
+ background:#FFFFFF!important;border:1px solid var(--page-border)!important;box-shadow:0 4px 14px rgba(25,39,70,.04)!important
+}
+.app main .section.withdraw-page .withdraw-form :is(h2,h3,strong,label){color:#172033!important}
+.app main .section.withdraw-page .withdraw-form :is(p,small){color:#596579!important}
+.app main .section.withdraw-page .withdraw-form-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:14px!important
+}
+.app main .section.withdraw-page .withdraw-form-heading h3{margin:0!important;font-size:17px!important;font-weight:800!important}
+.app main .section.withdraw-page .withdraw-form-heading small{padding:5px 8px!important;border-radius:99px!important;background:#EEF2FF!important;color:#4338CA!important;font-size:9px!important;font-weight:750!important}
+.app main .section.withdraw-page .withdraw-form label{display:block!important;margin:12px 0 6px!important;color:#344054!important;font-size:11px!important;font-weight:750!important}
+.app main .section.withdraw-page .withdraw-form :is(input,select,textarea){
+ width:100%!important;min-height:46px!important;padding:11px 12px!important;border-radius:11px!important;
+ background:#FFFFFF!important;color:#172033!important;border:1px solid #CBD5E1!important;font-size:14px!important
+}
+.app main .section.withdraw-page .withdraw-form :is(input,select,textarea)::placeholder{color:#8490A2!important}
+.app main .section.withdraw-page .withdraw-form :is(input,select,textarea):focus{border-color:#4F46E5!important;box-shadow:0 0 0 3px rgba(79,70,229,.12)!important;outline:0!important}
+.app main .section.withdraw-page .withdraw-form :is(button,.withdraw-submit){background:#4F46E5!important;color:#FFFFFF!important;border:1px solid #4338CA!important}
+.app main .section.withdraw-page .withdraw-success{
+ display:flex!important;align-items:center!important;gap:12px!important;padding:14px!important;margin-bottom:14px!important;
+ background:#EAF7F1!important;border:1px solid #C8E9DA!important;border-radius:15px!important
+}
+.app main .section.withdraw-page .withdraw-success :is(strong,small,span){color:#075E45!important}
+@media(max-width:390px){
+ .app main .section.profile-page .profile-quick-stats{gap:8px!important}
+ .app main .section.profile-page .profile-quick-stat{padding:11px 9px!important;gap:8px!important}
+ .app main .section.profile-page .profile-quick-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
+ .app main .section.profile-page .profile-quick-stat strong{font-size:12px!important}
+ .app main .section.profile-page .profile-hero-card{padding:18px 14px!important}
+ .app main .section.withdraw-page .withdraw-balance-card{padding:17px!important}
+}
