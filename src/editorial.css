@@ -1105,3 +1105,86 @@ html,body,#root,.app{background:var(--pk-bg)!important;color:var(--pk-ink)!impor
   width:clamp(184px,62vw,210px)!important;height:clamp(184px,62vw,210px)!important
  }
 }
+
+
+/* Cohesive premium gamified icon language across every Pocketly screen */
+.app .nav-icon,
+.app .earn-option-icon,
+.app .tasks-provider-icon,
+.app .activity-icon,
+.app .withdraw-method-icon,
+.app .profile-info-icon,
+.app .profile-heading-icon,
+.app .profile-quick-icon,
+.app .profile-details-lock,
+.app .profile-avatar-check,
+.app .editorial-routine-icon,
+.app .achievement-badge-icon,
+.app .profile-security-note>span,
+.app .watch-intro-mark,
+.app .watch-play-icon,
+.app .withdraw-success-icon{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;position:relative!important;isolation:isolate!important;
+ border:1px solid rgba(104,111,232,.20)!important;
+ background:linear-gradient(145deg,#F0F0FF 0%,#E5F7FF 100%)!important;
+ color:#5146E5!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 13px rgba(63,73,164,.09)!important
+}
+.app :is(.nav-icon,.earn-option-icon,.tasks-provider-icon,.activity-icon,.withdraw-method-icon,.profile-info-icon,.profile-heading-icon,.profile-quick-icon,.profile-details-lock,.profile-avatar-check,.editorial-routine-icon,.achievement-badge-icon,.profile-security-note>span,.watch-intro-mark,.watch-play-icon,.withdraw-success-icon) svg{
+ display:block!important;stroke:currentColor!important;color:inherit!important;overflow:visible!important
+}
+.app .nav-icon{
+ width:44px!important;height:44px!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#F8F8FF,#E5F6FF)!important;
+ border-color:#DCE2FA!important;color:#5961D9!important;
+ box-shadow:0 5px 12px rgba(51,61,145,.10),inset 0 1px 0 #FFFFFF!important
+}
+.app footer button[aria-current="page"] .nav-icon,
+.app footer button.active .nav-icon{
+ background:linear-gradient(145deg,#756BFF,#5146E5)!important;color:#FFFFFF!important;
+ border-color:#9A92FF!important;box-shadow:0 7px 16px rgba(81,70,229,.27),inset 0 1px 0 rgba(255,255,255,.35)!important
+}
+.app .earn-option-icon,.app .tasks-provider-icon,.app .activity-icon,.app .withdraw-method-icon{
+ width:52px!important;height:52px!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#F1F0FF,#DFF7FC)!important;
+ color:#5146E5!important;border-color:#D8DDF8!important;
+ box-shadow:0 7px 16px rgba(65,75,165,.11),inset 0 1px 0 #FFFFFF!important
+}
+.app .profile-info-icon,.app .profile-heading-icon,.app .profile-quick-icon,.app .editorial-routine-icon{
+ width:46px!important;height:46px!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#F0EFFF,#E1F8FC)!important;color:#5146E5!important
+}
+.app .achievement-badge-icon{
+ width:58px!important;height:58px!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#776DFF,#5146E5 58%,#168FAE)!important;
+ color:#FFFFFF!important;border:1px solid rgba(255,255,255,.55)!important;
+ box-shadow:0 8px 18px rgba(69,66,177,.22),inset 0 1px 0 rgba(255,255,255,.38)!important
+}
+.app .achievement-badge-icon svg{stroke:#FFFFFF!important}
+.app .tasks-provider-icon{width:58px!important;height:58px!important;border-radius:19px!important}
+.app .profile-security-note>span{width:44px!important;height:44px!important;border-radius:15px!important}
+.app .profile-details-lock{padding:7px 10px!important;border-radius:10px!important}
+.app .profile-avatar-check{width:22px!important;height:22px!important;border-radius:50%!important}
+.app .watch-intro-mark{width:44px!important;height:44px!important;border-radius:15px!important}
+.app .watch-play-icon{width:68px!important;height:68px!important;border-radius:50%!important}
+.app .withdraw-success-icon{width:58px!important;height:58px!important;border-radius:19px!important}
+.app .activity-icon svg,.app .earn-option-icon svg,.app .tasks-provider-icon svg,.app .withdraw-method-icon svg{
+ width:25px!important;height:25px!important;stroke-width:2!important
+}
+.app .nav-icon svg{width:22px!important;height:22px!important;stroke-width:2!important}
+.app .achievement-badge-icon svg{width:27px!important;height:27px!important;stroke-width:2!important}
+.app .profile-info-icon svg,.app .profile-heading-icon svg,.app .profile-quick-icon svg,.app .editorial-routine-icon svg{
+ width:22px!important;height:22px!important;stroke-width:2!important
+}
+.app button:has(>.nav-icon):active .nav-icon,
+.app .earn-option:active .earn-option-icon,
+.app .tasks-provider-card:active .tasks-provider-icon{
+ transform:translateY(1px) scale(.96)!important
+}
+.app :is(.nav-icon,.earn-option-icon,.tasks-provider-icon,.activity-icon,.withdraw-method-icon,.profile-info-icon,.profile-heading-icon,.profile-quick-icon,.editorial-routine-icon,.achievement-badge-icon){
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important
+}
+@media(prefers-reduced-motion:reduce){
+ .app :is(.nav-icon,.earn-option-icon,.tasks-provider-icon,.activity-icon,.withdraw-method-icon,.profile-info-icon,.profile-heading-icon,.profile-quick-icon,.editorial-routine-icon,.achievement-badge-icon){transition:none!important}
+}
