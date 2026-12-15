@@ -808,7 +808,7 @@ function App() {
     display: "block",
     fontSize: "13px",
     fontWeight: 700,
-    color: "#192c22",
+    color: "#172033",
     marginTop: "16px",
     marginBottom: "8px"
   };
@@ -820,7 +820,7 @@ function App() {
     border: "1px solid #dfe8e2",
     borderRadius: "11px",
     background: "#f9fbfa",
-    color: "#192c22",
+    color: "#172033",
     fontSize: "14px",
     outline: "none"
   };
@@ -865,21 +865,21 @@ function App() {
       <div className="admin-tabs">{[["overview","Overview"],["wallet","Wallet"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
       {adminSection === "overview" && <div className="admin-grid"><div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div><div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div><div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div></div>}
       {adminSection === "wallet" && <div style={{marginTop:18}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>Wallet overview</h3><p style={{color:"#718078",fontSize:13}}>Read-only financial monitoring across Pocketly.</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>Wallet overview</h3><p style={{color:"#66748C",fontSize:13}}>Read-only financial monitoring across Pocketly.</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
         {walletOverview?.metrics && <div className="admin-grid" style={{marginTop:14}}>
           <div><small>Points in circulation</small><strong>{Number(walletOverview.metrics.pointsInCirculation).toLocaleString()} PTS</strong></div>
           <div><small>Total rewards credited</small><strong>{Number(walletOverview.metrics.rewardsCredited).toLocaleString()} PTS</strong></div>
           <div><small>Pending withdrawals</small><strong>{walletOverview.metrics.pendingWithdrawals} · {Number(walletOverview.metrics.pendingPoints).toLocaleString()} PTS</strong></div>
           <div><small>Approved withdrawals</small><strong>{walletOverview.metrics.approvedWithdrawals} · {Number(walletOverview.metrics.approvedPoints).toLocaleString()} PTS</strong></div>
           <div><small>Paid withdrawals</small><strong>{walletOverview.metrics.paidWithdrawals} · {Number(walletOverview.metrics.paidPoints).toLocaleString()} PTS</strong></div>
-          <div style={{border:walletOverview.metrics.discrepancies?"1px solid #f0c36d":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
+          <div style={{border:walletOverview.metrics.discrepancies?"1px solid #54D9E8":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
         </div>}
         <div className="balance" style={{marginTop:16}}>
           <h3>Find a member wallet</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
           <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search members</button>
         </div>
         {walletLoading && <p>Loading wallet records…</p>}
-        {(walletOverview?.users||[]).map(user=><button key={user.telegram_id} className="activity" onClick={()=>{setSelectedWalletUser(user);loadWalletOverview(walletSearch,user.telegram_id);}} style={{width:"100%",textAlign:"left",marginTop:8,border: user.difference!==0?"1px solid #e5a83b":undefined}}>
+        {(walletOverview?.users||[]).map(user=><button key={user.telegram_id} className="activity" onClick={()=>{setSelectedWalletUser(user);loadWalletOverview(walletSearch,user.telegram_id);}} style={{width:"100%",textAlign:"left",marginTop:8,border: user.difference!==0?"1px solid #54D9E8":undefined}}>
           <div className="activity-info"><strong>{user.name} {user.username?("@"+user.username):""}</strong><small>ID: {user.telegram_id} · Balance: {user.points.toLocaleString()} PTS</small></div><b>{user.difference===0?"Balanced":(user.difference>0?"+":"")+user.difference.toLocaleString()+" PTS"}</b>
         </button>)}
         {selectedWalletUser && <div className="balance" style={{marginTop:14}}>
@@ -887,7 +887,7 @@ function App() {
           <h4 style={{marginTop:14}}>Recent transactions</h4>
           {(walletOverview?.transactions||[]).length===0?<small>No ledger transactions found.</small>:(walletOverview.transactions||[]).map((tx,i)=><div key={tx.id||i} className="activity"><div className="activity-info"><strong>{tx.transaction_type.replace(/_/g," ")}</strong><small>{new Date(tx.created_at).toLocaleString()}</small></div><b>{Number(tx.points)>0?"+":""}{Number(tx.points).toLocaleString()} PTS</b></div>)}
         </div>}
-        <p style={{fontSize:12,color:"#78867e",marginTop:12}}>This dashboard is read-only. It does not change member balances or transaction records.</p>
+        <p style={{fontSize:12,color:"#66748C",marginTop:12}}>This dashboard is read-only. It does not change member balances or transaction records.</p>
       </div>}
       {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
@@ -927,8 +927,8 @@ function App() {
               border: "1px solid #dce8df",
               borderRadius: "20px",
               padding: "9px 13px",
-              background: adminFilter === status ? "#a87905" : "#ffffff",
-              color: adminFilter === status ? "#ffffff" : "#192c22",
+              background: adminFilter === status ? "#5146E5" : "#ffffff",
+              color: adminFilter === status ? "#ffffff" : "#172033",
               textTransform: "capitalize"
             }}
           >
@@ -959,7 +959,7 @@ function App() {
           key={request.id}
           style={{
             background: "#ffffff",
-            border: "1px solid #e9dfc9",
+            border: "1px solid #E0E6F1",
             borderRadius: "18px",
             padding: "17px",
             marginTop: "15px"
@@ -1377,7 +1377,7 @@ function App() {
               marginTop: "12px",
               wordBreak: "break-all",
               fontSize: "13px",
-              color: "#a87905",
+              color: "#5146E5",
               fontWeight: 700
             }}>
               {getInviteLink() || "Loading your referral link..."}
@@ -1394,7 +1394,7 @@ function App() {
             <button
               className="action-button invite-share-button"
               onClick={inviteFriends}
-              style={{ marginTop: "10px", background: "#192c22" }}
+              style={{ marginTop: "10px", background: "#172033" }}
             >
               Invite friends
             </button>
@@ -1453,7 +1453,7 @@ function App() {
                     </small>
                     <div style={{
                       height: "6px",
-                      background: "#f5f0e5",
+                      background: "#EEF0FF",
                       borderRadius: "10px",
                       overflow: "hidden",
                       marginTop: "8px"
@@ -1461,14 +1461,14 @@ function App() {
                       <div style={{
                         height: "100%",
                         width: `${Math.min(person.ads_completed / 20 * 100, 100)}%`,
-                        background: "#a87905",
+                        background: "#5146E5",
                         borderRadius: "10px"
                       }} />
                     </div>
                     <small style={{
                       display: "block",
                       marginTop: "7px",
-                      color: person.qualified ? "#a87905" : "#817969",
+                      color: person.qualified ? "#5146E5" : "#817969",
                       fontWeight: 700
                     }}>
                       {person.qualified
@@ -1692,7 +1692,7 @@ function App() {
             maxWidth: "calc(100% - 32px)",
             padding: "13px 18px",
             borderRadius: "14px",
-            background: "#a87905",
+            background: "#5146E5",
             color: "#ffffff",
             boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
             fontSize: "14px",
@@ -1723,7 +1723,7 @@ function App() {
               setMessage("");
             }}
             style={{
-              color: tab === item.name ? "#a87905" : "#817969",
+              color: tab === item.name ? "#5146E5" : "#817969",
               fontWeight: tab === item.name ? "bold" : "normal",
               cursor: "pointer",
               border: "none",
