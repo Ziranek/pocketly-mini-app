@@ -1153,7 +1153,10 @@ function App() {
         <section className="section watch-page">
           <button className="section-back-link" onClick={() => setTab("Earn")}>← Back to Earn</button>
           <div className="watch-intro">
-            <span className="watch-kicker">POCKETLY REWARDS</span>
+            <div className="watch-intro-top">
+              <span className="watch-kicker">POCKETLY REWARDS</span>
+              <span className="watch-intro-mark" aria-hidden="true"><PocketIcon name="sparkles" size={20}/></span>
+            </div>
             <h2>Turn a moment into points.</h2>
             <p>Watch a sponsored advertisement. When the provider confirms a valued completion, your points are credited to your balance.</p>
             <div className="watch-stats">
