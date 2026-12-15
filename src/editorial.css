@@ -1,6 +1,6 @@
 /* Pocketly Editorial Light — complete interface system */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--ed-paper:#f8f7f4;--ed-white:#fff;--ed-ink:#242126;--ed-muted:#77717a;--ed-line:#e9e5e8;--ed-plum:#51394d;--ed-plum-deep:#382638;--ed-lilac:#eee8ee;--ed-sand:#f1ede7;--ed-shadow:0 12px 32px rgba(37,29,38,.055)}
+:root{--ed-paper:#F5F7FB;--ed-white:#fff;--ed-ink:#242126;--ed-muted:#77717a;--ed-line:#E4E9F1;--ed-plum:#5267D8;--ed-plum-deep:#17243A;--ed-lilac:#EAF0FF;--ed-sand:#f1ede7;--ed-shadow:0 12px 32px rgba(37,29,38,.055)}
 html,body,#root,.app{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
 body,button,input,select,textarea{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif!important}
 .app{max-width:560px!important;padding-bottom:calc(94px + env(safe-area-inset-bottom))!important;background:var(--ed-paper)!important}
@@ -9,7 +9,7 @@ body,button,input,select,textarea{font-family:'DM Sans',-apple-system,BlinkMacSy
 .logo:after{display:none!important}
 .topbar h2{font-size:18px!important;font-weight:700!important;letter-spacing:-.55px!important;color:var(--ed-ink)!important}
 .topbar small{font-size:10px!important;color:var(--ed-muted)!important;letter-spacing:.15px}
-.avatar{width:40px!important;height:40px!important;background:#eee8ee!important;border:1px solid #e1d8e1!important;box-shadow:none!important;color:var(--ed-plum)!important}
+.avatar{width:40px!important;height:40px!important;background:#EAF0FF!important;border:1px solid #e1d8e1!important;box-shadow:none!important;color:var(--ed-plum)!important}
 main{padding:25px 21px 34px!important}
 .app main .section{margin-top:0!important}
 .app main .section :is(h1,h2,h3,h4){font-family:'DM Sans',sans-serif!important;color:var(--ed-ink)!important;letter-spacing:-.65px}
@@ -102,71 +102,114 @@ main{padding:25px 21px 34px!important}
 
 
 
-/* FINAL EDITORIAL PALETTE LOCK — override legacy inline green/gold styling */
+/* POCKETLY — refined editorial light system
+   Palette: porcelain, midnight navy and clear periwinkle.
+   This layer intentionally avoids broad text-color overrides so content stays readable. */
 :root{
-  --ed-paper:#F7F5F2!important;
+  --ed-paper:#F5F7FB!important;
   --ed-white:#FFFFFF!important;
-  --ed-ink:#252229!important;
-  --ed-muted:#77717A!important;
-  --ed-line:#E7E1E6!important;
-  --ed-plum:#60465B!important;
-  --ed-plum-deep:#382A37!important;
-  --ed-lilac:#F0EAF0!important;
-  --ed-sand:#F0ECE7!important;
-  --ed-shadow:0 10px 28px rgba(45,34,45,.055)!important;
-  --pk-plum:#60465B!important;
-  --pk-plum-deep:#382A37!important;
-  --pk-plum-soft:#F0EAF0!important;
-  --pk-ink:#252229!important;
-  --pk-muted:#77717A!important;
-  --pk-line:#E7E1E6!important;
+  --ed-ink:#17243A!important;
+  --ed-muted:#657187!important;
+  --ed-line:#E4E9F1!important;
+  --ed-plum:#5267D8!important;
+  --ed-plum-deep:#17243A!important;
+  --ed-lilac:#EAF0FF!important;
+  --ed-sand:#F0F3F8!important;
+  --ed-shadow:0 10px 28px rgba(23,36,58,.06)!important;
 }
-html,body,#root,.app,main{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
-.app :is(button,a,[role="button"]){accent-color:var(--ed-plum)}
-.app :is(button,a,[role="button"]):focus-visible{outline:2px solid #A58A9F!important;outline-offset:3px}
-.app :is(.topbar,.app-header,.header,.bottom-nav,footer){background:rgba(255,255,255,.97)!important;border-color:var(--ed-line)!important}
-.app :is(.logo,.avatar,.editorial-profile-button){background:var(--ed-lilac)!important;color:var(--ed-plum)!important;border-color:#E4D9E3!important}
-.app :is(.logo){background:var(--ed-plum-deep)!important;color:#fff!important}
-.app main .section :is(h1,h2,h3,h4,h5,strong,label){color:var(--ed-ink)!important}
-.app main .section :is(p,small,.muted,.subtitle,.description){color:var(--ed-muted)!important}
+*,*::before,*::after{box-sizing:border-box}
+html,body,#root,.app{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
+body{margin:0;overflow-x:hidden}
+.app{width:100%!important;max-width:560px!important;margin:0 auto!important;overflow-x:hidden}
+.app main{width:100%!important;min-width:0!important;padding:24px 20px 34px!important}
+.app main .section{width:100%!important;min-width:0!important;max-width:100%!important;color:var(--ed-ink)}
+.app main .section :is(h1,h2,h3,h4,h5,strong,label){color:var(--ed-ink)}
+.app main .section :is(p,small,.muted,.subtitle,.description){color:var(--ed-muted)}
+.app main .section :is(button,a){font-family:inherit}
+.app main .section button{max-width:100%;white-space:normal;line-height:1.35}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading,.invite-hero,.profile-hero-card,.withdraw-balance-card,.admin-hero,.balance-card,.wallet-hero){
+  border-radius:20px!important;box-shadow:none!important
+}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading){
+  padding:22px!important;background:#fff!important;border:1px solid var(--ed-line)!important
+}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading) :is(h1,h2,h3,p,small){color:var(--ed-ink)!important}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div,.home-quick-card,.home-bonus-card,.home-lower-links button){
+  min-width:0!important;background:#fff!important;color:var(--ed-ink)!important;border:1px solid var(--ed-line)!important;border-radius:16px!important;box-shadow:none!important
+}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div) :is(h1,h2,h3,h4,strong,label){color:var(--ed-ink)!important}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div) :is(p,small,span){color:var(--ed-muted)}
 .app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero){
- background:linear-gradient(145deg,#493748 0%,#382A37 100%)!important;color:#fff!important;border:0!important
+  background:linear-gradient(145deg,#243653 0%,#17243A 100%)!important;color:#fff!important;border:0!important
 }
-.app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero) :is(h1,h2,h3,h4,p,small,strong,span,label){color:#fff!important}
+.app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero) :is(h1,h2,h3,h4,p,small,strong,span,label,em){color:#fff!important}
+.app main .section :is(.editorial-balance-card,.profile-hero-card,.withdraw-balance-card,.invite-hero,.invite-total-card,.admin-hero,.balance-card,.wallet-hero) :is(button,a){color:#fff!important}
 .app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-copy-button,.task-primary-button,.watch-start-button,.admin-tabs button.active){
- background:var(--ed-plum)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--ed-plum)!important;box-shadow:none!important
+  background:#5267D8!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #5267D8!important;border-radius:13px!important;box-shadow:none!important
 }
 .app main .section :is(.secondary-button,.outline-button,.share-button,.activity-filter,.admin-tabs button){
- background:#fff!important;color:var(--ed-plum)!important;-webkit-text-fill-color:var(--ed-plum)!important;border:1px solid var(--ed-line)!important
+  background:#fff!important;color:#344A9B!important;-webkit-text-fill-color:#344A9B!important;border:1px solid var(--ed-line)!important
 }
-.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.watch-balance-row,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.activity-history-list,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div,.home-quick-card,.home-bonus-card){
- background:#fff!important;color:var(--ed-ink)!important;border:1px solid var(--ed-line)!important;box-shadow:none!important
+.app main .section :is(.activity-icon,.tasks-provider-icon,.profile-quick-icon,.profile-heading-icon,.achievement-trophy,.achievement-badge-icon,.withdraw-method-icon,.checkin-icon,.quick-action-icon,.editorial-routine-icon,.editorial-home-actions button>span){
+  background:#EAF0FF!important;color:#4359C2!important;border-color:#DCE5FF!important
 }
-.app main .section :is(.activity-icon,.tasks-provider-icon,.profile-quick-icon,.profile-heading-icon,.achievement-trophy,.achievement-badge-icon,.withdraw-method-icon,.checkin-icon,.quick-action-icon){
- background:var(--ed-lilac)!important;color:var(--ed-plum)!important;border-color:#E4D9E3!important
-}
-.app main .section :is(.history-positive,.success,.status-success,.achievement-status.unlocked,.tasks-provider-arrow,.tasks-community-meta strong){color:var(--ed-plum)!important}
 .app main .section :is(.notice,.earn-note,.withdraw-info-strip,.profile-security-note,.success-banner){
- background:#F0EAF0!important;color:#493748!important;border:1px solid #E4D9E3!important
+  background:#EEF2FF!important;color:#243653!important;border:1px solid #DCE5FF!important;border-radius:14px!important
 }
-.app main .section :is(input,textarea,select){background:#fff!important;color:var(--ed-ink)!important;border:1px solid #DED7DE!important}
-.app main .section :is(input,textarea,select)::placeholder{color:#928A93!important}
-.app main .section :is(input,textarea,select):focus{border-color:#8D7188!important;box-shadow:0 0 0 3px rgba(96,70,91,.10)!important}
-.app footer button{color:#817983!important}
-.app footer button[style*="color: rgb(201, 155, 50)"],.app footer button[style*="#a87905"]{color:var(--ed-plum)!important}
-.app footer button[style*="color: rgb(201, 155, 50)"] .nav-icon,.app footer button[style*="#a87905"] .nav-icon{background:var(--ed-lilac)!important}
-.app .watch-page .watch-action-card button.watch-play-button{
- background:radial-gradient(circle at 35% 25%,#735C70 0%,#513C50 56%,#382A37 100%)!important;
- border:3px solid #EDE5ED!important;color:#fff!important;
- box-shadow:0 0 0 7px rgba(96,70,91,.10),0 15px 30px rgba(56,42,55,.20)!important
-}
+.app main .section :is(.notice,.earn-note,.withdraw-info-strip,.profile-security-note,.success-banner) :is(p,small,strong){color:#243653!important}
+.app main .section :is(input,textarea,select){width:100%;max-width:100%;min-width:0;background:#fff!important;color:var(--ed-ink)!important;border:1px solid #D7DFEB!important;border-radius:11px!important}
+.app main .section :is(input,textarea,select)::placeholder{color:#8490A3!important;opacity:1}
+.app main .section :is(input,textarea,select):focus{border-color:#7184E7!important;box-shadow:0 0 0 3px rgba(82,103,216,.12)!important;outline:0}
+.app .topbar{background:rgba(255,255,255,.96)!important;border:0!important;border-bottom:1px solid var(--ed-line)!important}
+.app .logo{background:#17243A!important;color:#fff!important}
+.app .avatar,.app .editorial-profile-button{background:#EAF0FF!important;color:#4359C2!important;border:1px solid #DCE5FF!important}
+.app footer{background:rgba(255,255,255,.97)!important;border-top:1px solid var(--ed-line)!important;box-shadow:0 -5px 20px rgba(23,36,58,.04)!important}
+.app footer button{color:#7A8496!important}
+.app footer button[style*="rgb(201, 155, 50)"],.app footer button[style*="#a87905"]{color:#5267D8!important}
+.app footer button[style*="rgb(201, 155, 50)"] .nav-icon,.app footer button[style*="#a87905"] .nav-icon{background:#EAF0FF!important}
+.app footer small{color:inherit!important}
+.app .section-back-link,.app .tasks-back-button,.app .tasks-fullscreen-back{color:#4359C2!important}
+.app .watch-page .watch-action-card{background:linear-gradient(145deg,#fff,#EEF2FF)!important;border:1px solid #DCE5FF!important;border-radius:22px!important}
+.app .watch-page .watch-action-card button.watch-play-button{background:radial-gradient(circle at 35% 25%,#7184E7 0%,#4359C2 55%,#17243A 100%)!important;border:3px solid #EAF0FF!important;color:#fff!important;box-shadow:0 0 0 7px rgba(82,103,216,.10),0 15px 30px rgba(23,36,58,.18)!important}
 .app .watch-page .watch-action-card button.watch-play-button :is(strong,small){color:#fff!important}
-.app .watch-page .watch-action-card button.watch-play-button :is(.watch-play-icon,.watch-tv-icon){background:#F0EAF0!important;color:var(--ed-plum)!important}
-.app .watch-page .watch-gold-dust i{background:#D8C7D6!important;box-shadow:0 0 8px rgba(216,199,214,.8)!important}
-.app .watch-page :is(.watch-progress-fill,.achievement-progress span,.rewards-progress-track span){background:var(--ed-plum)!important}
-.app .watch-page :is(.watch-progress-track,.achievement-progress,.rewards-progress-track){background:#EAE4E9!important}
-/* Inline legacy colour declarations must not leak through into the editorial theme. */
-.app [style*="#a87905"],.app [style*="#A87905"],.app [style*="rgb(201, 155, 50)"]{color:var(--ed-plum)!important;border-color:var(--ed-plum)!important}
-.app [style*="#192c22"],.app [style*="#26352d"],.app [style*="#718078"],.app [style*="#78867e"]{color:var(--ed-ink)!important}
-.app [style*="#dfe8e2"],.app [style*="#dce8df"],.app [style*="#f9fbfa"],.app [style*="#f4f7f5"]{background:var(--ed-lilac)!important;border-color:var(--ed-line)!important}
-.app [style*="#f0c36d"],.app [style*="#e5a83b"]{background:var(--ed-plum)!important;color:#fff!important}
+.app .watch-page .watch-action-card button.watch-play-button :is(.watch-play-icon,.watch-tv-icon){background:#EAF0FF!important;color:#4359C2!important}
+.app .watch-page .watch-gold-dust i{background:#AAB7FF!important;box-shadow:0 0 8px rgba(170,183,255,.75)!important}
+.app .watch-page :is(.watch-progress-fill,.achievement-progress span,.rewards-progress-track span){background:#5267D8!important}
+.app .watch-page :is(.watch-progress-track,.achievement-progress,.rewards-progress-track){background:#E8ECF4!important}
+.app main .section :is(.history-positive,.success,.status-success,.achievement-status.unlocked,.tasks-provider-arrow,.tasks-community-meta strong){color:#4359C2!important}
+.app main .section .achievement-status.unlocked{background:#EAF0FF!important}
+.app main .section .admin-tabs button.active{color:#fff!important}
+.app main .section .invite-link-panel{background:#17243A!important;color:#fff!important}
+.app main .section .invite-link-panel :is(h1,h2,h3,p,small,strong,span){color:#fff!important}
+.app main .section .invite-link-panel>div{background:#F2F5FF!important;color:#243653!important}
+.app main .section .invite-link-panel>div *{color:#243653!important;overflow-wrap:anywhere}
+.app main .section :is(.editorial-home-actions,.editorial-routine-list,.editorial-daily-card,.profile-quick-stats,.achievement-grid,.admin-grid){min-width:0}
+.app main .section :is(.editorial-home-actions,.editorial-routine-list)>button{min-width:0;overflow-wrap:anywhere}
+.app main .section .editorial-daily-card{background:#EEF2FF!important;border:1px solid #DCE5FF!important}
+.app main .section .editorial-daily-card :is(h3,p,strong,small){color:#243653!important}
+.app main .section .editorial-goal-ring strong{color:#4359C2!important}
+.app main .section .editorial-goal-ring:before{background:#EEF2FF!important}
+.app main .section .editorial-daily-card>button{color:#4359C2!important}
+.app main .section :is(.editorial-section-heading>button,.editorial-home-actions button,.editorial-routine-list>button,.editorial-balance-bottom button){font-family:inherit}
+.app main .section .editorial-home-actions button{min-height:76px;align-content:center}
+.app main .section .editorial-home-actions button strong{color:#17243A!important}
+.app main .section .editorial-home-actions button small{color:#657187!important}
+.app main .section .editorial-routine-list strong{color:#17243A!important}
+.app main .section .editorial-routine-list small{color:#657187!important}
+.app main .section .editorial-home-footer p{color:#657187!important}
+.app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading) *{overflow-wrap:anywhere}
+.app main .section :is(.activity-info,.tasks-provider-copy,.achievement-badge-copy,.editorial-daily-copy,.editorial-greeting>div){min-width:0}
+.app main .section :is(.activity-info,.tasks-provider-copy,.achievement-badge-copy) :is(strong,small,span){overflow-wrap:anywhere}
+.app main .section :is(.profile-details-card,.withdraw-form,.withdraw-history,.achievement-grid,.activity-history-list,.admin-grid){width:100%;max-width:100%}
+.app main .section :is(.tasks-provider-card,.activity,.invite-person-card,.achievement-badge-card){display:flex;align-items:flex-start;gap:12px}
+.app main .section .achievement-badge-card{flex-wrap:wrap}
+.app main .section .achievement-badge-card .achievement-progress{flex:0 0 100%}
+@media(max-width:380px){
+  .app main{padding-left:15px!important;padding-right:15px!important}
+  .editorial-greeting h1{font-size:26px!important}
+  .editorial-balance-card{padding:19px}
+  .editorial-home-actions{gap:8px}
+  .editorial-home-actions button{padding:11px 9px;column-gap:7px}
+  .app main .section :is(.page-heading,.tasks-heading,.watch-intro,.withdraw-heading,.profile-page-heading){padding:17px!important}
+}
+@media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
