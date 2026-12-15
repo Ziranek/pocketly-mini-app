@@ -1554,3 +1554,89 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
 @media(prefers-reduced-motion:reduce){
   .app *, .app *::before, .app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* FINAL COLOR CALIBRATION — semantic roles and accessible contrast */
+:root{
+  --pocket-brand:#5146E5;
+  --pocket-brand-hover:#4338CA;
+  --pocket-brand-deep:#312E81;
+  --pocket-brand-tint:#EEF0FF;
+  --pocket-brand-line:#D9DEFF;
+  --pocket-accent:#087E9B;
+  --pocket-accent-tint:#E8F8FC;
+  --pocket-text:#111827;
+  --pocket-text-secondary:#344054;
+  --pocket-text-muted:#667085;
+  --pocket-text-faint:#98A2B3;
+  --pocket-surface:#FFFFFF;
+  --pocket-surface-soft:#F7F8FC;
+  --pocket-border:#E4E8F0;
+  --pocket-success:#087A55;
+  --pocket-success-bg:#EAF7F1;
+  --pocket-warning:#9A6700;
+  --pocket-warning-bg:#FFF6DF;
+  --pocket-danger:#B42318;
+  --pocket-danger-bg:#FEF0EF;
+}
+.app{color:var(--pocket-text)!important}
+.app main .section :is(h1,h2,h3,h4,h5,strong,b){color:var(--pocket-text)}
+.app main .section :is(p,label,.description,.subtitle){color:var(--pocket-text-secondary)}
+.app main .section :is(small,.muted,.helper-text,.secondary-text){color:var(--pocket-text-muted)}
+.app main .section a:not(.action-button):not(.primary-button){color:var(--pocket-brand-hover)}
+.app main .section :is(.editorial-eyebrow,.profile-eyebrow,.watch-kicker){color:var(--pocket-brand-hover)!important}
+.app main .section :is(.home-quick-card,.home-bonus-card,.earn-option,.tasks-provider-card,.tasks-community-card,.activity,.withdraw-form,.withdraw-history,.withdraw-method,.withdraw-history-item,.profile-details-card,.achievement-section,.achievement-badge-card,.invite-person-card,.invite-stat-card,.invite-link-panel>div,.checkin-streak-card,.watch-progress-card,.watch-how,.watch-stats>div){
+ background:var(--pocket-surface)!important;
+ border-color:var(--pocket-border)!important;
+}
+.app main .section :is(.home-quick-card,.home-bonus-card,.earn-option,.tasks-provider-card,.tasks-community-card,.activity,.withdraw-form,.withdraw-history,.withdraw-method,.withdraw-history-item,.profile-details-card,.achievement-section,.achievement-badge-card,.invite-person-card,.invite-stat-card,.invite-link-panel>div,.checkin-streak-card,.watch-progress-card,.watch-how,.watch-stats>div) :is(h1,h2,h3,h4,strong,b){color:var(--pocket-text)!important}
+.app main .section :is(.home-quick-card,.home-bonus-card,.earn-option,.tasks-provider-card,.tasks-community-card,.activity,.withdraw-form,.withdraw-history,.withdraw-method,.withdraw-history-item,.profile-details-card,.achievement-section,.achievement-badge-card,.invite-person-card,.invite-stat-card,.invite-link-panel>div,.checkin-streak-card,.watch-progress-card,.watch-how,.watch-stats>div) :is(p,small,label,.muted){color:var(--pocket-text-muted)!important}
+.app main .section :is(.home-quick-icon,.earn-option-icon,.tasks-provider-icon,.activity-icon,.withdraw-method-icon,.profile-info-icon,.profile-quick-icon,.achievement-badge-icon,.editorial-routine-icon,.watch-intro-mark,.profile-heading-icon){
+ background:linear-gradient(145deg,#F0EFFF,#E8F8FC)!important;
+ color:var(--pocket-brand)!important;
+ border:1px solid #E0E5FF!important;
+}
+.app main .section :is(.home-quick-arrow,.earn-option-arrow,.tasks-provider-arrow,.editorial-routine-arrow,.profile-info-chevron){color:var(--pocket-brand)!important}
+.app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-share-button,.watch-start-button,.task-primary-button,.editorial-primary-action,.home-quick-primary){
+ background:linear-gradient(135deg,#635BFF 0%,#5146E5 55%,#3730A3 100%)!important;
+ border:1px solid #4338CA!important;
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+.app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-share-button,.watch-start-button,.task-primary-button,.editorial-primary-action,.home-quick-primary) :is(span,strong,small,b,svg){color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
+.app main .section :is(.secondary-button,.outline-button,.share-button,.section-back-link,.tasks-back-button,.tasks-fullscreen-back,.invite-copy-button){
+ background:#FFFFFF!important;border:1px solid #D8DEEA!important;
+ color:#344054!important;-webkit-text-fill-color:#344054!important;
+}
+.app main .section :is(.secondary-button,.outline-button,.share-button,.section-back-link,.tasks-back-button,.tasks-fullscreen-back,.invite-copy-button) :is(span,strong,small,svg){color:inherit!important;-webkit-text-fill-color:inherit!important}
+.app main .section :is(.activity-filter,.admin-tabs button){
+ background:#FFFFFF!important;border:1px solid var(--pocket-border)!important;color:#475467!important;
+}
+.app main .section :is(.activity-filter.active,.admin-tabs button.active){
+ background:var(--pocket-brand-tint)!important;border-color:#C9C7FF!important;color:var(--pocket-brand-hover)!important;
+}
+.app main .section :is(.activity-filter.active,.admin-tabs button.active) *{color:var(--pocket-brand-hover)!important}
+.app main .section :is(.history-positive,.status-success,.achievement-status.unlocked){color:var(--pocket-success)!important}
+.app main .section :is(.history-positive,.status-success,.achievement-status.unlocked){background:var(--pocket-success-bg)!important;border-color:#CDEBDD!important}
+.app main .section :is(.status-pending,.history-pending){color:var(--pocket-warning)!important;background:var(--pocket-warning-bg)!important;border-color:#F3E2B2!important}
+.app main .section :is(.status-failed,.status-error,.history-negative){color:var(--pocket-danger)!important;background:var(--pocket-danger-bg)!important;border-color:#F5D0CC!important}
+.app main .section :is(input,select,textarea){background:#FFFFFF!important;color:var(--pocket-text)!important;border-color:#D8DEEA!important}
+.app main .section :is(input,select,textarea)::placeholder{color:var(--pocket-text-faint)!important;opacity:1!important}
+.app main .section :is(input,select,textarea):focus{border-color:#8B83FF!important;box-shadow:0 0 0 3px rgba(81,70,229,.12)!important}
+.app footer{background:rgba(255,255,255,.96)!important;border:1px solid #E3E7F0!important}
+.app footer button{color:#667085!important;-webkit-text-fill-color:#667085!important}
+.app footer button small{color:inherit!important;-webkit-text-fill-color:inherit!important}
+.app footer button .nav-icon{color:#667085!important}
+.app footer button.active,.app footer button[aria-current="page"]{color:#4338CA!important;-webkit-text-fill-color:#4338CA!important}
+.app footer button.active .nav-icon,.app footer button[aria-current="page"] .nav-icon{background:#EEF0FF!important;color:#5146E5!important;box-shadow:inset 0 0 0 1px #D9DEFF!important}
+.app button:disabled{opacity:.56!important;filter:saturate(.55)}
+.app :is(.editorial-balance-card,.withdraw-balance-card,.profile-hero-card,.watch-action-card,.admin-dashboard .admin-hero,.invite-total-card){
+ background:linear-gradient(135deg,#5146E5 0%,#3730A3 62%,#123F59 100%)!important;
+ border-color:rgba(117,107,255,.55)!important;
+}
+.app :is(.editorial-balance-card,.withdraw-balance-card,.profile-hero-card,.watch-action-card,.admin-dashboard .admin-hero,.invite-total-card) :is(h1,h2,h3,p,span,strong,small,b,em){color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
+.app :is(.editorial-balance-card,.withdraw-balance-card,.profile-hero-card,.watch-action-card,.admin-dashboard .admin-hero,.invite-total-card) :is(small,p){color:#E5E9FF!important;-webkit-text-fill-color:#E5E9FF!important}
+.app :is(.editorial-balance-card,.withdraw-balance-card) :is(.editorial-balance-value,.balance){color:#FFFFFF!important}
+.app main .section :is(.watch-progress-fill,.rewards-progress-track>span,.achievement-progress>span){background:linear-gradient(90deg,#5146E5 0%,#756BFF 58%,#54D9E8 100%)!important}
+@media(prefers-contrast:more){
+ .app main .section :is(p,label,small,.muted){color:#344054!important}
+ .app main .section :is(button,a){text-decoration-thickness:2px}
+}
