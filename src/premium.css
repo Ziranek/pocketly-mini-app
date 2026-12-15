@@ -460,3 +460,130 @@ a { color: #98701c; }
   .admin-dashboard .admin-grid>div{padding:13px!important;min-height:88px!important}
   .admin-dashboard .admin-grid strong{font-size:22px!important}
 }
+
+
+/* Pocketly Signature finish — quieter luxury, sharper hierarchy, richer surfaces */
+:root {
+  --pk-ink:#171612;
+  --pk-muted:#777166;
+  --pk-paper:#f7f6f2;
+  --pk-line:#e9e3d6;
+  --pk-gold:#b98b2e;
+  --pk-gold-bright:#efd58f;
+  --pk-gold-soft:#f8f1df;
+  --pk-shadow:0 16px 42px rgba(35,29,17,.055);
+}
+.app {
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(214,181,103,.12),transparent 26%),
+    linear-gradient(180deg,#fbfaf7 0%,#f6f5f1 100%)!important;
+}
+.topbar {
+  min-height:112px!important;
+  padding-top:calc(58px + env(safe-area-inset-top))!important;
+  padding-bottom:14px!important;
+  border-bottom:1px solid rgba(185,139,46,.18)!important;
+  box-shadow:0 8px 28px rgba(33,28,17,.035)!important;
+}
+.logo {
+  width:50px!important;height:50px!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#f7e7b5 0%,#d8b45d 48%,#b48627 100%)!important;
+  border:1px solid rgba(145,105,27,.3)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 22px rgba(160,119,36,.19)!important;
+}
+.topbar h2 {font-size:21px!important;letter-spacing:-.8px!important;font-weight:780!important}
+.topbar small {font-size:12px!important;letter-spacing:.05px!important}
+.avatar {background:linear-gradient(145deg,#fffdf8,#f6f0e2)!important;border-color:#e8ddc5!important}
+main {padding-top:22px!important}
+.welcome {
+  position:relative!important;
+  padding:24px 21px 26px!important;
+  border-radius:27px!important;
+  border:1px solid #e8dfcc!important;
+  background:linear-gradient(155deg,#fff 0%,#fffefa 62%,#f8f2e5 100%)!important;
+  box-shadow:0 12px 32px rgba(36,29,16,.045),inset 0 1px 0 #fff!important;
+}
+.welcome > p:first-child {
+  padding:8px 12px!important;
+  font-size:9px!important;letter-spacing:1.55px!important;font-weight:800!important;
+  color:#8c6821!important;background:#faf5e8!important;border-color:#eee2c5!important;
+}
+.welcome h1 {
+  max-width:520px!important;
+  font-size:clamp(30px,7.5vw,37px)!important;
+  line-height:1.12!important;letter-spacing:-1.65px!important;font-weight:780!important;
+}
+.welcome p:last-child {font-size:15px!important;line-height:1.7!important;color:#777166!important}
+.balance {
+  position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(225,193,115,.58)!important;
+  border-radius:27px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(219,184,99,.22),transparent 42%),
+    radial-gradient(ellipse at 0% 100%,rgba(255,255,255,.055),transparent 45%),
+    linear-gradient(145deg,#24231f 0%,#171612 55%,#100f0c 100%)!important;
+  box-shadow:0 19px 42px rgba(24,21,15,.17),inset 0 1px 0 rgba(255,255,255,.11)!important;
+}
+.balance:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.035) 38%,transparent 57%);
+}
+.balance h1 {font-size:clamp(42px,11vw,54px)!important;letter-spacing:-2.4px!important;font-weight:800!important}
+.balance p,.balance small {letter-spacing:1.15px!important}
+.balance h1 span {
+  border-radius:11px!important;
+  background:linear-gradient(145deg,rgba(238,211,145,.18),rgba(171,126,35,.12))!important;
+  border-color:rgba(229,194,113,.38)!important;
+}
+.section {margin-top:27px!important}
+.section h3 {font-size:20px!important;letter-spacing:-.65px!important}
+.activity,.watch-stats>div,.watch-progress-card,.watch-how,.checkin-streak-card,
+.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,
+.profile-details-card,.achievement-section,.activity-history-list {
+  border-radius:21px!important;
+  border-color:#eae4d8!important;
+  box-shadow:0 8px 24px rgba(31,27,19,.038),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+.action-button {
+  min-height:54px!important;border-radius:16px!important;
+  background:linear-gradient(115deg,#f4dfaa 0%,#dfbd70 48%,#c89b42 100%)!important;
+  border:1px solid #c19a4a!important;
+  box-shadow:0 9px 20px rgba(157,117,39,.16),inset 0 1px 0 rgba(255,255,255,.75)!important;
+  letter-spacing:.15px!important;
+}
+footer {
+  padding-left:8px!important;padding-right:8px!important;
+  border-top:1px solid rgba(185,139,46,.19)!important;
+  box-shadow:0 -10px 30px rgba(32,27,18,.045)!important;
+}
+footer button {transition:color .2s ease,transform .2s ease!important}
+footer button:active {transform:translateY(-1px) scale(.97)!important}
+footer .nav-icon {background:transparent!important;border:1px solid transparent!important}
+footer button[style*="201, 155, 50"] .nav-icon,
+footer button[style*="#a87905"] .nav-icon {
+  background:linear-gradient(145deg,#fffaf0,#f5ebd2)!important;
+  border:1px solid #e9d8ae!important;
+  box-shadow:0 3px 9px rgba(154,117,42,.08)!important;
+}
+.watch-action-card {
+  border-color:#e5d5af!important;
+  background:radial-gradient(ellipse at 50% 0%,#fffefa,#f7f0df 78%)!important;
+  box-shadow:0 15px 34px rgba(125,91,25,.09),inset 0 1px 0 #fff!important;
+}
+.watch-play-button {
+  box-shadow:0 0 0 6px rgba(202,160,69,.13),0 18px 36px rgba(125,87,16,.23),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -8px 16px rgba(112,73,4,.18)!important;
+}
+.admin-dashboard .admin-hero,.invite-hero,.profile-hero-card {
+  background:radial-gradient(ellipse at 100% 0%,rgba(229,193,111,.24),transparent 40%),linear-gradient(145deg,#292720,#14130f)!important;
+  box-shadow:0 18px 38px rgba(22,19,13,.15),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.admin-dashboard .admin-grid>div {
+  background:linear-gradient(150deg,#fff,#fbf8f0)!important;
+  border-color:#e9e1d1!important;
+  box-shadow:0 9px 23px rgba(31,27,19,.045),inset 0 1px 0 #fff!important;
+}
+@media(max-width:390px) {
+  .welcome {padding:21px 17px 23px!important}
+  .welcome h1 {font-size:clamp(29px,7.6vw,34px)!important}
+  .balance {border-radius:24px!important}
+}
