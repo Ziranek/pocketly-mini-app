@@ -587,3 +587,132 @@ footer button[style*="#a87905"] .nav-icon {
   .welcome h1 {font-size:clamp(29px,7.6vw,34px)!important}
   .balance {border-radius:24px!important}
 }
+
+
+/* Pocketly layout system — five clear destinations and a balanced mobile home */
+main {
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  padding-left:clamp(16px,4.5vw,26px)!important;
+  padding-right:clamp(16px,4.5vw,26px)!important;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;
+}
+.home-welcome {margin-bottom:17px!important}
+.home-welcome h1 {max-width:460px!important}
+.home-quick-section {margin:27px 0 20px!important}
+.home-section-heading {
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 2px 13px!important;
+}
+.home-section-heading h3 {margin:4px 0 0!important;font-size:21px!important;letter-spacing:-.7px!important}
+.home-section-heading>button {
+  border:0!important;background:transparent!important;color:#98701c!important;
+  font-size:12px!important;font-weight:750!important;padding:8px 0!important;
+}
+.home-quick-grid {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:11px!important;
+}
+.home-quick-card {
+  min-width:0!important;min-height:132px!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:flex-start!important;gap:7px!important;text-align:left!important;
+  padding:16px!important;border:1px solid #e9e2d5!important;border-radius:20px!important;
+  background:linear-gradient(155deg,#fff 0%,#fffefa 100%)!important;color:#211f1a!important;
+  box-shadow:0 7px 20px rgba(35,29,17,.045),inset 0 1px 0 #fff!important;
+}
+.home-quick-card:active {transform:scale(.985)!important}
+.home-quick-card .home-quick-icon {
+  width:39px!important;height:39px!important;display:grid!important;place-items:center!important;
+  border-radius:13px!important;background:linear-gradient(145deg,#fff9e9,#f4e8ca)!important;
+  border:1px solid #ecdfbd!important;color:#9a741f!important;margin-bottom:3px!important;
+}
+.home-quick-card strong {font-size:14px!important;line-height:1.25!important;font-weight:760!important;letter-spacing:-.2px!important}
+.home-quick-card small {font-size:11px!important;color:#817969!important;line-height:1.35!important}
+.home-quick-primary {background:linear-gradient(145deg,#292720,#171612)!important;border-color:#5b4a27!important;color:#fff!important}
+.home-quick-primary .home-quick-icon {background:linear-gradient(145deg,#f7e4ae,#d6ad53)!important;color:#332713!important;border-color:#d5b466!important}
+.home-quick-primary small {color:#e0d7c4!important}
+.home-bonus-card {
+  display:flex!important;flex-direction:column!important;gap:15px!important;
+  margin:20px 0!important;padding:21px!important;border-radius:22px!important;
+  border:1px solid #e7dcc4!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(219,184,99,.17),transparent 48%),linear-gradient(145deg,#fffefa,#f8f2e5)!important;
+  box-shadow:0 9px 25px rgba(35,29,17,.045),inset 0 1px 0 #fff!important;
+}
+.home-bonus-card h3 {margin:7px 0 5px!important;font-size:19px!important;letter-spacing:-.6px!important}
+.home-bonus-card p {margin:0!important;color:#777166!important;font-size:13px!important;line-height:1.55!important}
+.home-bonus-card .action-button {width:100%!important;margin:0!important}
+.home-lower-links {
+  display:flex!important;flex-direction:column!important;gap:9px!important;margin:20px 0 8px!important;
+}
+.home-lower-links>button {
+  width:100%!important;display:flex!important;align-items:center!important;gap:12px!important;
+  min-height:70px!important;padding:12px 14px!important;text-align:left!important;
+  border:1px solid #eae4d8!important;border-radius:17px!important;background:#fff!important;
+  color:#211f1a!important;box-shadow:0 5px 15px rgba(35,29,17,.035)!important;
+}
+.home-lower-icon {
+  width:39px!important;height:39px!important;display:grid!important;place-items:center!important;
+  border-radius:13px!important;background:#f8f1df!important;color:#98701c!important;
+}
+.home-lower-links>button>span:nth-child(2) {display:flex!important;flex:1!important;flex-direction:column!important;gap:3px!important}
+.home-lower-links strong {font-size:13px!important}
+.home-lower-links small {font-size:11px!important;color:#817969!important}
+.home-lower-links b {color:#98701c!important;font-size:17px!important}
+.earn-hub {padding-top:8px!important}
+.page-heading {margin:0 0 19px!important}
+.page-heading h2 {margin:7px 0!important;font-size:27px!important;line-height:1.15!important;letter-spacing:-1px!important;color:#201e19!important}
+.page-heading p {margin:0!important;color:#777166!important;font-size:14px!important;line-height:1.6!important}
+.earn-balance-strip {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  margin:0 0 16px!important;padding:17px 18px!important;border:1px solid #e8ddc5!important;
+  border-radius:17px!important;background:linear-gradient(110deg,#fffefa,#f7f0df)!important;
+}
+.earn-balance-strip span {font-size:10px!important;letter-spacing:1px!important;font-weight:800!important;color:#81765e!important}
+.earn-balance-strip strong {font-size:19px!important;color:#27231a!important;white-space:nowrap!important}
+.earn-balance-strip em {font-size:11px!important;color:#98701c!important;font-style:normal!important}
+.earn-options-grid {display:flex!important;flex-direction:column!important;gap:11px!important}
+.earn-option {
+  display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;
+  min-height:82px!important;padding:14px!important;text-align:left!important;
+  border:1px solid #e9e2d5!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#fffefa)!important;color:#211f1a!important;
+  box-shadow:0 7px 20px rgba(35,29,17,.04)!important;
+}
+.earn-option-icon {width:45px!important;height:45px!important;flex:0 0 45px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:#f8f1df!important;color:#98701c!important;border:1px solid #eee1c1!important}
+.earn-option-copy {display:flex!important;flex:1!important;flex-direction:column!important;gap:4px!important}
+.earn-option-copy strong {font-size:14px!important;font-weight:760!important}
+.earn-option-copy small {font-size:11px!important;color:#817969!important}
+.earn-option-arrow {font-size:19px!important;color:#98701c!important}
+.earn-option-featured {background:linear-gradient(145deg,#292720,#171612)!important;border-color:#5b4a27!important;color:#fff!important}
+.earn-option-featured .earn-option-icon {background:linear-gradient(145deg,#f7e4ae,#d6ad53)!important;color:#332713!important}
+.earn-option-featured .earn-option-copy small,.earn-option-featured .earn-option-arrow {color:#e8d8b2!important}
+.earn-note {display:flex!important;align-items:flex-start!important;gap:10px!important;margin-top:17px!important;padding:14px!important;border-radius:15px!important;background:#f5f2e9!important;color:#98701c!important}
+.earn-note p {margin:0!important;color:#777166!important;font-size:11px!important;line-height:1.5!important}
+.section-back-link {
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  margin:0 0 16px!important;padding:8px 0!important;border:0!important;
+  background:transparent!important;color:#98701c!important;font-size:13px!important;font-weight:750!important;
+}
+footer {
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:2px!important;justify-content:stretch!important;
+  padding:9px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))!important;
+}
+footer button {
+  min-width:0!important;min-height:58px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;padding:4px 2px!important;border-radius:13px!important;
+}
+footer .nav-icon {
+  width:35px!important;height:32px!important;display:grid!important;place-items:center!important;
+  border-radius:11px!important;transition:background .2s ease!important;
+}
+footer small {font-size:10px!important;font-weight:700!important;white-space:nowrap!important;letter-spacing:-.1px!important}
+@media(max-width:390px) {
+  .home-quick-grid {gap:9px!important}
+  .home-quick-card {min-height:125px!important;padding:13px!important}
+  .home-quick-card strong {font-size:13px!important}
+  footer small {font-size:9px!important}
+}
