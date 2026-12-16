@@ -56,6 +56,23 @@ export default async function handler(req, res) {
       });
     }
 
+    if (req.body?.action === "bank-details") {
+      const db = supabase;
+      if (req.body.operation === "load") {
+        const { data, error } = await db.from("saved_bank_accounts").select("bank_name,account_name,account_number").eq("telegram_id", user.id).maybeSingle();
+        if (error) throw error;
+        return res.status(200).json({ success: true, details: data || null });
+      }
+      if (req.body.operation === "save") {
+        const bankName=String(req.body.bankName||"").trim(), accountName=String(req.body.accountName||"").trim(), accountNumber=String(req.body.accountNumber||"").trim();
+        if(!bankName||bankName.length>100||!accountName||accountName.length>150||!/^[0-9]{10}$/.test(accountNumber)) return res.status(400).json({success:false,error:"Enter a valid bank, account name and 10-digit account number."});
+        const {error}=await db.from("saved_bank_accounts").upsert({telegram_id:user.id,bank_name:bankName,account_name:accountName,account_number:accountNumber,updated_at:new Date().toISOString()},{onConflict:"telegram_id"});
+        if(error) throw error;
+        return res.status(200).json({success:true});
+      }
+      return res.status(400).json({success:false,error:"Invalid bank details action"});
+    }
+
     const [profileResult, settingsResult] = await Promise.all([
       supabase.from("profiles").select("is_suspended").eq("telegram_id",user.id).maybeSingle(),
       supabase.from("platform_settings").select("key,value").in("key",["maintenance_mode","bank_min_withdrawal_points","usdt_min_withdrawal_points"])
