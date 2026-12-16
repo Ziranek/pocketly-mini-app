@@ -2753,3 +2753,41 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
 @media(max-width:390px){
   .app main .section.tasks-hub .tasks-community-screen{padding:13px!important}
 }
+
+
+/* Advertiser contact card — Task Centre */
+.app main .section.tasks-hub .tasks-advertiser-card{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  width:100%!important;margin:16px 0!important;padding:17px!important;
+  border:1px solid rgba(139,114,255,.42)!important;border-radius:19px!important;
+  background:linear-gradient(125deg,#202B49 0%,#18233C 62%,#202D49 100%)!important;
+  color:#F4F6FF!important;text-decoration:none!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-icon{
+  display:grid!important;place-items:center!important;flex:0 0 48px!important;
+  width:48px!important;height:48px!important;border-radius:15px!important;
+  color:#B8ACFF!important;background:rgba(139,114,255,.17)!important;
+  border:1px solid rgba(174,160,255,.25)!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-copy{
+  display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:5px!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-copy small{
+  color:#9C91FF!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.15px!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-copy strong{
+  color:#FFFFFF!important;font-size:16px!important;font-weight:850!important;line-height:1.25!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-copy>span{
+  color:#C2CBE0!important;font-size:12px!important;line-height:1.5!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-copy b{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;margin-top:4px!important;
+  color:#70E1EA!important;font-size:12px!important;font-weight:850!important;
+}
+.app main .section.tasks-hub .tasks-advertiser-card:active{transform:scale(.99)!important}
+@media(max-width:390px){
+  .app main .section.tasks-hub .tasks-advertiser-card{padding:14px!important;gap:11px!important}
+  .app main .section.tasks-hub .tasks-advertiser-copy strong{font-size:15px!important}
+}
