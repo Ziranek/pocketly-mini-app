@@ -3,49 +3,24 @@ import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
 
 function verifyTelegram(initData, botToken) {
+  if (typeof initData !== "string" || !initData || typeof botToken !== "string" || !botToken) return null;
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
-
-  if (!hash) return null;
-
+  if (!hash || !/^[a-f0-9]{64}$/i.test(hash)) return null;
   params.delete("hash");
-
   const dataCheckString = [...params.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, value]) => `${key}=${value}`)
     .join("\n");
-
-  const secretKey = crypto
-    .createHmac("sha256", "WebAppData")
-    .update(botToken)
-    .digest();
-
-  const calculatedHash = crypto
-    .createHmac("sha256", secretKey)
-    .update(dataCheckString)
-    .digest("hex");
-
-  const a = Buffer.from(calculatedHash, "hex");
-  const b = Buffer.from(hash, "hex");
-
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-    return null;
-  }
-
+  const secretKey = crypto.createHmac("sha256", "WebAppData").update(botToken).digest();
+  const calculatedHash = crypto.createHmac("sha256", secretKey).update(dataCheckString).digest("hex");
+  const received = Buffer.from(hash, "hex");
+  const calculated = Buffer.from(calculatedHash, "hex");
+  if (received.length !== calculated.length || !crypto.timingSafeEqual(received, calculated)) return null;
   const authDate = Number(params.get("auth_date"));
-
-  if (
-    !authDate ||
-    Math.floor(Date.now() / 1000) - authDate > 86400
-  ) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(params.get("user"));
-  } catch {
-    return null;
-  }
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isFinite(authDate) || authDate <= 0 || authDate > now + 60 || now - authDate > 86400) return null;
+  try { return JSON.parse(params.get("user") || "null"); } catch { return null; }
 }
 
 export default async function handler(req, res) {
