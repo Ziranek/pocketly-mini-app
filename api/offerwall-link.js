@@ -33,6 +33,16 @@ export default async function handler(req,res) {
     if (!user?.id || !Number.isSafeInteger(user.id) || user.id <= 0) {
       return res.status(401).json({success:false,error:"Telegram verification failed"});
     }
+    const { createClient } = await import("@supabase/supabase-js");
+    const db=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
+    const [profile,settings]=await Promise.all([
+      db.from("profiles").select("is_suspended").eq("telegram_id",user.id).maybeSingle(),
+      db.from("platform_settings").select("key,value").in("key",["offerwall_enabled","maintenance_mode"])
+    ]);
+    if(profile.error||settings.error) throw profile.error||settings.error;
+    if(profile.data?.is_suspended) return res.status(403).json({success:false,error:"Your account is suspended."});
+    const flags=Object.fromEntries((settings.data||[]).map(x=>[x.key,x.value]));
+    if(flags.offerwall_enabled===false||flags.maintenance_mode===true) return res.status(403).json({success:false,error:"Offerwall.me is temporarily unavailable."});
     const userId = String(user.id);
     const expires = String(Math.floor(Date.now()/1000)+3600);
     const message = ["offerwall-user-v1",OFFERWALL_PUBLIC_KEY,userId,expires].join("\n");
