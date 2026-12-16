@@ -1083,6 +1083,23 @@ function App() {
             <h2>{selectedProvider ? selectedProvider.title : "Choose how you want to earn."}</h2>
             <p>{selectedProvider ? selectedProvider.description : "Pick a task platform below. Each one opens in its own screen, designed to fit your phone."}</p>
           </div>
+          {!taskProvider && (
+            <a
+              className="tasks-advertiser-card"
+              href="https://t.me/Ziranek_op"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Contact Pocketly to advertise"
+            >
+              <span className="tasks-advertiser-icon" aria-hidden="true"><PocketIcon name="chart" size={22}/></span>
+              <span className="tasks-advertiser-copy">
+                <small>FOR BUSINESSES & CREATORS</small>
+                <strong>Advertise with Pocketly</strong>
+                <span>Promote your app, website or product to our community.</span>
+                <b>Contact our team <span aria-hidden="true">↗</span></b>
+              </span>
+            </a>
+          )}
           <div className="tasks-balance-strip"><span>YOUR POINT BALANCE</span><strong>{points.toLocaleString()} <em>PTS</em></strong></div>
           {taskProvider ? <button className="tasks-back-button" onClick={() => setTaskProvider("")}>← All task platforms</button> : (
             <div className="tasks-provider-list">
