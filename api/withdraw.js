@@ -56,6 +56,14 @@ export default async function handler(req, res) {
       });
     }
 
+    const [profileResult, settingsResult] = await Promise.all([
+      supabase.from("profiles").select("is_suspended").eq("telegram_id",user.id).maybeSingle(),
+      supabase.from("platform_settings").select("key,value").in("key",["maintenance_mode","bank_min_withdrawal_points","usdt_min_withdrawal_points"])
+    ]);
+    if(profileResult.error||settingsResult.error) throw profileResult.error||settingsResult.error;
+    if(profileResult.data?.is_suspended) return res.status(403).json({success:false,error:"Your account is suspended. Contact customer care."});
+    const flags=Object.fromEntries((settingsResult.data||[]).map(x=>[x.key,x.value]));
+    if(flags.maintenance_mode===true) return res.status(503).json({success:false,error:"Withdrawals are temporarily paused for maintenance."});
     const allowedMethods = ["Bank Transfer", "USDT (BNB Chain)"];
 
     if (typeof payoutMethod !== "string" || !allowedMethods.includes(payoutMethod)) {
@@ -65,7 +73,8 @@ export default async function handler(req, res) {
       });
     }
 
-    const minimumPoints = payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000;
+    const configuredMinimum = payoutMethod === "USDT (BNB Chain)" ? flags.usdt_min_withdrawal_points : flags.bank_min_withdrawal_points;
+    const minimumPoints = Number(configuredMinimum ?? (payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000));
     const requestedPoints = Number(points);
 
     if (!Number.isSafeInteger(requestedPoints) || requestedPoints < minimumPoints) {
