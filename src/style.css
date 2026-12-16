@@ -3316,3 +3316,46 @@ html,body,.app{color:var(--pk-ink)!important}
   z-index:1!important;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.62) 48%,transparent 67%)!important;
 }
 .app main .watch-page .watch-action-card button.watch-play-button:disabled{filter:none!important;opacity:.82!important}
+
+
+/* Modern daily check-in calendar and persistent claimed-day states */
+.app .checkin-page{padding-bottom:28px!important}
+.app .checkin-hero{
+  margin:12px 0 16px!important;padding:21px!important;border-radius:24px!important;
+  color:#211d14!important;background:linear-gradient(145deg,#fffdf8 0%,#f8f0dc 100%)!important;
+  border:1px solid #eadbb7!important;box-shadow:0 10px 28px rgba(76,55,14,.07)!important
+}
+.app .checkin-eyebrow,.app .checkin-reward-heading>div>span{
+  display:block!important;color:#98701c!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.35px!important
+}
+.app .checkin-hero-top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;margin-top:10px!important}
+.app .checkin-hero-top h2{margin:0!important;color:#211d14!important;font-size:25px!important;font-weight:850!important;letter-spacing:-.7px!important}
+.app .checkin-hero-top p{margin:7px 0 0!important;color:#766d5b!important;font-size:13px!important;line-height:1.5!important}
+.app .checkin-hero-icon{display:grid!important;place-items:center!important;flex:0 0 48px!important;height:48px!important;border-radius:16px!important;background:#fff!important;color:#a87905!important;border:1px solid #eadbb7!important}
+.app .checkin-streak-summary{display:flex!important;align-items:center!important;gap:24px!important;margin-top:22px!important}
+.app .checkin-streak-summary>div:not(.checkin-summary-divider){display:flex!important;flex-direction:column!important;gap:3px!important}
+.app .checkin-streak-summary strong{color:#211d14!important;font-size:27px!important;font-weight:850!important;line-height:1!important}
+.app .checkin-streak-summary strong small{font-size:14px!important;color:#8d7c5b!important}
+.app .checkin-streak-summary span{color:#8b7b5b!important;font-size:9px!important;font-weight:850!important;letter-spacing:1px!important}
+.app .checkin-summary-divider{width:1px!important;height:35px!important;background:#e5d7b8!important}
+.app .checkin-progress-track{height:7px!important;margin-top:17px!important;border-radius:20px!important;background:#eadfc7!important;overflow:hidden!important}
+.app .checkin-progress-track>span{display:block!important;height:100%!important;border-radius:20px!important;background:linear-gradient(90deg,#e8c66f,#b88619)!important;transition:width .3s ease!important}
+.app .checkin-progress-caption{display:flex!important;justify-content:space-between!important;margin-top:7px!important;color:#83765d!important;font-size:10px!important}
+.app .checkin-progress-caption strong{color:#91670d!important}
+.app .checkin-streak-card{padding:18px!important}
+.app .checkin-reward-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:15px!important}
+.app .checkin-reward-heading h3{margin:4px 0 0!important;color:#211d14!important;font-size:17px!important;font-weight:800!important}
+.app .checkin-cycle-tag{padding:6px 8px!important;border-radius:20px!important;background:#f8f0dc!important;color:#94701f!important;font-size:8px!important;font-weight:850!important;letter-spacing:.5px!important;white-space:nowrap!important}
+.app .checkin-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.app .checkin-reward-day{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-height:91px!important;padding:12px!important;text-align:left!important;border-radius:15px!important;background:#fff!important;border:1px solid #eee5d3!important}
+.app .checkin-day-status{color:#a39a89!important;font-size:8px!important;font-weight:850!important;letter-spacing:.65px!important}
+.app .checkin-reward-day strong{margin-top:8px!important;color:#6f5a2d!important;font-size:20px!important;font-weight:850!important}
+.app .checkin-reward-day strong small{font-size:10px!important;font-weight:750!important}
+.app .checkin-day-label{margin-top:3px!important;color:#9b927f!important;font-size:9px!important;font-weight:800!important}
+.app .checkin-reward-day.is-claimed{background:linear-gradient(145deg,#fffaf0,#f8edcf)!important;border:1px solid #d8b65f!important;box-shadow:inset 0 0 0 1px rgba(216,182,95,.12)!important}
+.app .checkin-reward-day.is-claimed .checkin-day-status{color:#8b6515!important}
+.app .checkin-reward-day.is-claimed strong{color:#986d10!important}
+.app .checkin-reward-day.is-next{border:1.5px solid #c99b35!important;background:#fffdf7!important}
+.app .checkin-reward-day.is-next .checkin-day-status{color:#a87905!important}
+.app .checkin-streak-card>.action-button{font-weight:850!important;min-height:49px!important}
+@media(min-width:430px){.app .checkin-reward-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
