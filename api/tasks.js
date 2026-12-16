@@ -27,18 +27,20 @@ export default async function handler(req,res) {
       if(error) throw error;
       const {data:mine,error:e}=await db.from("task_submissions").select("task_id,status,created_at").eq("telegram_id",user.id).order("created_at",{ascending:false});
       if(e) throw e;
-      // Normalize BIGINT IDs before matching and retain the strongest/latest state.
+      const {data:completed,error:completionError}=await db.from("task_completions").select("task_id").eq("telegram_id",user.id);
+      if(completionError) throw completionError;
+      const completedIds=new Set((completed||[]).map(row=>String(row.task_id)));
+      // Normalize BIGINT IDs before matching and retain approved state from either source.
       const statuses=new Map();
       for(const submission of mine||[]){
         const key=String(submission.task_id);
         const current=statuses.get(key);
-        if(!current || submission.status==="approved" || (current!=="approved" && !statuses.has(key))){
+        if(!current || submission.status==="approved"){
           statuses.set(key,submission.status);
         }
       }
-      // Approved tasks are completed permanently for this member; don't show them again.
       const available=(data||[])
-        .map(t=>({...t,my_status:statuses.get(String(t.id))||null}))
+        .map(t=>({...t,my_status:completedIds.has(String(t.id))?"approved":(statuses.get(String(t.id))||null)}))
         .filter(t=>t.my_status!=="approved");
       return res.status(200).json({success:true,tasks:available});
     }
