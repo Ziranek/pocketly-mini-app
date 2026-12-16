@@ -110,6 +110,12 @@ function App() {
   const [dismissedAnnouncementIds, setDismissedAnnouncementIds] = useState([]);
   const [announcementsLoading, setAnnouncementsLoading] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [lastSeenAnnouncementAt, setLastSeenAnnouncementAt] = useState(() => {
+    try { return Number(localStorage.getItem("pocketly_last_seen_announcement_at")) || 0; }
+    catch { return 0; }
+  });
+  const hasUnreadAnnouncements = announcements.some(item => new Date(item.created_at || 0).getTime() > lastSeenAnnouncementAt);
+
 
 
 
@@ -144,7 +150,14 @@ function App() {
     } catch (error) { console.error("Pocketly notifications:", error); notify(error.message || "Could not load notifications."); }
     finally { setAnnouncementsLoading(false); }
   };
-  const openNotifications = async () => { setNotificationsOpen(true); await loadAnnouncements(); };
+  const openNotifications = async () => {
+    setNotificationsOpen(true);
+    await loadAnnouncements();
+    const newest = announcements.reduce((max, item) => Math.max(max, new Date(item.created_at || 0).getTime() || 0), 0);
+    const seenAt = Math.max(Date.now(), newest);
+    setLastSeenAnnouncementAt(seenAt);
+    try { localStorage.setItem("pocketly_last_seen_announcement_at", String(seenAt)); } catch {}
+  };
 
   const updateReferralData = (result) => {
     setReferrals(result.referrals || []);
@@ -1979,7 +1992,7 @@ function App() {
 
         {!isAdmin && <button className="avatar pocketly-notification-button" onClick={openNotifications} aria-label="Open notifications" aria-haspopup="dialog" aria-expanded={notificationsOpen} style={{ border:"1px solid #dfe3ff", padding:0, cursor:"pointer", position:"relative", display:"grid", placeItems:"center", color:"#5146e5", background:"#f3f2ff" }}>
           <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-          {announcements.length > 0 && <span style={{ position:"absolute", top:2, right:2, width:9, height:9, borderRadius:"50%", background:"#e05252", border:"2px solid white" }} />}
+          {hasUnreadAnnouncements && <span aria-label="New notifications" title="New notifications" style={{ position:"absolute", top:1, right:1, width:11, height:11, borderRadius:"50%", background:"#e05252", border:"2px solid white", boxShadow:"0 0 0 3px rgba(224,82,82,.15)" }} />}
         </button>}
       </header>
 
