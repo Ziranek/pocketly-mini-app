@@ -1911,6 +1911,12 @@ function App() {
           </div>
 
 
+          <a href="https://t.me/Ziranek_op" target="_blank" rel="noopener noreferrer" className="profile-details-card" style={{display:"flex",alignItems:"center",gap:14,padding:"18px 20px",marginTop:18,textDecoration:"none",color:"inherit"}}>
+            <span className="profile-info-icon"><PocketIcon name="headset" size={20} /></span>
+            <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:15}}>Contact customer care</strong><small style={{display:"block",marginTop:4,opacity:.72}}>Need help? Chat with the Pocketly support team.</small></span>
+            <PocketIcon name="chevron-right" size={18} />
+          </a>
+
           <section className="achievement-section">
             <div className="achievement-heading"><div><span>POCKETLY // ACHIEVEMENT VAULT</span><h3>Legends are earned.</h3><p>Seven rare milestones. No shortcuts. Every badge is backed by verified activity.</p></div><span className="achievement-trophy">🏆</span></div>
             <div className="achievement-vault-note"><span>✦</span><div><strong>THE LONG GAME</strong><small>Progress is tracked from completed activity. Locked badges reveal exactly what it takes to claim them.</small></div></div>
