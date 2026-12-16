@@ -3359,3 +3359,72 @@ html,body,.app{color:var(--pk-ink)!important}
 .app .checkin-reward-day.is-next .checkin-day-status{color:#a87905!important}
 .app .checkin-streak-card>.action-button{font-weight:850!important;min-height:49px!important}
 @media(min-width:430px){.app .checkin-reward-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+
+/* Daily check-in: premium sapphire and ice-blue finish */
+.app .checkin-page{--check-blue:#2563eb;--check-deep:#123b9a;--check-ice:#eff6ff;--check-line:#d8e6ff;--check-ink:#10264d;--check-muted:#7184a5;color:var(--check-ink)!important}
+.app .checkin-page .checkin-hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:radial-gradient(circle at 92% 4%,rgba(96,165,250,.28),transparent 38%),linear-gradient(145deg,#fff 0%,#edf5ff 58%,#e4efff 100%)!important;
+  border:1px solid #d6e5ff!important;border-radius:26px!important;
+  box-shadow:0 14px 34px rgba(37,99,235,.10),inset 0 1px 0 #fff!important
+}
+.app .checkin-page .checkin-hero:after{
+  content:"";position:absolute;z-index:-1;width:180px;height:180px;right:-85px;bottom:-115px;
+  border:1px solid rgba(37,99,235,.17);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(37,99,235,.045),0 0 0 38px rgba(37,99,235,.03)
+}
+.app .checkin-page .checkin-eyebrow,.app .checkin-page .checkin-reward-heading>div>span{
+  color:#2563eb!important;letter-spacing:1.5px!important
+}
+.app .checkin-page .checkin-hero-top h2{color:#10264d!important}
+.app .checkin-page .checkin-hero-top p{color:#667b9e!important}
+.app .checkin-page .checkin-hero-icon{
+  color:#2563eb!important;background:linear-gradient(145deg,#fff,#e7f0ff)!important;
+  border:1px solid #d4e3ff!important;box-shadow:0 7px 17px rgba(37,99,235,.10)!important
+}
+.app .checkin-page .checkin-streak-summary strong{color:#123b9a!important}
+.app .checkin-page .checkin-streak-summary strong small,.app .checkin-page .checkin-streak-summary span{color:#7184a5!important}
+.app .checkin-page .checkin-summary-divider{background:#cfddf5!important}
+.app .checkin-page .checkin-progress-track{background:#dce8fb!important}
+.app .checkin-page .checkin-progress-track>span{background:linear-gradient(90deg,#60a5fa,#2563eb,#1744ad)!important;box-shadow:0 0 12px rgba(37,99,235,.25)!important}
+.app .checkin-page .checkin-progress-caption{color:#7184a5!important}
+.app .checkin-page .checkin-progress-caption strong{color:#2563eb!important}
+.app .checkin-page .checkin-streak-card{
+  background:linear-gradient(160deg,#fff 0%,#f6f9ff 100%)!important;
+  border:1px solid #dce7f8!important;border-radius:25px!important;
+  box-shadow:0 12px 28px rgba(25,61,125,.065)!important
+}
+.app .checkin-page .checkin-reward-heading h3{color:#10264d!important}
+.app .checkin-page .checkin-cycle-tag{background:#eaf2ff!important;color:#2563eb!important;border:1px solid #d6e5ff!important}
+.app .checkin-page .checkin-reward-day{
+  background:linear-gradient(145deg,#fff,#f8fbff)!important;border:1px solid #e0eaf9!important;
+  box-shadow:0 5px 13px rgba(27,65,132,.035)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important
+}
+.app .checkin-page .checkin-day-status{color:#91a0b8!important}
+.app .checkin-page .checkin-reward-day strong{color:#294c83!important}
+.app .checkin-page .checkin-day-label{color:#8192ae!important}
+.app .checkin-page .checkin-reward-day.is-claimed{
+  background:linear-gradient(145deg,#eaf3ff,#dceaff)!important;border:1px solid #8db7ff!important;
+  box-shadow:inset 0 0 0 1px rgba(37,99,235,.08),0 7px 16px rgba(37,99,235,.09)!important
+}
+.app .checkin-page .checkin-reward-day.is-claimed .checkin-day-status,
+.app .checkin-page .checkin-reward-day.is-claimed strong{color:#1d56bd!important}
+.app .checkin-page .checkin-reward-day.is-next{
+  border:1.5px solid #5592f5!important;background:linear-gradient(145deg,#fff,#eff6ff)!important;
+  box-shadow:0 0 0 3px rgba(59,130,246,.08),0 8px 18px rgba(37,99,235,.07)!important
+}
+.app .checkin-page .checkin-reward-day.is-next .checkin-day-status{color:#2563eb!important}
+.app .checkin-page .checkin-streak-card>.action-button{
+  position:relative!important;overflow:hidden!important;
+  color:#fff!important;background:linear-gradient(110deg,#60a5fa 0%,#2563eb 48%,#1744ad 100%)!important;
+  border:1px solid #3b82f6!important;border-radius:16px!important;
+  box-shadow:0 10px 22px rgba(37,99,235,.23),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.12)!important
+}
+.app .checkin-page .checkin-streak-card>.action-button:not(:disabled){animation:checkinBluePulse 3s ease-in-out infinite}
+.app .checkin-page .checkin-streak-card>.action-button:disabled{background:linear-gradient(110deg,#93b8ed,#6e91c9)!important;box-shadow:none!important}
+.app .checkin-page .checkin-footnote{color:#8192ae!important}
+@keyframes checkinBluePulse{0%,100%{box-shadow:0 10px 22px rgba(37,99,235,.19),inset 0 1px 0 rgba(255,255,255,.3)}50%{box-shadow:0 13px 28px rgba(37,99,235,.3),inset 0 1px 0 rgba(255,255,255,.38)}}
+@media(hover:hover){.app .checkin-page .checkin-reward-day:hover{transform:translateY(-2px);border-color:#9bbdf1!important;box-shadow:0 10px 20px rgba(37,99,235,.09)!important}}
+@media(prefers-reduced-motion:reduce){.app .checkin-page .checkin-streak-card>.action-button{animation:none!important}}
