@@ -1504,8 +1504,8 @@ function App() {
               onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= dailyAdLimit || connectionStatus !== "Verified and connected"}>
               <span className="watch-gold-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <span className="watch-play-icon watch-tv-icon"><PocketIcon name="play" size={34} strokeWidth={2.2} /></span>
-              <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
-              <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : `Earn ${adRewardPoints.toLocaleString()} points after verification`}</small>
+              <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= dailyAdLimit ? "Daily limit reached" : "Watch an ad"}</strong>
+              <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= dailyAdLimit ? "Come back tomorrow for more ads" : `Earn ${adRewardPoints.toLocaleString()} points after verification`}</small>
             </button>
             <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
           </div>
