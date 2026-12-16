@@ -1940,7 +1940,7 @@ function App() {
 
         <div className="editorial-daily-card">
           <div className="editorial-daily-copy"><span className="editorial-eyebrow">YOUR DAILY AD GOAL</span><h3>{adsRemaining} ads remaining</h3><p>{Math.min(adsUsedToday, dailyAdLimit)} of {dailyAdLimit} verified ad opportunities completed today.</p></div>
-          <div className="editorial-goal-ring" style={{"--goal-progress": `${(dailyAdLimit > 0 ? Math.min(adsUsedToday / dailyAdLimit, 1) : 0) * 100}%`}}><strong>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}<small>%</small></strong></div>
+          <div className="editorial-goal-ring" style={{"--goal-progress": `${(dailyAdLimit > 0 ? Math.min(adsUsedToday / dailyAdLimit, 1) : 0) * 100}%`}}><strong>{adProgressPercent}<small>%</small></strong></div>
           <button onClick={() => setTab("Watch")}>Continue watching <span>→</span></button>
         </div>
 
