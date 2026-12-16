@@ -45,7 +45,7 @@ function App() {
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
   const [adsUsedToday, setAdsUsedToday] = useState(0);
-  const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, loading: false });
+  const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, claimedDays: [], loading: false });
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
@@ -333,7 +333,7 @@ function App() {
       const response = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "claim_checkin" }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Check-in failed.");
-      setCheckin(v => ({ ...v, streak: result.streak, claimedToday: true, loading: false }));
+      setCheckin(v => ({ ...v, streak: result.streak, claimedToday: true, claimedDays: Array.from({ length: Math.min(Number(result.streak) || 0, 7) }, (_, i) => i + 1), loading: false }));
       if (result.claimed) { notify("Success! " + result.points + " PTS added to your wallet."); await refreshBalance(); }
       else notify("You have already claimed today’s check-in reward.");
     } catch (error) { notify(error.message || "Unable to claim your reward."); setCheckin(v => ({ ...v, loading: false })); }
@@ -1177,7 +1177,52 @@ function App() {
     }
 
 
-    if (tab === "Check-in") { return ( <section className="section checkin-page"><button className="section-back-link" onClick={() => setTab("Earn")}>← Back to Earn</button><div className="watch-intro"><span className="watch-kicker">POCKETLY DAILY BONUS</span><h2>Show up. Earn more.</h2><p>Claim once each day. Keep your streak alive to unlock bigger rewards.</p></div><div className="checkin-streak-card"><h2>{checkin.streak} day streak</h2><div className="checkin-reward-grid">{[5,10,15,20,25,30,50].map((n,i)=><div className="checkin-reward-day" key={i}><small>DAY {i+1}</small><strong>{n} PTS</strong></div>)}</div><button className="action-button" onClick={claimCheckin} disabled={checkin.loading||checkin.claimedToday}>{checkin.loading?"Claiming…":checkin.claimedToday?"Today’s reward claimed ✓":"Claim today’s reward"}</button><small className="checkin-footnote">Miss a day and your streak resets. After Day 7, the cycle repeats.</small></div></section> ); }
+    if (tab === "Check-in") {
+      const rewardDays = [5, 10, 15, 20, 25, 30, 50];
+      const claimedDays = Array.isArray(checkin.claimedDays) ? checkin.claimedDays : [];
+      const completedDays = claimedDays.length;
+      const nextDay = checkin.claimedToday ? 0 : (checkin.streak % 7) + 1;
+      return (
+        <section className="section checkin-page">
+          <button className="section-back-link" onClick={() => setTab("Earn")}>← Back to Earn</button>
+          <div className="checkin-hero">
+            <span className="checkin-eyebrow">POCKETLY DAILY BONUS</span>
+            <div className="checkin-hero-top">
+              <div><h2>Your daily check-in</h2><p>Small steps. Bigger rewards. Keep your streak alive.</p></div>
+              <span className="checkin-hero-icon"><PocketIcon name="calendar" size={25}/></span>
+            </div>
+            <div className="checkin-streak-summary">
+              <div><strong>{checkin.streak}</strong><span>DAY STREAK</span></div>
+              <div className="checkin-summary-divider"/>
+              <div><strong>{completedDays}<small>/7</small></strong><span>DAYS CLAIMED</span></div>
+            </div>
+            <div className="checkin-progress-track"><span style={{width: `${completedDays / 7 * 100}%`}}/></div>
+            <div className="checkin-progress-caption"><span>Weekly reward progress</span><strong>{Math.round(completedDays / 7 * 100)}%</strong></div>
+          </div>
+          <div className="checkin-streak-card">
+            <div className="checkin-reward-heading"><div><span>YOUR REWARD PATH</span><h3>7-day reward calendar</h3></div><span className="checkin-cycle-tag">REPEATS WEEKLY</span></div>
+            <div className="checkin-reward-grid">
+              {rewardDays.map((reward, i) => {
+                const day = i + 1;
+                const isClaimed = claimedDays.includes(day);
+                const isNext = !isClaimed && day === nextDay;
+                return (
+                  <div className={`checkin-reward-day${isClaimed ? " is-claimed" : ""}${isNext ? " is-next" : ""}`} key={day}>
+                    <span className="checkin-day-status">{isClaimed ? "✓ CLAIMED" : isNext ? "UP NEXT" : "LOCKED"}</span>
+                    <strong>{reward}<small> PTS</small></strong>
+                    <span className="checkin-day-label">DAY {day}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <button className="action-button" onClick={claimCheckin} disabled={checkin.loading || checkin.claimedToday}>
+              {checkin.loading ? "Claiming…" : checkin.claimedToday ? "Today's reward claimed ✓" : "Claim today's reward"}
+            </button>
+            <small className="checkin-footnote">{checkin.claimedToday ? "You've collected today's reward. Come back tomorrow to continue." : "Claim once per day. Missing a day resets your streak. After Day 7, the reward cycle starts again."}</small>
+          </div>
+        </section>
+      );
+    }
 
     if (tab === "Watch") {
       return (
