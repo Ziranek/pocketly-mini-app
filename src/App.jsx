@@ -105,12 +105,42 @@ function App() {
   const [announcementTitle, setAnnouncementTitle] = useState("");
   const [announcementMessage, setAnnouncementMessage] = useState("");
   const [adminLogs, setAdminLogs] = useState([]);
+  const [announcements, setAnnouncements] = useState([]);
+  const [announcementsExpanded, setAnnouncementsExpanded] = useState(false);
+  const [dismissedAnnouncementIds, setDismissedAnnouncementIds] = useState([]);
+  const [announcementsLoading, setAnnouncementsLoading] = useState(false);
+
 
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
   useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); if (tab === "Admin" && isAdmin) { loadSuperAdminOverview(); loadAdminRequests(); loadAdminTasks(); loadTaskSubmissions(); } }, [tab, isAdmin]);
+
+  const loadAnnouncements = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return;
+    setAnnouncementsLoading(true);
+    try {
+      const response = await fetch("/api/announcements", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load announcements");
+      setAnnouncements(result.announcements || []);
+    } catch (error) {
+      console.error("Announcements loading error:", error);
+    } finally {
+      setAnnouncementsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (telegramUser?.id && !isAdmin) loadAnnouncements();
+  }, [telegramUser?.id, isAdmin]);
+
 
   useEffect(() => {
     if (!copySuccess) return;
@@ -1848,6 +1878,34 @@ function App() {
             {profilePhoto ? <img src={profilePhoto} alt="" /> : <PocketIcon name="user" size={21} />}
           </button>
         </div>
+
+
+        {announcements.length > 0 && (() => {
+          const visibleAnnouncements = announcements.filter(item => !dismissedAnnouncementIds.includes(item.id));
+          const featured = visibleAnnouncements[0];
+          return featured ? (
+            <section aria-label="Pocketly announcements" style={{ margin: "18px 0 22px", padding: "17px", borderRadius: "18px", background: "linear-gradient(135deg,#fffaf0,#fff)", border: "1px solid #ead9ad", boxShadow: "0 8px 24px rgba(28,35,60,.06)" }}>
+              <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, marginBottom:10 }}>
+                <span style={{ fontSize:11, fontWeight:800, letterSpacing:1.4, color:"#9a7628" }}>POCKETLY ANNOUNCEMENT</span>
+                <button type="button" onClick={() => setDismissedAnnouncementIds(ids => [...ids, featured.id])} aria-label="Dismiss announcement" style={{ border:0, background:"transparent", color:"#777", fontSize:20, padding:"0 4px" }}>×</button>
+              </div>
+              <h3 style={{ margin:"0 0 7px", color:"#182238", fontSize:17 }}>{featured.title}</h3>
+              <p style={{ margin:0, color:"#596174", lineHeight:1.55, fontSize:14, whiteSpace:"pre-wrap" }}>{featured.message}</p>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", gap:10, marginTop:13 }}>
+                <small style={{ color:"#8a8f9c" }}>{featured.created_at ? new Date(featured.created_at).toLocaleDateString() : ""}</small>
+                {visibleAnnouncements.length > 1 && <button type="button" onClick={() => setAnnouncementsExpanded(value => !value)} style={{ border:0, background:"transparent", color:"#5146E5", fontWeight:800, fontSize:13 }}>{announcementsExpanded ? "Show less" : `View all (${visibleAnnouncements.length})`}</button>}
+              </div>
+              {announcementsExpanded && visibleAnnouncements.slice(1).map(item => (
+                <article key={item.id} style={{ borderTop:"1px solid #eee7d8", marginTop:13, paddingTop:13 }}>
+                  <h4 style={{ margin:"0 0 6px", color:"#182238", fontSize:15 }}>{item.title}</h4>
+                  <p style={{ margin:0, color:"#596174", lineHeight:1.5, fontSize:13, whiteSpace:"pre-wrap" }}>{item.message}</p>
+                  <small style={{ display:"block", marginTop:7, color:"#8a8f9c" }}>{item.created_at ? new Date(item.created_at).toLocaleDateString() : ""}</small>
+                </article>
+              ))}
+            </section>
+          ) : null;
+        })()}
+        {announcementsLoading && announcements.length === 0 && <div style={{ margin:"12px 0", color:"#8a8f9c", fontSize:12 }}>Checking for announcements…</div>}
 
         <div className="editorial-balance-card">
           <div className="editorial-balance-top"><span>AVAILABLE BALANCE</span><span className="editorial-card-mark">P</span></div>
