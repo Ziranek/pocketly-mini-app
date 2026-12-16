@@ -387,12 +387,25 @@ export default async function handler(req, res) {
       .limit(20);
     if (announcementsError) console.error("Pocketly member announcements:", announcementsError.message);
     const activeAnnouncements = (announcementRows || []).filter(item => !item.expires_at || new Date(item.expires_at).getTime() > Date.now());
+    const { data: earningSettingRows, error: earningSettingsError } = await supabase
+      .from("platform_settings")
+      .select("key,value")
+      .in("key", ["ad_reward_points", "daily_ad_limit"]);
+    if (earningSettingsError) {
+      console.error("Pocketly earning settings:", earningSettingsError.message);
+      return res.status(500).json({ error: "Could not load earning settings" });
+    }
+    const earningSettings = Object.fromEntries((earningSettingRows || []).map(row => [row.key, Number(row.value)]));
 
     return res.status(200).json({
       success: true,
       profile,
       announcements: activeAnnouncements || [],
       adsUsedToday: adsUsedToday || 0,
+      earningSettings: {
+        ad_reward_points: Number.isFinite(earningSettings.ad_reward_points) ? earningSettings.ad_reward_points : 10,
+        daily_ad_limit: Number.isFinite(earningSettings.daily_ad_limit) ? earningSettings.daily_ad_limit : 20
+      },
       referralLink: `https://t.me/Pocketlyearnbot?start=ref_${user.id}`,
       referrals: referralList,
       referralCount: referralList.length,
