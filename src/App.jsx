@@ -287,10 +287,38 @@ function App() {
 
   const loadAdminTasks = async () => { try { const result=await taskRequest("admin-tasks"); setAdminTasks(result.tasks||[]); } catch(error) { notify(error.message||"Unable to load tasks."); } };
 
-  const saveTaskChanges = async (task) => { try { await taskRequest("update",{taskId:task.id,title:task.title,platform:task.platform,description:task.description,taskUrl:task.task_url||"",rewardPoints:task.reward_points,taskLimit:task.task_limit,isActive:task.is_active}); notify("Task updated."); await loadAdminTasks(); } catch(error) { notify(error.message||"Unable to update task."); } };
-  const removeTask = async (taskId) => { if(!window.confirm("Deactivate this task? It will disappear from the member task list but remain in admin records.")) return; try { await taskRequest("delete",{taskId}); notify("Task deactivated."); await loadAdminTasks(); } catch(error) { notify(error.message||"Unable to deactivate task."); } };
-  const archiveTask = async (taskId) => { if(!window.confirm("Archive this inactive task? It will be hidden from the normal task list, while all submission and reward records remain safe.")) return; try { await taskRequest("archive",{taskId}); notify("Task archived successfully."); await loadAdminTasks(); } catch(error) { notify(error.message||"Unable to archive task."); } };
-  const unarchiveTask = async (taskId) => { if(!window.confirm("Restore this archived task to the admin task list? It will remain inactive until you edit and activate it.")) return; try { await taskRequest("unarchive",{taskId}); notify("Task restored from archive."); await loadAdminTasks(); } catch(error) { notify(error.message||"Unable to restore task."); } };
+  const setTaskLiveState = async (task, isActive) => {
+    if (taskActionLoading) return;
+    setTaskActionLoading(true);
+    try {
+      await taskRequest("update", {
+        taskId: task.id, title: task.title, platform: task.platform,
+        description: task.description, taskUrl: task.task_url || "",
+        rewardPoints: task.reward_points, taskLimit: task.task_limit,
+        isActive
+      });
+      notify(isActive ? "Task is live and visible to members." : "Task paused. It is hidden from members.");
+      await loadAdminTasks();
+    } catch (error) {
+      notify(error.message || "Unable to change task status.");
+    } finally {
+      setTaskActionLoading(false);
+    }
+  };
+  const permanentlyDeleteTask = async (task) => {
+    if (task.is_active) {
+      notify("Pause this task before permanently deleting it.");
+      return;
+    }
+    if (!window.confirm("PERMANENTLY DELETE this task? This cannot be undone. Tasks with submission history are protected and cannot be deleted.")) return;
+    try {
+      await taskRequest("permanent-delete", { taskId: task.id });
+      notify("Task permanently deleted.");
+      await loadAdminTasks();
+    } catch (error) {
+      notify(error.message || "Unable to permanently delete task.");
+    }
+  };
 
   const submitTaskProof = async (taskId) => {
     if (taskActionLoading) return;
@@ -902,7 +930,21 @@ function App() {
           <button className="action-button" type="submit" disabled={taskActionLoading} style={{marginTop:16}}>{taskActionLoading ? "Publishing…" : "Publish task"}</button>
         </form>
       </div>
-      <div style={{marginTop:22}}><h3>Manage published tasks</h3><div className="admin-tabs" style={{marginTop:10}}><button className={!showArchivedTasks?"active":""} onClick={()=>setShowArchivedTasks(false)}>Tasks</button><button className={showArchivedTasks?"active":""} onClick={()=>setShowArchivedTasks(true)}>Archive ({adminTasks.filter(t=>t.is_archived).length})</button></div><button className="action-button" onClick={loadAdminTasks} style={{marginTop:10}}>Refresh task list</button>{adminTasks.filter(task=>Boolean(task.is_archived)===showArchivedTasks).length===0 ? <div className="notice"><p>{showArchivedTasks?"No archived tasks.":"No tasks in this list."}</p></div> : adminTasks.filter(task=>Boolean(task.is_archived)===showArchivedTasks).map(task=><div className="balance admin-task-item" key={task.id}><strong>{task.title}</strong><p>{task.platform} · {Number(task.reward_points).toLocaleString()} PTS · {task.is_archived?"Archived":task.is_active?"Active":"Inactive"}</p>{!task.is_archived && <><button className="action-button" onClick={()=>{const title=window.prompt("Task title",task.title);if(title===null)return;const description=window.prompt("Task instructions",task.description);if(description===null)return;saveTaskChanges({...task,title,description});}}>Edit title / instructions</button>{task.is_active ? <button className="action-button" onClick={()=>removeTask(task.id)} style={{background:"#a52a22",color:"#fff",marginTop:8}}>Deactivate task</button> : <button className="action-button" onClick={()=>archiveTask(task.id)} style={{background:"#26352d",color:"#fff",marginTop:8}}>Archive task</button>}</>}{task.is_archived && <button className="action-button" onClick={()=>unarchiveTask(task.id)} style={{marginTop:8}}>Restore task</button>}</div>)}</div>
+      <div style={{marginTop:22}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
+          <h3>Manage tasks</h3>
+          <button className="action-button" onClick={loadAdminTasks}>Refresh</button>
+        </div>
+        <p style={{fontSize:13,color:"#66748C"}}>Pause a live task or make a paused task live again. Permanent deletion is available only for paused tasks with no submission history.</p>
+        {adminTasks.length===0 ? <div className="notice"><p>No tasks created yet.</p></div> : adminTasks.map(task=><div className="balance admin-task-item" key={task.id}>
+          <strong>{task.title}</strong>
+          <p>{task.platform} · {Number(task.reward_points).toLocaleString()} PTS · {task.is_active ? "Live" : "Paused"}</p>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>
+            <button className="action-button" disabled={taskActionLoading} onClick={()=>setTaskLiveState(task,!task.is_active)} style={{background:task.is_active?"#667085":"#5146E5",color:"#fff"}}>{task.is_active?"Pause task":"Make live"}</button>
+            <button className="action-button" disabled={taskActionLoading || task.is_active} onClick={()=>permanentlyDeleteTask(task)} style={{background:"#b42318",color:"#fff"}}>Permanently delete</button>
+          </div>
+        </div>)}
+      </div>
       <div style={{marginTop:22}}><h3>Task submissions</h3><button className="action-button" onClick={loadTaskSubmissions} disabled={taskLoading} style={{marginTop:10}}>Refresh submissions</button>
       {taskSubmissions.length===0 ? <div className="notice"><p>No task submissions yet.</p></div> : taskSubmissions.map(s=><div className="balance" key={s.id} style={{marginTop:12}}>
         <strong>{s.tasks?.title || "Task"} · {s.tasks?.platform || ""}</strong><p>Member Telegram ID: {s.telegram_id}</p><p>Proof: <span style={{overflowWrap:"anywhere"}}>{s.proof||"Image attachment"}</span></p>{s.proof_image_url && <a href={s.proof_image_url} target="_blank" rel="noreferrer"><img src={s.proof_image_url} alt="Submitted task proof" style={{width:"100%",maxHeight:260,objectFit:"contain",borderRadius:12,marginTop:8,background:"#fff"}}/></a>}<small>{new Date(s.created_at).toLocaleString()} · {s.status}</small>
