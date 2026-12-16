@@ -130,6 +130,47 @@ function App() {
 
   const notify = (text) => setMessage(text);
 
+
+  const superAdminRequest = async (action, extra = {}) => {
+    const tg = window.Telegram?.WebApp;
+    if (!isAdmin || !tg?.initData) throw new Error("Admin verification is required.");
+    const response = await fetch("/api/admin-control", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: tg.initData, action, ...extra })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.error || "Super Admin request failed.");
+    return result;
+  };
+  const loadSuperAdminOverview = async () => {
+    setSuperAdminLoading(true);
+    try { setSuperAdminData(await superAdminRequest("overview")); }
+    catch (error) { notify(error.message); }
+    finally { setSuperAdminLoading(false); }
+  };
+  const loadSuperMember = async (id = superMemberId) => {
+    if (!id.trim()) { notify("Enter a Telegram ID first."); return; }
+    setSuperAdminLoading(true);
+    try { setSuperMember(await superAdminRequest("member", { telegramId: id.trim() })); }
+    catch (error) { setSuperMember(null); notify(error.message); }
+    finally { setSuperAdminLoading(false); }
+  };
+  const runSuperAdminAction = async (action, extra, confirmation) => {
+    if (!window.confirm(confirmation)) return;
+    setSuperAdminLoading(true);
+    try {
+      const result = await superAdminRequest(action, extra);
+      notify(result.message || "Admin action completed and recorded.");
+      await loadSuperAdminOverview();
+      if (extra.telegramId) await loadSuperMember(extra.telegramId);
+      return result;
+    } catch (error) { notify(error.message); }
+    finally { setSuperAdminLoading(false); }
+  };
+  const saveAdminSetting = async (key, value) => {
+    await runSuperAdminAction("settings", { key, value }, "Save this platform setting? The change will be recorded in the admin audit log.");
+  };
+
   const taskRequest = async (action, extra = {}) => {
     const tg = window.Telegram?.WebApp;
     if (!tg?.initData) throw new Error("Telegram verification is unavailable. Reopen Pocketly.");
