@@ -64,6 +64,17 @@ function App() {
   const [bankName, setBankName] = useState("");
   const [accountName, setAccountName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
+  const [saveBankDetails, setSaveBankDetails] = useState(true);
+  const [savedBankDetailsLoaded, setSavedBankDetailsLoaded] = useState(false);
+  const nigerianBanks = [
+    "Access Bank","Citibank Nigeria","Ecobank Nigeria","Fidelity Bank","First Bank of Nigeria",
+    "First City Monument Bank (FCMB)","Globus Bank","Guaranty Trust Bank (GTBank)","Jaiz Bank",
+    "Keystone Bank","Kuda Microfinance Bank","Lotus Bank","Moniepoint Microfinance Bank",
+    "Nova Commercial Bank","OPay (Paycom)","Optimus Bank","Parallex Bank","Polaris Bank",
+    "PremiumTrust Bank","Providus Bank","Stanbic IBTC Bank","Standard Chartered Bank",
+    "Sterling Bank","SunTrust Bank","TAJBank","Titan Trust Bank","Union Bank of Nigeria",
+    "United Bank for Africa (UBA)","Unity Bank","Wema Bank","Zenith Bank"
+  ];
   const [withdrawalResult, setWithdrawalResult] = useState(null);
 
   const [adminRequests, setAdminRequests] = useState([]);
@@ -125,6 +136,30 @@ function App() {
 
 
 
+
+  useEffect(() => {
+    if (!telegramUser?.id || payoutMethod !== "Bank Transfer") return;
+    const initData = window.Telegram?.WebApp?.initData;
+    if (!initData) return;
+    let active = true;
+    (async () => {
+      try {
+        const response = await fetch("/api/bank-details", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ initData, action: "load" })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success || !active || !result.bankDetails) return;
+        setBankName(result.bankDetails.bank_name || "");
+        setAccountName(result.bankDetails.account_name || "");
+        setAccountNumber(result.bankDetails.account_number || "");
+        setSavedBankDetailsLoaded(true);
+      } catch (error) {
+        console.warn("Saved bank details could not be loaded.", error);
+      }
+    })();
+    return () => { active = false; };
+  }, [telegramUser?.id, payoutMethod]);
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
@@ -829,6 +864,31 @@ function App() {
     setMessage("Submitting your withdrawal request...");
 
     try {
+      if (payoutMethod === "Bank Transfer" && saveBankDetails) {
+        try {
+          const saveResponse = await fetch("/api/bank-details", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              initData: tg.initData,
+              action: "save",
+              bankName: bankName.trim(),
+              accountName: accountName.trim(),
+              accountNumber: accountNumber.trim()
+            })
+          });
+          const saveResult = await saveResponse.json();
+          if (!saveResponse.ok || !saveResult.success) {
+            notify("Your withdrawal will continue, but your bank details could not be saved.");
+          } else {
+            setSavedBankDetailsLoaded(true);
+          }
+        } catch (saveError) {
+          console.warn("Could not save bank details.", saveError);
+          notify("Your withdrawal will continue, but your bank details could not be saved.");
+        }
+      }
+
       const response = await fetch("/api/withdraw", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1640,8 +1700,10 @@ function App() {
             </> : <>
               <div className="withdraw-method"><span className="withdraw-method-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>Bank transfer</strong><small>Nigerian bank account</small></span><b>Selected</b></div>
               <label>Bank name</label>
-              <input type="text" value={bankName} onChange={(e) => setBankName(e.target.value)}
-                placeholder="e.g. Access Bank" maxLength="100" autoComplete="off" required />
+              <select value={bankName} onChange={(e) => setBankName(e.target.value)} required>
+                <option value="">Select your Nigerian bank</option>
+                {nigerianBanks.map((bank) => <option key={bank} value={bank}>{bank}</option>)}
+              </select>
               <label>Account name</label>
               <input type="text" value={accountName} onChange={(e) => setAccountName(e.target.value)}
                 placeholder="Name on your bank account" maxLength="150" autoComplete="name" required />
@@ -1649,6 +1711,11 @@ function App() {
               <input type="text" inputMode="numeric" value={accountNumber}
                 onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0,10))}
                 placeholder="10-digit account number" maxLength="10" autoComplete="off" required />
+              <label className="saved-bank-toggle" style={{display:"flex",alignItems:"center",gap:10,marginTop:12}}>
+                <input type="checkbox" checked={saveBankDetails} onChange={(e)=>setSaveBankDetails(e.target.checked)} />
+                <span>Save my bank details securely for future withdrawals</span>
+              </label>
+              {savedBankDetailsLoaded && <small className="withdraw-secure-note">Your saved bank details have been loaded. You can edit them before submitting.</small>}
             </>}
 
             <button type="submit" className="action-button withdraw-submit" disabled={withdrawLoading || points < (payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000)}>
