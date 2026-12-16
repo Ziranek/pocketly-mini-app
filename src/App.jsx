@@ -109,6 +109,8 @@ function App() {
   const [announcementsExpanded, setAnnouncementsExpanded] = useState(false);
   const [dismissedAnnouncementIds, setDismissedAnnouncementIds] = useState([]);
   const [announcementsLoading, setAnnouncementsLoading] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+
 
 
 
@@ -129,6 +131,20 @@ function App() {
   useEffect(() => {
     if (telegramUser?.id != null) setTab(String(telegramUser.id) === "8746260958" ? "Admin" : "Home");
   }, [telegramUser?.id]);
+
+  const loadAnnouncements = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) { notify("Open Pocketly inside Telegram to view announcements."); return; }
+    setAnnouncementsLoading(true);
+    try {
+      const response = await fetch("/api/me", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ initData:tg.initData, action:"announcements" }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not load notifications.");
+      setAnnouncements(Array.isArray(result.announcements) ? result.announcements : []);
+    } catch (error) { console.error("Pocketly notifications:", error); notify(error.message || "Could not load notifications."); }
+    finally { setAnnouncementsLoading(false); }
+  };
+  const openNotifications = async () => { setNotificationsOpen(true); await loadAnnouncements(); };
 
   const updateReferralData = (result) => {
     setReferrals(result.referrals || []);
@@ -1961,32 +1977,19 @@ function App() {
           <small>Your rewards, your way.</small>
         </div>
 
-        {!isAdmin && <button
-          className="avatar"
-          onClick={() => setTab("Profile")}
-          aria-label="Open profile"
-          style={{
-            border: "none",
-            padding: 0,
-            overflow: "hidden",
-            cursor: "pointer"
-          }}
-        >
-          {profilePhoto ? (
-            <img
-              src={profilePhoto}
-              alt="Profile"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                borderRadius: "50%"
-              }}
-            />
-          ) : "👤"}
+        {!isAdmin && <button className="avatar pocketly-notification-button" onClick={openNotifications} aria-label="Open notifications" aria-haspopup="dialog" aria-expanded={notificationsOpen} style={{ border:"1px solid #dfe3ff", padding:0, cursor:"pointer", position:"relative", display:"grid", placeItems:"center", color:"#5146e5", background:"#f3f2ff" }}>
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          {announcements.length > 0 && <span style={{ position:"absolute", top:2, right:2, width:9, height:9, borderRadius:"50%", background:"#e05252", border:"2px solid white" }} />}
         </button>}
       </header>
 
+      {notificationsOpen && !isAdmin && <div role="presentation" onClick={event => { if(event.target===event.currentTarget) setNotificationsOpen(false); }} style={{ position:"fixed", inset:0, zIndex:10020, background:"rgba(18,24,40,.38)", display:"flex", justifyContent:"center", alignItems:"flex-start", padding:"calc(env(safe-area-inset-top, 12px) + 78px) 16px 24px" }}>
+        <section role="dialog" aria-modal="true" aria-labelledby="pocketly-notifications-title" style={{ width:"100%", maxWidth:480, maxHeight:"72vh", overflowY:"auto", background:"#fff", borderRadius:22, padding:20, boxShadow:"0 20px 60px rgba(15,23,42,.22)" }}>
+          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", gap:12, marginBottom:16 }}><div><span style={{ color:"#5146e5", fontSize:10, fontWeight:800, letterSpacing:1.5 }}>POCKETLY UPDATES</span><h2 id="pocketly-notifications-title" style={{ margin:"4px 0 0", color:"#172033", fontSize:22 }}>Notifications</h2></div><button type="button" onClick={() => setNotificationsOpen(false)} aria-label="Close notifications" style={{ border:0, borderRadius:12, width:40, height:40, background:"#f2f3fa", color:"#30394d", fontSize:24 }}>×</button></div>
+          {announcementsLoading ? <p style={{ color:"#737b8d", padding:"18px 4px" }}>Loading announcements…</p> : announcements.length===0 ? <div style={{ textAlign:"center", padding:"28px 12px", color:"#737b8d" }}><div style={{ fontSize:30, marginBottom:8 }}>🔔</div><strong style={{ display:"block", color:"#25304a", marginBottom:5 }}>You're all caught up</strong><span style={{ fontSize:13 }}>New Pocketly announcements will appear here.</span></div> : announcements.map(item => <article key={item.id} style={{ padding:"14px 0", borderTop:"1px solid #edf0f5" }}><div style={{ color:"#9a7628", fontSize:10, fontWeight:800, letterSpacing:1.2, marginBottom:6 }}>ANNOUNCEMENT</div><h3 style={{ color:"#182238", fontSize:16, margin:"0 0 7px" }}>{item.title}</h3><p style={{ color:"#596174", fontSize:14, lineHeight:1.55, margin:0, whiteSpace:"pre-wrap" }}>{item.message}</p><small style={{ display:"block", color:"#9299a7", marginTop:9 }}>{item.created_at ? new Date(item.created_at).toLocaleDateString() : ""}</small></article>)}
+          <button type="button" onClick={loadAnnouncements} disabled={announcementsLoading} style={{ width:"100%", marginTop:12, border:0, borderRadius:13, padding:13, background:"#5146e5", color:"#fff", fontWeight:800 }}>{announcementsLoading ? "Refreshing…" : "Refresh notifications"}</button>
+        </section>
+      </div>}
       <main>
         {copySuccess && (
           <div role="status" aria-live="polite" style={{
