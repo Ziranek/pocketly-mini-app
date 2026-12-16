@@ -51,6 +51,13 @@ export default async function handler(req,res) {
     const telegramId=Number(subId);
     if (!Number.isSafeInteger(telegramId) || telegramId<=0) return res.status(400).send("Invalid user ID");
     const supabase=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+    const [profile, settings] = await Promise.all([
+      supabase.from("profiles").select("is_suspended").eq("telegram_id",telegramId).maybeSingle(),
+      supabase.from("platform_settings").select("key,value").in("key",["offerwall_enabled","maintenance_mode"])
+    ]);
+    if (profile.error || settings.error) throw profile.error || settings.error;
+    const flags = Object.fromEntries((settings.data || []).map(x => [x.key,x.value]));
+    if (profile.data?.is_suspended || flags.offerwall_enabled === false || flags.maintenance_mode === true) return res.status(200).send("Reward ignored");
     const {data,error}=await supabase.rpc("process_offerwall_postback",{
       p_telegram_id:telegramId,
       p_transaction_id:transId,
