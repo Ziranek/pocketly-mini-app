@@ -105,16 +105,17 @@ export default async function handler(req, res) {
 
     if (req.body?.action === "announcements") {
       const { data, error } = await supabase.from("platform_announcements")
-        .select("id,title,message,created_at,expires_at")
-        .eq("is_active", true)
+        .select("id,title,message,is_active,created_at,expires_at")
         .order("created_at", { ascending: false })
-        .limit(20);
+        .limit(50);
       if (error) {
         console.error("Pocketly announcements:", error.message);
         return res.status(500).json({ success: false, error: "Could not load announcements" });
       }
       const now = Date.now();
-      const active = (data || []).filter(item => !item.expires_at || new Date(item.expires_at).getTime() > now);
+      const active = (data || []).filter(item =>
+        item.is_active === true && (!item.expires_at || new Date(item.expires_at).getTime() > now)
+      );
       return res.status(200).json({ success: true, announcements: active });
     }
 
