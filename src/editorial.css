@@ -2986,3 +2986,78 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
   .app main .admin-dashboard .admin-grid>div{padding:12px!important}
   .app main .admin-dashboard .admin-grid>div strong{font-size:18px!important}
 }
+
+
+/* Admin-only contrast and consistency repair */
+.app main .admin-dashboard{
+  color:#172033!important;
+  background:#F5F7FC!important;
+  border-radius:22px!important;
+}
+.app main .admin-dashboard :is(h1,h2,h3,h4,strong,b){
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+}
+.app main .admin-dashboard :is(p,small,label,em){
+  color:#53627A!important;
+  -webkit-text-fill-color:#53627A!important;
+}
+.app main .admin-dashboard .admin-hero :is(span,h2,p){
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+.app main .admin-dashboard .admin-hero>span{color:#4338CA!important;-webkit-text-fill-color:#4338CA!important}
+.app main .admin-dashboard .admin-hero h2{color:#172033!important;-webkit-text-fill-color:#172033!important}
+.app main .admin-dashboard .admin-hero p{color:#53627A!important;-webkit-text-fill-color:#53627A!important}
+.app main .admin-dashboard .balance,
+.app main .admin-dashboard .admin-task-item,
+.app main .admin-dashboard>div[style*="background:"]{
+  background:#FFFFFF!important;
+  border:1px solid #DCE3EF!important;
+  border-radius:17px!important;
+  color:#172033!important;
+  box-shadow:0 6px 18px rgba(28,42,78,.045)!important;
+}
+.app main .admin-dashboard .balance :is(h1,h2,h3,h4,strong,b),
+.app main .admin-dashboard .admin-task-item :is(h1,h2,h3,h4,strong,b){
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+}
+.app main .admin-dashboard input,
+.app main .admin-dashboard textarea,
+.app main .admin-dashboard select{
+  background:#FFFFFF!important;color:#172033!important;
+  -webkit-text-fill-color:#172033!important;border:1px solid #C7D2E2!important;
+}
+.app main .admin-dashboard input::placeholder,
+.app main .admin-dashboard textarea::placeholder{
+  color:#718096!important;-webkit-text-fill-color:#718096!important;
+}
+.app main .admin-dashboard button{
+  opacity:1!important;text-shadow:none!important;
+}
+.app main .admin-dashboard .admin-tabs button:not(.active),
+.app main .admin-dashboard button:not(.action-button){
+  color:#34415A!important;-webkit-text-fill-color:#34415A!important;
+}
+.app main .admin-dashboard .admin-tabs button.active,
+.app main .admin-dashboard .action-button{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+.app main .admin-dashboard button[style*="b42318"],
+.app main .admin-dashboard button[style*="a52a22"],
+.app main .admin-dashboard button[style*="B42318"]{
+  background:#B42318!important;border-color:#912018!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+.app main .admin-dashboard .notice{
+  background:#EEF2FA!important;border:1px solid #DCE3EF!important;
+}
+.app main .admin-dashboard .notice p{color:#34415A!important;-webkit-text-fill-color:#34415A!important}
+.app main .admin-dashboard pre{
+  background:#F3F6FC!important;color:#172033!important;
+  border:1px solid #DCE3EF!important;
+}
+.app main .admin-dashboard img{border:1px solid #DCE3EF!important}
+.app main .admin-dashboard :is(button,input,textarea,select):focus-visible{
+  outline:3px solid rgba(81,70,229,.32)!important;outline-offset:2px!important;
+}
