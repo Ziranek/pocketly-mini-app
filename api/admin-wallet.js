@@ -1,6 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
-const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 function verifyTelegram(initData, token) {
   if (!initData || !token) return null;
   const p = new URLSearchParams(initData), hash = p.get("hash");
@@ -18,6 +17,8 @@ function verifyTelegram(initData, token) {
 export default async function handler(req,res){
   if(req.method!=="POST") return res.status(405).json({success:false,error:"Method not allowed"});
   try{
+    if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).json({success:false,error:"Wallet service is temporarily unavailable"});
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
     const admin=verifyTelegram(req.body?.initData,process.env.TELEGRAM_BOT_TOKEN);
     if(!process.env.ADMIN_TELEGRAM_ID || String(admin?.id)!==String(process.env.ADMIN_TELEGRAM_ID)) return res.status(403).json({success:false,error:"Admin access denied"});
     const [pr,wr,dr]=await Promise.all([
