@@ -70,7 +70,7 @@ export default async function handler(req,res){
        const id=String(req.body?.telegramId||""),points=Number(req.body?.points),reason=String(req.body?.reason||"").trim();
        if(!/^\d{1,20}$/.test(id)||!Number.isSafeInteger(points)||points===0||Math.abs(points)>1000000||reason.length<5||reason.length>500)return res.status(400).json({success:false,error:"Enter a valid non-zero whole-point adjustment and reason"});
        const referenceId="admin:"+crypto.randomUUID();
-       const {data,error}=await db.rpc("admin_adjust_wallet",{p_telegram_id:id,p_points:points,p_reason:reason,p_reference_id:referenceId});
+       const {data,error}=await supabase.rpc("admin_adjust_wallet",{p_telegram_id:id,p_points:points,p_reason:reason,p_reference_id:referenceId});
        if(error)throw error;
        await audit(supabase,admin.id,"wallet_adjustment",Number(id),{points,reason,referenceId,result:data});
        return res.status(200).json({success:true,result:data});
