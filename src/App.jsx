@@ -64,7 +64,6 @@ function App() {
   const [bankName, setBankName] = useState("");
   const [accountName, setAccountName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
-  const [saveBankDetails, setSaveBankDetails] = useState(true);
   const [savedBankDetailsLoaded, setSavedBankDetailsLoaded] = useState(false);
   const nigerianBanks = [
     "Access Bank","Citibank Nigeria","Ecobank Nigeria","Fidelity Bank","First Bank of Nigeria",
@@ -864,9 +863,9 @@ function App() {
     setMessage("Submitting your withdrawal request...");
 
     try {
-      if (payoutMethod === "Bank Transfer" && saveBankDetails) {
+      if (payoutMethod === "Bank Transfer" && !savedBankDetailsLoaded) {
         try {
-          const saveResponse = await fetch("/api/bank-details", {
+          const saveResponse = await fetch("/api/withdraw", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -1701,22 +1700,18 @@ function App() {
             </> : <>
               <div className="withdraw-method"><span className="withdraw-method-icon"><PocketIcon name="wallet" size={19}/></span><span><strong>Bank transfer</strong><small>Nigerian bank account</small></span><b>Selected</b></div>
               <label>Bank name</label>
-              <select value={bankName} onChange={(e) => setBankName(e.target.value)} required>
+              <select value={bankName} onChange={(e) => setBankName(e.target.value)} required disabled={savedBankDetailsLoaded}>
                 <option value="">Select your Nigerian bank</option>
                 {nigerianBanks.map((bank) => <option key={bank} value={bank}>{bank}</option>)}
               </select>
               <label>Account name</label>
-              <input type="text" value={accountName} onChange={(e) => setAccountName(e.target.value)}
+              <input type="text" value={accountName} onChange={(e) => setAccountName(e.target.value)} disabled={savedBankDetailsLoaded}
                 placeholder="Name on your bank account" maxLength="150" autoComplete="name" required />
               <label>Account number</label>
-              <input type="text" inputMode="numeric" value={accountNumber}
+              <input type="text" inputMode="numeric" value={accountNumber} disabled={savedBankDetailsLoaded}
                 onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0,10))}
                 placeholder="10-digit account number" maxLength="10" autoComplete="off" required />
-              <label className="saved-bank-toggle" style={{display:"flex",alignItems:"center",gap:10,marginTop:12}}>
-                <input type="checkbox" checked={saveBankDetails} onChange={(e)=>setSaveBankDetails(e.target.checked)} />
-                <span>Save my bank details for future withdrawals</span>
-              </label>
-              {savedBankDetailsLoaded && <small className="withdraw-secure-note">Your saved bank details have been loaded. You can edit them before submitting.</small>}
+              {savedBankDetailsLoaded && <small className="withdraw-secure-note">Your bank details are saved and locked for security. Contact customer care if you need them changed.</small>}
             </>}
 
             <button type="submit" className="action-button withdraw-submit" disabled={withdrawLoading || points < (payoutMethod === "USDT (BNB Chain)" ? 3000 : 2000)}>
