@@ -132,7 +132,7 @@ export default async function handler(req, res) {
     // Daily check-in actions share this verified endpoint to stay within Vercel Hobby's function limit.
     if (req.body?.action === "checkin_status") {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-      const { data, error } = await supabase.from("daily_checkins").select("checkin_date,streak_day").eq("telegram_id", user.id).order("checkin_date", { ascending: false }).limit(1);
+      const { data, error } = await supabase.from("daily_checkins").select("checkin_date,streak_day").eq("telegram_id", user.id).order("checkin_date", { ascending: false }).limit(7);
       if (error) {
         console.error("Pocketly check-in status:", error.message);
         return res.status(500).json({ success: false, error: "Could not load check-in status" });
@@ -140,8 +140,18 @@ export default async function handler(req, res) {
       const last = data?.[0];
       const claimedToday = last?.checkin_date === today;
       const yesterday = new Date(Date.parse(today + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
-      const streak = last && (claimedToday || last.checkin_date === yesterday) ? Number(last.streak_day) : 0;
-      return res.status(200).json({ success: true, streak, claimedToday });
+      const activeStreak = Boolean(last && (claimedToday || last.checkin_date === yesterday));
+      const streak = activeStreak ? Number(last.streak_day) || 0 : 0;
+      const claimedDays = [];
+      if (activeStreak) {
+        let expectedDate = last.checkin_date;
+        for (const row of data || []) {
+          if (row.checkin_date !== expectedDate) break;
+          claimedDays.push(Number(row.streak_day));
+          expectedDate = new Date(Date.parse(expectedDate + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
+        }
+      }
+      return res.status(200).json({ success: true, streak, claimedToday, claimedDays });
     }
 
     if (req.body?.action === "claim_checkin") {
