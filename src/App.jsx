@@ -138,7 +138,7 @@ function App() {
   };
 
   useEffect(() => {
-    if (telegramUser?.id && !isAdmin) loadAnnouncements();
+    if (telegramUser?.id) loadAnnouncements();
   }, [telegramUser?.id, isAdmin]);
 
 
