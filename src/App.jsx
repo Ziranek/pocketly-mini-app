@@ -45,6 +45,11 @@ function App() {
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
   const [adsUsedToday, setAdsUsedToday] = useState(0);
+  const [earningSettings, setEarningSettings] = useState({ ad_reward_points: 10, daily_ad_limit: 20 });
+  const adRewardPoints = Math.max(0, Number(earningSettings.ad_reward_points) || 0);
+  const dailyAdLimit = Math.max(0, Number(earningSettings.daily_ad_limit) || 0);
+  const adsRemaining = Math.max(dailyAdLimit - adsUsedToday, 0);
+  const adProgressPercent = dailyAdLimit > 0 ? Math.round(Math.min(adsUsedToday / dailyAdLimit, 1) * 100) : 0;
   const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, claimedDays: [], loading: false });
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [referrals, setReferrals] = useState([]);
@@ -224,8 +229,8 @@ function App() {
   const watchAdvertisements = async () => {
     if (adLoading) return;
 
-    if (adsUsedToday >= 20) {
-      notify("You have reached today’s limit of 20 ads. Come back tomorrow.");
+    if (adsUsedToday >= dailyAdLimit) {
+      notify(`You have reached today’s limit of ${dailyAdLimit} ads. Come back tomorrow.`);
       return;
     }
 
@@ -273,7 +278,7 @@ function App() {
 
         if (
           latestPoints !== null &&
-          latestPoints >= startingPoints + 10
+          latestPoints >= startingPoints + adRewardPoints
         ) {
           rewardReceived = true;
           break;
@@ -282,7 +287,7 @@ function App() {
 
       notify(
         rewardReceived
-          ? "Success! Your 10-point reward has been added."
+          ? `Success! Your ${adRewardPoints}-point reward has been added.`
           : "Your ad was completed. Your reward is still being processed. Please check your balance again shortly."
       );
     } catch (error) {
@@ -541,6 +546,7 @@ function App() {
       const latestPoints = Number(result.profile.points) || 0;
       setPoints(latestPoints);
       setAdsUsedToday(Number(result.adsUsedToday) || 0);
+      if (result.earningSettings) setEarningSettings({ ad_reward_points:Number(result.earningSettings.ad_reward_points ?? 10), daily_ad_limit:Number(result.earningSettings.daily_ad_limit ?? 20) });
       updateReferralData(result);
       return latestPoints;
     } catch (error) {
@@ -730,6 +736,7 @@ function App() {
           setAnnouncementsLoading(false);
           setPoints(Number(result.profile.points) || 0);
           setAdsUsedToday(Number(result.adsUsedToday) || 0);
+          if (result.earningSettings) setEarningSettings({ ad_reward_points:Number(result.earningSettings.ad_reward_points ?? 10), daily_ad_limit:Number(result.earningSettings.daily_ad_limit ?? 20) });
           updateReferralData(result);
           setConnectionStatus("Verified and connected");
         }
@@ -1477,28 +1484,28 @@ function App() {
             <h2>Turn a moment into points.</h2>
             <p>Watch a sponsored advertisement. When the provider confirms a valued completion, your points are credited to your balance.</p>
             <div className="watch-stats">
-              <div><small>Reward per verified ad</small><strong>+10 <em>PTS</em></strong></div>
-              <div><small>Daily earning limit</small><strong>20 <em>ADS</em></strong></div>
+              <div><small>Reward per verified ad</small><strong>+{adRewardPoints.toLocaleString()} <em>PTS</em></strong></div>
+              <div><small>Daily earning limit</small><strong>{dailyAdLimit.toLocaleString()} <em>ADS</em></strong></div>
             </div>
           </div>
 
           <div className="watch-progress-card">
             <div className="watch-progress-heading">
               <div><strong>Daily ad progress</strong><small>Your daily limit resets at midnight</small></div>
-              <strong className="watch-progress-remaining">{Math.max(20 - adsUsedToday, 0)} <span>left</span></strong>
+              <strong className="watch-progress-remaining">{adsRemaining} <span>left</span></strong>
             </div>
-            <div className="watch-progress-track"><div className="watch-progress-fill" style={{ width: `${Math.min(adsUsedToday / 20 * 100, 100)}%` }} /></div>
-            <div className="watch-progress-meta"><span>{Math.min(adsUsedToday, 20)} of 20 ads completed</span><span>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}%</span></div>
+            <div className="watch-progress-track"><div className="watch-progress-fill" style={{ width: `${adProgressPercent}%` }} /></div>
+            <div className="watch-progress-meta"><span>{Math.min(adsUsedToday, dailyAdLimit)} of {dailyAdLimit} ads completed</span><span>{adProgressPercent}%</span></div>
           </div>
           <div className="watch-action-card">
             <div className="watch-orbit watch-orbit-one"></div>
             <div className="watch-orbit watch-orbit-two"></div>
             <button className={`watch-play-button ${adLoading ? "is-loading" : ""}`}
-              onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= 20 || connectionStatus !== "Verified and connected"}>
+              onClick={watchAdvertisements} disabled={adLoading || adsUsedToday >= dailyAdLimit || connectionStatus !== "Verified and connected"}>
               <span className="watch-gold-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <span className="watch-play-icon watch-tv-icon"><PocketIcon name="play" size={34} strokeWidth={2.2} /></span>
               <strong>{adLoading ? "Preparing ad…" : adsUsedToday >= 20 ? "Daily limit reached" : "Watch an ad"}</strong>
-              <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : "Earn 10 points after verification"}</small>
+              <small>{adLoading ? "Please keep this screen open" : adsUsedToday >= 20 ? "Come back tomorrow for more ads" : `Earn ${adRewardPoints.toLocaleString()} points after verification`}</small>
             </button>
             <p className="watch-disclaimer"><PocketIcon name="shield" size={15}/> Only provider-confirmed valued ad completions earn points.</p>
           </div>
@@ -1932,8 +1939,8 @@ function App() {
         </div>
 
         <div className="editorial-daily-card">
-          <div className="editorial-daily-copy"><span className="editorial-eyebrow">YOUR DAILY AD GOAL</span><h3>{Math.max(20 - adsUsedToday, 0)} ads remaining</h3><p>{Math.min(adsUsedToday, 20)} of 20 verified ad opportunities completed today.</p></div>
-          <div className="editorial-goal-ring" style={{"--goal-progress": `${Math.min(adsUsedToday / 20, 1) * 100}%`}}><strong>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}<small>%</small></strong></div>
+          <div className="editorial-daily-copy"><span className="editorial-eyebrow">YOUR DAILY AD GOAL</span><h3>{adsRemaining} ads remaining</h3><p>{Math.min(adsUsedToday, dailyAdLimit)} of {dailyAdLimit} verified ad opportunities completed today.</p></div>
+          <div className="editorial-goal-ring" style={{"--goal-progress": `${(dailyAdLimit > 0 ? Math.min(adsUsedToday / dailyAdLimit, 1) : 0) * 100}%`}}><strong>{Math.round(Math.min(adsUsedToday / 20, 1) * 100)}<small>%</small></strong></div>
           <button onClick={() => setTab("Watch")}>Continue watching <span>→</span></button>
         </div>
 
