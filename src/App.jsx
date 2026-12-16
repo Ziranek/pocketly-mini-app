@@ -989,14 +989,16 @@ function App() {
       <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet"],["earning","Earning controls"],["withdrawals","Withdrawals"],["platform","Platform"],["audit","Audit log"],["tasks","Tasks"],["submissions","Submissions"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>{setAdminSection(key);if(["overview","platform","earning","withdrawals"].includes(key))loadSuperAdminOverview();if(key==="audit")superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message));}}>{label}</button>)}</div>
       {adminSection === "overview" && <div style={{marginTop:18}}>
         <div className="admin-grid">
-          <div><small>Total members</small><strong>{walletOverview?.metrics?.users ?? "—"}</strong></div>
-          <div><small>Points in circulation</small><strong>{walletOverview?.metrics ? Number(walletOverview.metrics.pointsInCirculation).toLocaleString() : "—"}</strong></div>
+          <div><small>Total members</small><strong>{superAdminData?.metrics?.members ?? "—"}</strong></div>
+          <div><small>Suspended accounts</small><strong>{superAdminData?.metrics?.suspended ?? "—"}</strong></div>
           <div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div>
           <div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div>
-          <div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div>
-          <div><small>Approved awaiting payment</small><strong>{walletOverview?.metrics?.approvedWithdrawals ?? "—"}</strong></div>
+          <div><small>Pending withdrawals</small><strong>{superAdminData?.metrics?.pendingWithdrawals ?? pendingCount}</strong></div>
+          <div><small>Approved awaiting payment</small><strong>{superAdminData?.metrics?.approvedWithdrawals ?? "—"}</strong></div>
+          <div><small>Paid withdrawal points</small><strong>{Number(superAdminData?.metrics?.paidPoints||0).toLocaleString()}</strong></div>
+          <div><small>Admin audit entries</small><strong>{superAdminData?.metrics?.auditEntries ?? "—"}</strong></div>
         </div>
-        <button className="action-button" style={{marginTop:14}} onClick={()=>{loadAdminRequests();loadWalletOverview("");loadAdminTasks();loadTaskSubmissions();}} disabled={adminLoading||walletLoading||taskLoading}>Refresh dashboard</button>
+        <button className="action-button" style={{marginTop:14}} onClick={()=>{loadSuperAdminOverview();loadAdminRequests();loadWalletOverview("");loadAdminTasks();loadTaskSubmissions();}} disabled={adminLoading||walletLoading||taskLoading||superAdminLoading}>Refresh dashboard</button>
       </div>}
       {(adminSection === "wallet" || adminSection === "members") && <div style={{marginTop:18}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>{adminSection === "members" ? "Member directory" : "Wallet audit"}</h3><p style={{color:"#66748C",fontSize:13}}>{adminSection === "members" ? "Search members and inspect their account and wallet history. Read-only access." : "Read-only financial monitoring and balance reconciliation."}</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
