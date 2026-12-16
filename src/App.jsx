@@ -917,10 +917,9 @@ function App() {
       });
 
       setWithdrawPoints(payoutMethod === "USDT (BNB Chain)" ? "3000" : "2000");
-      setCryptoAddress("");
-      setBankName("");
-      setAccountName("");
-      setAccountNumber("");
+      if (payoutMethod === "USDT (BNB Chain)") {
+        setCryptoAddress("");
+      }
 
       await refreshBalance();
       notify("Your withdrawal request has been submitted successfully.");
