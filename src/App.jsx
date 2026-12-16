@@ -1023,6 +1023,33 @@ function App() {
         </div>}
         <p style={{fontSize:12,color:"#66748C",marginTop:12}}>This dashboard is read-only. It does not change member balances or transaction records.</p>
       </div>}
+
+      {adminSection === "members" && <div style={{marginTop:18}}>
+        <div className="balance"><h3>Member investigation</h3><label style={formLabel}>Telegram ID</label><input style={formInput} value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Enter exact Telegram ID"/><button className="action-button" style={{marginTop:10}} onClick={()=>loadSuperMember()} disabled={superAdminLoading}>Find member</button></div>
+        {superMember && <div className="balance" style={{marginTop:12}}>
+          <h3>{[superMember.member.first_name,superMember.member.last_name].filter(Boolean).join(" ")||"Pocketly member"} {superMember.member.username?"@"+superMember.member.username:""}</h3>
+          <p>Telegram ID: {superMember.member.telegram_id}</p><p>Balance: <b>{Number(superMember.member.points).toLocaleString()} PTS</b></p><p>Joined: {new Date(superMember.member.created_at).toLocaleString()}</p><p>Account: <b>{superMember.member.is_suspended?"Suspended":"Active"}</b></p>
+          {superMember.suspicious?.length>0&&<div className="notice"><b>Activity flags</b>{superMember.suspicious.map(x=><p key={x}>{x}</p>)}</div>}
+          <h4>Referrals ({superMember.referrals.length})</h4>{superMember.referrals.map(r=><p key={r.referred_telegram_id}>Referred member: {r.referred_telegram_id} · {new Date(r.created_at).toLocaleDateString()}</p>)}
+          <p>Referred by: {superMember.referredBy?.referrer_telegram_id||"None"}</p>
+          <h4>Withdrawals</h4>{superMember.withdrawals.map(w=><p key={w.id}>#{w.id} · {w.points} PTS · {w.status} · {w.payout_method}</p>)}
+          <h4>Reward events</h4>{superMember.rewardEvents.slice(0,15).map(e=><p key={e.event_id}>{e.event_id} · {e.points} PTS · {e.status}</p>)}
+          <h4>Recent wallet activity</h4>{superMember.transactions.slice(0,20).map(t=><p key={t.id}>{t.transaction_type} · {Number(t.points)>0?"+":""}{t.points} PTS · {new Date(t.created_at).toLocaleString()}</p>)}
+          <label style={formLabel}>Reason for suspension (minimum 5 characters)</label><input style={formInput} value={suspensionReason} onChange={e=>setSuspensionReason(e.target.value)} placeholder="Explain the policy or risk issue"/>
+          {superMember.member.is_suspended
+            ? <button className="action-button" style={{marginTop:10}} disabled={superAdminLoading} onClick={()=>runSuperAdminAction("reactivate",{telegramId:String(superMember.member.telegram_id)},"Reactivate this member's Pocketly account?")}>Reactivate account</button>
+            : <button className="action-button" style={{marginTop:10,background:"#B42318"}} disabled={superAdminLoading||suspensionReason.trim().length<5} onClick={()=>runSuperAdminAction("suspend",{telegramId:String(superMember.member.telegram_id),reason:suspensionReason},"Suspend this member?")}>Suspend account</button>}
+        </div>}
+      </div>}
+      {adminSection === "wallet" && <div style={{marginTop:18}}>
+        <div className="balance"><h3>Manual wallet adjustment</h3><p>Credits and debits create a permanent ledger transaction. Existing balances are never silently overwritten.</p>
+          <label style={formLabel}>Member Telegram ID</label><input style={formInput} value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Telegram ID"/>
+          <label style={formLabel}>Points (positive to credit, negative to debit)</label><input style={formInput} type="number" step="1" value={walletAdjustPoints} onChange={e=>setWalletAdjustPoints(e.target.value)} placeholder="e.g. 250 or -100"/>
+          <label style={formLabel}>Mandatory reason</label><textarea style={formInput} value={walletAdjustReason} onChange={e=>setWalletAdjustReason(e.target.value)} placeholder="Explain why this adjustment is necessary."/>
+          <button className="action-button" style={{marginTop:10}} disabled={superAdminLoading||!superMemberId.trim()||!Number.isSafeInteger(Number(walletAdjustPoints))||Number(walletAdjustPoints)===0||walletAdjustReason.trim().length<5} onClick={()=>runSuperAdminAction("adjust-wallet",{telegramId:superMemberId.trim(),points:Number(walletAdjustPoints),reason:walletAdjustReason.trim()},"Confirm this wallet credit/debit? This creates a permanent ledger entry and audit record.")}>Confirm wallet adjustment</button>
+        </div>
+        <div className="balance" style={{marginTop:12}}><h3>Inspect wallet history</h3><input style={formInput} value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Telegram ID"/><button className="action-button" style={{marginTop:10}} onClick={()=>loadSuperMember()} disabled={superAdminLoading}>Load member ledger</button>{superMember?.transactions?.map(t=><div className="activity" key={t.id}><div className="activity-info"><b>{t.transaction_type}</b><small>{t.reference_id||"No reference"} · {new Date(t.created_at).toLocaleString()}</small></div><strong>{Number(t.points)>0?"+":""}{t.points} PTS</strong></div>)}</div>
+      </div>}
       {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
