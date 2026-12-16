@@ -58,7 +58,7 @@ export default async function handler(req,res){
       }
       if(action==="suspend"||action==="reactivate") {
        const id=String(req.body?.telegramId||""),reason=String(req.body?.reason||"").trim();
-       if(!/^\d{1,20}$/.test(id)||id===String(ADMIN_TELEGRAM_ID))return res.status(400).json({success:false,error:"Invalid target member"});
+       if(!/^\d{1,20}$/.test(id)||id===String(process.env.ADMIN_TELEGRAM_ID))return res.status(400).json({success:false,error:"Invalid target member"});
        if(action==="suspend"&&reason.length<5)return res.status(400).json({success:false,error:"A reason of at least 5 characters is required"});
        const patch=action==="suspend"?{is_suspended:true,suspended_at:new Date().toISOString(),suspension_reason:reason}:{is_suspended:false,suspended_at:null,suspension_reason:null};
        const {data,error}=await supabase.from("profiles").update(patch).eq("telegram_id",id).select("telegram_id,is_suspended,suspension_reason").maybeSingle();
