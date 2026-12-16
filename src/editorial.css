@@ -2791,3 +2791,60 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
   .app main .section.tasks-hub .tasks-advertiser-card{padding:14px!important;gap:11px!important}
   .app main .section.tasks-hub .tasks-advertiser-copy strong{font-size:15px!important}
 }
+
+/* Final app-wide refinement: predictable spacing, readable controls and mobile fit */
+.app main{padding-left:clamp(14px,4.5vw,20px)!important;padding-right:clamp(14px,4.5vw,20px)!important}
+.app main .section{display:block;min-width:0}
+.app main .section>*{min-width:0}
+.app main .section :is(h1,h2,h3,h4){overflow-wrap:anywhere}
+.app main .section :is(p,small,label){overflow-wrap:anywhere}
+.app main .section :is(button,a,input,textarea,select){-webkit-tap-highlight-color:transparent}
+.app main .section button:focus-visible,
+.app main .section a:focus-visible,
+.app main .app-message-notice button:focus-visible{
+  outline:3px solid rgba(84,217,232,.72)!important;outline-offset:3px!important
+}
+.app main .section :is(.activity,.watch-stats>div,.watch-progress-card,.watch-how,.checkin-streak-card,.tasks-community-card,.tasks-provider-card,.withdraw-form,.withdraw-history,.profile-details-card,.achievement-section,.withdraw-method,.withdraw-history-item,.profile-quick-stat,.achievement-badge-card,.invite-person-card,.invite-stat-card,.admin-grid>div,.home-quick-card,.home-bonus-card){
+  min-width:0;overflow-wrap:anywhere
+}
+.app main .section :is(.action-button,.primary-button,.withdraw-submit,.invite-copy-button,.task-primary-button,.watch-start-button){
+  min-height:46px;max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+.app main .section :is(input,textarea,select){font-size:14px!important}
+.app main .section textarea{min-height:92px;resize:vertical}
+.app main .section img{max-width:100%;height:auto}
+.app main .app-message-notice{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;margin:14px 0 0!important;padding:12px 13px!important;
+  border:1px solid rgba(84,217,232,.28)!important;border-radius:15px!important;
+  background:linear-gradient(115deg,#172B43,#20234A)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.16)!important
+}
+.app main .app-message-notice p{
+  flex:1 1 auto!important;min-width:0!important;margin:0!important;
+  color:#F1F7FF!important;-webkit-text-fill-color:#F1F7FF!important;
+  font-size:12px!important;font-weight:650!important;line-height:1.5!important;
+  overflow-wrap:anywhere!important
+}
+.app main .app-message-notice .notice-dismiss-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;gap:6px!important;min-width:84px!important;min-height:38px!important;
+  margin:0!important;padding:8px 11px!important;border:1px solid rgba(169,158,255,.42)!important;
+  border-radius:11px!important;background:#37316B!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  font-size:11px!important;font-weight:850!important;line-height:1!important;
+  box-shadow:none!important;opacity:1!important;visibility:visible!important
+}
+.app main .app-message-notice .notice-dismiss-button span{
+  display:inline-block!important;color:#8CEAF4!important;-webkit-text-fill-color:#8CEAF4!important;
+  font-size:17px!important;font-weight:700!important;line-height:.8!important
+}
+.app main .app-message-notice .notice-dismiss-button:active{transform:scale(.96)!important}
+@media(max-width:360px){
+  .app main{padding-left:12px!important;padding-right:12px!important}
+  .app main .app-message-notice{align-items:flex-start!important;gap:8px!important;padding:11px!important}
+  .app main .app-message-notice .notice-dismiss-button{min-width:76px!important;padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app main .section *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
