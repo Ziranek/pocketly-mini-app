@@ -145,9 +145,12 @@ export default async function handler(req, res) {
       const claimedDays = [];
       if (activeStreak) {
         let expectedDate = last.checkin_date;
+        let expectedStreakDay = Number(last.streak_day) || 0;
         for (const row of data || []) {
-          if (row.checkin_date !== expectedDate) break;
-          claimedDays.push(Number(row.streak_day));
+          if (row.checkin_date !== expectedDate || Number(row.streak_day) !== expectedStreakDay) break;
+          claimedDays.push(expectedStreakDay);
+          if (expectedStreakDay === 1) break;
+          expectedStreakDay -= 1;
           expectedDate = new Date(Date.parse(expectedDate + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
         }
       }
