@@ -310,13 +310,34 @@ function App() {
       notify("Pause this task before permanently deleting it.");
       return;
     }
-    if (!window.confirm("PERMANENTLY DELETE this task? This cannot be undone. Tasks with submission history are protected and cannot be deleted.")) return;
+    if (taskActionLoading) return;
+    if (!window.confirm("PERMANENTLY DELETE this paused task and its approved/rejected submission records? Pending submissions must be resolved first. Approved wallet rewards and wallet history will NOT be reversed. This cannot be undone.")) return;
+    setTaskActionLoading(true);
     try {
-      await taskRequest("permanent-delete", { taskId: task.id });
-      notify("Task permanently deleted.");
+      const result = await taskRequest("permanent-delete", { taskId: task.id });
+      notify(`Task permanently deleted. ${Number(result.removedSubmissions) || 0} reviewed submission record(s) cleared. Member rewards and wallet history were kept.`);
       await loadAdminTasks();
+      await loadTaskSubmissions();
     } catch (error) {
       notify(error.message || "Unable to permanently delete task.");
+    } finally {
+      setTaskActionLoading(false);
+    }
+  };
+
+  const clearReviewedSubmissions = async (status) => {
+    if (taskActionLoading || !["approved", "rejected"].includes(status)) return;
+    const label = status === "approved" ? "APPROVED" : "REJECTED";
+    if (!window.confirm(`Permanently clear ALL ${label.toLowerCase()} task submissions? This deletes their submission/proof records only. Approved points and wallet transaction history will remain unchanged. This cannot be undone.`)) return;
+    setTaskActionLoading(true);
+    try {
+      const result = await taskRequest("clear-reviewed", { status });
+      notify(`Cleared ${Number(result.deletedCount) || 0} ${label.toLowerCase()} submission record(s). Wallet rewards and history were kept.`);
+      await loadTaskSubmissions();
+    } catch (error) {
+      notify(error.message || `Unable to clear ${label.toLowerCase()} submissions.`);
+    } finally {
+      setTaskActionLoading(false);
     }
   };
 
@@ -945,14 +966,14 @@ function App() {
           </div>
         </div>)}
       </div>
-      <div style={{marginTop:22}}><h3>Task submissions</h3><button className="action-button" onClick={loadTaskSubmissions} disabled={taskLoading} style={{marginTop:10}}>Refresh submissions</button>
+      <div style={{marginTop:22}}><h3>Task submissions</h3><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}><button className="action-button" onClick={loadTaskSubmissions} disabled={taskLoading || taskActionLoading}>Refresh submissions</button><button className="action-button" onClick={()=>clearReviewedSubmissions("approved")} disabled={taskActionLoading} style={{background:"#b42318",color:"#fff"}}>Permanently clear approved</button><button className="action-button" onClick={()=>clearReviewedSubmissions("rejected")} disabled={taskActionLoading} style={{background:"#b42318",color:"#fff"}}>Permanently clear rejected</button></div>
       {taskSubmissions.length===0 ? <div className="notice"><p>No task submissions yet.</p></div> : taskSubmissions.map(s=><div className="balance" key={s.id} style={{marginTop:12}}>
         <strong>{s.tasks?.title || "Task"} · {s.tasks?.platform || ""}</strong><p>Member Telegram ID: {s.telegram_id}</p><p>Proof: <span style={{overflowWrap:"anywhere"}}>{s.proof||"Image attachment"}</span></p>{s.proof_image_url && <a href={s.proof_image_url} target="_blank" rel="noreferrer"><img src={s.proof_image_url} alt="Submitted task proof" style={{width:"100%",maxHeight:260,objectFit:"contain",borderRadius:12,marginTop:8,background:"#fff"}}/></a>}<small>{new Date(s.created_at).toLocaleString()} · {s.status}</small>
         {s.status==="pending" && <div style={{display:"flex",gap:8,marginTop:12}}><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"approve")}>Approve & credit</button><button className="action-button" disabled={taskActionLoading} onClick={()=>reviewTask(s.id,"reject")} style={{background:"#b42318"}}>Reject</button></div>}
       </div>)}</div>
 
       </>}
-      {adminSection === "submissions" && <><h3>Task submissions</h3><button className="action-button" onClick={loadTaskSubmissions}>Refresh submissions</button>{taskSubmissions.map(s=><div className="balance" key={s.id}><strong>{s.tasks?.title||"Task"}</strong><p>Member: {s.telegram_id}</p><p>{s.proof}</p>{s.proof_image_url&&<a href={s.proof_image_url} target="_blank" rel="noreferrer"><img src={s.proof_image_url} alt="Proof" style={{width:"100%",maxHeight:240,objectFit:"contain"}}/></a>}{s.status==="pending"&&<div className="admin-tabs"><button onClick={()=>reviewTask(s.id,"approve")}>Approve</button><button onClick={()=>reviewTask(s.id,"reject")}>Reject</button></div>}</div>)}</>}
+      {adminSection === "submissions" && <><h3>Task submissions</h3><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10,marginBottom:12}}><button className="action-button" onClick={loadTaskSubmissions} disabled={taskLoading || taskActionLoading}>Refresh submissions</button><button className="action-button" onClick={()=>clearReviewedSubmissions("approved")} disabled={taskActionLoading} style={{background:"#b42318",color:"#fff"}}>Permanently clear approved</button><button className="action-button" onClick={()=>clearReviewedSubmissions("rejected")} disabled={taskActionLoading} style={{background:"#b42318",color:"#fff"}}>Permanently clear rejected</button></div>{taskSubmissions.map(s=><div className="balance" key={s.id}><strong>{s.tasks?.title||"Task"}</strong><p>Member: {s.telegram_id}</p><p>{s.proof}</p>{s.proof_image_url&&<a href={s.proof_image_url} target="_blank" rel="noreferrer"><img src={s.proof_image_url} alt="Proof" style={{width:"100%",maxHeight:240,objectFit:"contain"}}/></a>}{s.status==="pending"&&<div className="admin-tabs"><button onClick={()=>reviewTask(s.id,"approve")}>Approve</button><button onClick={()=>reviewTask(s.id,"reject")}>Reject</button></div>}</div>)}</>}
       {adminSection === "withdrawals" && <>
       <div className="balance" style={{ marginTop: "15px" }}>
         <p>PENDING WITHDRAWALS</p>
