@@ -94,7 +94,18 @@ function App() {
   const [offerwallUrl, setOfferwallUrl] = useState("");
   const [offerwallLoading, setOfferwallLoading] = useState(false);
   const [offerwallError, setOfferwallError] = useState("");
-  const [taskProvider, setTaskProvider] = useState("");
+  const [taskProvider, setTaskProvider] = useState(""); 
+  const [superAdminData, setSuperAdminData] = useState(null);
+  const [superAdminLoading, setSuperAdminLoading] = useState(false);
+  const [superMember, setSuperMember] = useState(null);
+  const [superMemberId, setSuperMemberId] = useState("");
+  const [walletAdjustPoints, setWalletAdjustPoints] = useState("");
+  const [walletAdjustReason, setWalletAdjustReason] = useState("");
+  const [suspensionReason, setSuspensionReason] = useState("");
+  const [announcementTitle, setAnnouncementTitle] = useState("");
+  const [announcementMessage, setAnnouncementMessage] = useState("");
+  const [adminLogs, setAdminLogs] = useState([]);
+
 
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
