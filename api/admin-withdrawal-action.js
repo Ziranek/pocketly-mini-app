@@ -70,8 +70,30 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid request ID" });
     }
 
-    if (!["approve", "reject"].includes(action)) {
+    if (!["approve", "reject", "mark-paid"].includes(action)) {
       return res.status(400).json({ error: "Invalid action" });
+    }
+
+    if (action === "mark-paid") {
+      // Conditional update makes this transition one-way and prevents duplicate processing.
+      // The points were already deducted when the withdrawal was requested; marking paid
+      // must never deduct them again or create another ledger entry.
+      const { data, error } = await supabase
+        .from("withdrawal_requests")
+        .update({ status: "paid" })
+        .eq("id", id)
+        .eq("status", "approved")
+        .select("id,status")
+        .maybeSingle();
+
+      if (error) {
+        console.error("Withdrawal paid transition failed:", error.message);
+        return res.status(500).json({ error: "Unable to mark this withdrawal as paid." });
+      }
+      if (!data) {
+        return res.status(409).json({ error: "Only approved withdrawals can be marked as paid. Refresh the list and check its current status." });
+      }
+      return res.status(200).json({ success: true, message: "Withdrawal marked as paid." });
     }
 
     const { error } = await supabase.rpc("process_withdrawal", {
@@ -86,10 +108,9 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       success: true,
-      message:
-        action === "approve"
-          ? "Withdrawal approved."
-          : "Withdrawal rejected and points refunded.",
+      message: action === "approve"
+        ? "Withdrawal approved. Mark it as paid only after the transfer is complete."
+        : "Withdrawal rejected and points refunded.",
     });
   } catch (error) {
     console.error("Admin action error:", error.message);
