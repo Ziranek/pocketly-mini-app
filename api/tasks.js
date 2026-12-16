@@ -90,7 +90,7 @@ export default async function handler(req,res) {
       if(!admin)return res.status(403).json({error:"Admin access required"});
       const id=Number(req.body?.taskId),{title,platform,description,taskUrl,rewardPoints,taskLimit,isActive}=req.body||{},pts=Number(rewardPoints),limit=Number(taskLimit||0);
       if(!Number.isSafeInteger(id)||id<1||typeof title!=="string"||title.trim().length<3||title.length>120||typeof platform!=="string"||platform.length>40||typeof description!=="string"||description.trim().length<5||description.length>2000||!Number.isSafeInteger(pts)||pts<1||pts>100000||!Number.isSafeInteger(limit)||limit<0||(taskUrl&&(!/^https:\/\//i.test(taskUrl))))return res.status(400).json({error:"Check the task details."});
-      const {data,error}=await db.from("tasks").update({title:title.trim(),platform:platform.trim(),description:description.trim(),task_url:taskUrl||null,reward_points:pts,task_limit:limit,is_active:isActive!==false}).eq("id",id).select().single();if(error)throw error;
+      const nextIsActive=isActive!==false;const {data,error}=await db.from("tasks").update({title:title.trim(),platform:platform.trim(),description:description.trim(),task_url:taskUrl||null,reward_points:pts,task_limit:limit,is_active:nextIsActive,is_archived:nextIsActive?false:undefined}).eq("id",id).select().single();if(error)throw error;
       return res.status(200).json({success:true,task:data});
     }
     if(action==="delete"){
