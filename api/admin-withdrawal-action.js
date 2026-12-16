@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
 function verifyTelegram(initData) {
+  if (typeof initData !== "string" || !initData || !process.env.TELEGRAM_BOT_TOKEN) return null;
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
 
@@ -24,18 +25,16 @@ function verifyTelegram(initData) {
     .update(dataCheckString)
     .digest("hex");
 
-  if (
-    !crypto.timingSafeEqual(
-      Buffer.from(hash, "hex"),
-      Buffer.from(calculatedHash, "hex")
-    )
-  ) {
+  const received = Buffer.from(hash, "hex");
+  const calculated = Buffer.from(calculatedHash, "hex");
+  if (received.length !== calculated.length || !crypto.timingSafeEqual(received, calculated)) {
     return null;
   }
 
   const authDate = Number(params.get("auth_date"));
 
-  if (!authDate || Math.abs(Date.now() / 1000 - authDate) > 3600) {
+  const now = Math.floor(Date.now() / 1000);
+  if (!authDate || authDate > now + 60 || now - authDate > 3600) {
     return null;
   }
 
