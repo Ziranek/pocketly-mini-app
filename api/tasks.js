@@ -34,6 +34,12 @@ export default async function handler(req,res) {
       const taskId=Number(req.body?.taskId),proof=typeof req.body?.proof==="string"?req.body.proof.trim():"",imageData=req.body?.imageData;
       const hasImage=typeof imageData==="string" && imageData.length>0;
       if(!Number.isSafeInteger(taskId)||taskId<1||(!proof && !hasImage)||(proof.length>0 && proof.length<3 && !hasImage)||proof.length>2000) return res.status(400).json({error:"Add at least 3 characters of written proof or upload a screenshot."});
+      const {data:t,error:te}=await db.from("tasks").select("id,is_active,task_limit").eq("id",taskId).maybeSingle();
+      if(te) throw te; if(!t?.is_active) return res.status(404).json({error:"Task unavailable."});
+      if(t.task_limit>0){const {count,error}=await db.from("task_submissions").select("id",{count:"exact",head:true}).eq("task_id",taskId).in("status",["pending","approved"]);if(error)throw error;if(count>=t.task_limit)return res.status(409).json({error:"Task limit reached."});}
+      const {data:existing,error:existingError}=await db.from("task_submissions").select("id").eq("task_id",taskId).eq("telegram_id",user.id).maybeSingle();
+      if(existingError) throw existingError;
+      if(existing) return res.status(409).json({error:"You already submitted this task."});
       let proofImagePath=null;
       if(imageData){
         const match=String(imageData).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
@@ -45,14 +51,18 @@ export default async function handler(req,res) {
         if(uploadError) throw uploadError;
         proofImagePath=path;
       }
-      const {data:t,error:te}=await db.from("tasks").select("id,is_active,task_limit").eq("id",taskId).maybeSingle();
-      if(te) throw te; if(!t?.is_active) return res.status(404).json({error:"Task unavailable."});
-      if(t.task_limit>0){const {count,error}=await db.from("task_submissions").select("id",{count:"exact",head:true}).eq("task_id",taskId).in("status",["pending","approved"]);if(error)throw error;if(count>=t.task_limit)return res.status(409).json({error:"Task limit reached."});}
       // The database requires proof text of at least 3 characters, so image-only
       // submissions receive a descriptive placeholder while retaining the image path.
       const storedProof=proof.length>=3?proof:"Image proof attached."; 
       const {data,error}=await db.from("task_submissions").insert({task_id:taskId,telegram_id:user.id,proof:storedProof,proof_image_path:proofImagePath}).select("id,status").single();
-      if(error?.code==="23505") return res.status(409).json({error:"You already submitted this task."}); if(error)throw error;
+      if(error) {
+        if(proofImagePath) {
+          const {error:cleanupError}=await db.storage.from("task-proofs").remove([proofImagePath]);
+          if(cleanupError) console.error("Task proof cleanup failed:",cleanupError.message);
+        }
+        if(error.code==="23505") return res.status(409).json({error:"You already submitted this task."});
+        throw error;
+      }
       return res.status(200).json({success:true,submission:data});
     }
     if(action==="create"){
