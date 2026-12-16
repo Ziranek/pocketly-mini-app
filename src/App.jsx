@@ -134,7 +134,7 @@ function App() {
   const superAdminRequest = async (action, extra = {}) => {
     const tg = window.Telegram?.WebApp;
     if (!isAdmin || !tg?.initData) throw new Error("Admin verification is required.");
-    const response = await fetch("/api/admin-control", {
+    const response = await fetch("/api/admin-wallet", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ initData: tg.initData, action, ...extra })
     });
