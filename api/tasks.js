@@ -117,12 +117,38 @@ export default async function handler(req,res) {
       if(taskError)throw taskError;
       if(!task)return res.status(404).json({error:"Task not found."});
       if(task.is_active)return res.status(409).json({error:"Deactivate this task before permanently deleting it."});
-      const {count,error:countError}=await db.from("task_submissions").select("id",{count:"exact",head:true}).eq("task_id",id);
-      if(countError)throw countError;
-      if(count>0)return res.status(409).json({error:"This inactive task has submission history. It cannot be permanently deleted so user reward and approval records remain safe."});
+      const {data:rows,error:rowsError}=await db.from("task_submissions").select("id,status,proof_image_path").eq("task_id",id);
+      if(rowsError)throw rowsError;
+      if((rows||[]).some(row=>row.status==="pending"))return res.status(409).json({error:"This task still has pending submissions. Approve or reject them before permanently deleting the task."});
+      const reviewed=(rows||[]).filter(row=>["approved","rejected"].includes(row.status));
+      if(reviewed.length){
+        const {error:deleteSubmissionsError}=await db.from("task_submissions").delete().eq("task_id",id).in("status",["approved","rejected"]);
+        if(deleteSubmissionsError)throw deleteSubmissionsError;
+        const proofPaths=reviewed.map(row=>row.proof_image_path).filter(Boolean);
+        if(proofPaths.length){
+          const {error:storageError}=await db.storage.from("task-proofs").remove(proofPaths);
+          if(storageError)console.error("Reviewed task proof cleanup failed:",storageError.message);
+        }
+      }
       const {data,error}=await db.from("tasks").delete().eq("id",id).select("id").single();
       if(error)throw error;
-      return res.status(200).json({success:true,task:data});
+      return res.status(200).json({success:true,task:data,removedSubmissions:reviewed.length});
+    }
+    if(action==="clear-reviewed"){
+      if(!admin)return res.status(403).json({error:"Admin access required"});
+      const status=req.body?.status;
+      if(!["approved","rejected"].includes(status))return res.status(400).json({error:"Choose approved or rejected submissions."});
+      const {data:rows,error:rowsError}=await db.from("task_submissions").select("id,proof_image_path").eq("status",status);
+      if(rowsError)throw rowsError;
+      if(!rows?.length)return res.status(200).json({success:true,deletedCount:0});
+      const {data:deleted,error:deleteError}=await db.from("task_submissions").delete().eq("status",status).select("id");
+      if(deleteError)throw deleteError;
+      const proofPaths=rows.map(row=>row.proof_image_path).filter(Boolean);
+      if(proofPaths.length){
+        const {error:storageError}=await db.storage.from("task-proofs").remove(proofPaths);
+        if(storageError)console.error("Reviewed task proof cleanup failed:",storageError.message);
+      }
+      return res.status(200).json({success:true,deletedCount:deleted?.length||0});
     }
     if(action==="review"){
       if(!admin)return res.status(403).json({error:"Admin access required"});
