@@ -986,7 +986,7 @@ function App() {
     return (
     <section className="section admin-dashboard">
       <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
-      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet audit"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
+      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet"],["earning","Earning controls"],["withdrawals","Withdrawals"],["platform","Platform"],["audit","Audit log"],["tasks","Tasks"],["submissions","Submissions"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>{setAdminSection(key);if(["overview","platform","earning","withdrawals"].includes(key))loadSuperAdminOverview();if(key==="audit")superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message));}}>{label}</button>)}</div>
       {adminSection === "overview" && <div style={{marginTop:18}}>
         <div className="admin-grid">
           <div><small>Total members</small><strong>{walletOverview?.metrics?.users ?? "—"}</strong></div>
