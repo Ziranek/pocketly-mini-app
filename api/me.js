@@ -377,9 +377,19 @@ export default async function handler(req, res) {
       };
     });
 
+    const { data: activeAnnouncements, error: announcementsError } = await supabase
+      .from("platform_announcements")
+      .select("id,title,message,created_at,expires_at")
+      .eq("is_active", true)
+      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (announcementsError) console.error("Pocketly member announcements:", announcementsError.message);
+
     return res.status(200).json({
       success: true,
       profile,
+      announcements: activeAnnouncements || [],
       adsUsedToday: adsUsedToday || 0,
       referralLink: `https://t.me/Pocketlyearnbot?start=ref_${user.id}`,
       referrals: referralList,
