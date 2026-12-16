@@ -117,29 +117,7 @@ function App() {
 
   useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); if (tab === "Admin" && isAdmin) { loadSuperAdminOverview(); loadAdminRequests(); loadAdminTasks(); loadTaskSubmissions(); } }, [tab, isAdmin]);
 
-  const loadAnnouncements = async () => {
-    const tg = window.Telegram?.WebApp;
-    if (!tg?.initData) return;
-    setAnnouncementsLoading(true);
-    try {
-      const response = await fetch("/api/me", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData, action: "announcements" })
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load announcements");
-      setAnnouncements(result.announcements || []);
-    } catch (error) {
-      console.error("Announcements loading error:", error);
-    } finally {
-      setAnnouncementsLoading(false);
-    }
-  };
 
-  useEffect(() => {
-    if (telegramUser?.id) loadAnnouncements();
-  }, [telegramUser?.id, isAdmin]);
 
 
   useEffect(() => {
@@ -719,7 +697,8 @@ function App() {
         }
 
         if (active) {
-          setAnnouncements(result.announcements || []);
+          setAnnouncements(Array.isArray(result.announcements) ? result.announcements : []);
+          setAnnouncementsLoading(false);
           setPoints(Number(result.profile.points) || 0);
           setAdsUsedToday(Number(result.adsUsedToday) || 0);
           updateReferralData(result);
