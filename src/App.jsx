@@ -149,10 +149,10 @@ function App() {
           body: JSON.stringify({ initData, action: "load" })
         });
         const result = await response.json();
-        if (!response.ok || !result.success || !active || !result.bankDetails) return;
-        setBankName(result.bankDetails.bank_name || "");
-        setAccountName(result.bankDetails.account_name || "");
-        setAccountNumber(result.bankDetails.account_number || "");
+        if (!response.ok || !result.success || !active || !result.details) return;
+        setBankName(result.details.bank_name || "");
+        setAccountName(result.details.account_name || "");
+        setAccountNumber(result.details.account_number || "");
         setSavedBankDetailsLoaded(true);
       } catch (error) {
         console.warn("Saved bank details could not be loaded.", error);
@@ -1713,7 +1713,7 @@ function App() {
                 placeholder="10-digit account number" maxLength="10" autoComplete="off" required />
               <label className="saved-bank-toggle" style={{display:"flex",alignItems:"center",gap:10,marginTop:12}}>
                 <input type="checkbox" checked={saveBankDetails} onChange={(e)=>setSaveBankDetails(e.target.checked)} />
-                <span>Save my bank details securely for future withdrawals</span>
+                <span>Save my bank details for future withdrawals</span>
               </label>
               {savedBankDetailsLoaded && <small className="withdraw-secure-note">Your saved bank details have been loaded. You can edit them before submitting.</small>}
             </>}
