@@ -66,9 +66,12 @@ export default async function handler(req, res) {
       if (req.body.operation === "save") {
         const bankName=String(req.body.bankName||"").trim(), accountName=String(req.body.accountName||"").trim(), accountNumber=String(req.body.accountNumber||"").trim();
         if(!bankName||bankName.length>100||!accountName||accountName.length>150||!/^[0-9]{10}$/.test(accountNumber)) return res.status(400).json({success:false,error:"Enter a valid bank, account name and 10-digit account number."});
-        const {error}=await db.from("saved_bank_accounts").upsert({telegram_id:user.id,bank_name:bankName,account_name:accountName,account_number:accountNumber,updated_at:new Date().toISOString()},{onConflict:"telegram_id"});
-        if(error) throw error;
-        return res.status(200).json({success:true});
+        const {data:existing,error:lookupError}=await db.from("saved_bank_accounts").select("telegram_id").eq("telegram_id",user.id).maybeSingle();
+        if(lookupError) throw lookupError;
+        if(existing) return res.status(200).json({success:true,locked:true});
+        const {error}=await db.from("saved_bank_accounts").insert({telegram_id:user.id,bank_name:bankName,account_name:accountName,account_number:accountNumber});
+        if(error && error.code !== "23505") throw error;
+        return res.status(200).json({success:true,locked:true});
       }
       return res.status(400).json({success:false,error:"Invalid bank details action"});
     }
