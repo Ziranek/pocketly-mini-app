@@ -122,10 +122,10 @@ function App() {
     if (!tg?.initData) return;
     setAnnouncementsLoading(true);
     try {
-      const response = await fetch("/api/announcements", {
+      const response = await fetch("/api/me", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
+        body: JSON.stringify({ initData: tg.initData, action: "announcements" })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.error || "Unable to load announcements");
