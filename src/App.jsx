@@ -1727,9 +1727,16 @@ function App() {
         {renderContent()}
 
         {message && (
-          <div className="notice">
+          <div className="notice app-message-notice" role="status" aria-live="polite">
             <p>{message}</p>
-            <button onClick={() => setMessage("")}>Dismiss</button>
+            <button
+              className="notice-dismiss-button"
+              type="button"
+              aria-label="Dismiss notification"
+              onClick={() => setMessage("")}
+            >
+              Dismiss <span aria-hidden="true">×</span>
+            </button>
           </div>
         )}
       </main>
