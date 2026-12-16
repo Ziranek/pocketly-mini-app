@@ -2848,3 +2848,141 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
 @media(prefers-reduced-motion:reduce){
   .app main .section *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+ 
+/* Admin Control Centre — dedicated high-contrast light workspace */
+.app main .admin-dashboard{
+  --admin-ink:#172033;--admin-muted:#53627A;--admin-line:#DCE3EF;
+  --admin-paper:#F5F7FC;--admin-card:#FFFFFF;--admin-accent:#5146E5;
+  color:var(--admin-ink)!important;
+}
+.app main .admin-dashboard .admin-hero{
+  padding:22px!important;border:1px solid #D9DDFB!important;border-radius:22px!important;
+  background:radial-gradient(circle at 95% 0%,rgba(139,114,255,.15),transparent 38%),linear-gradient(135deg,#FFFFFF,#F0F2FF)!important;
+  box-shadow:0 10px 26px rgba(34,43,90,.06)!important;
+}
+.app main .admin-dashboard .admin-hero>span{
+  color:#5146E5!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.6px!important;
+}
+.app main .admin-dashboard .admin-hero h2{
+  margin:9px 0 7px!important;color:#172033!important;font-size:25px!important;font-weight:900!important;
+}
+.app main .admin-dashboard .admin-hero p{
+  color:#53627A!important;font-size:12px!important;line-height:1.6!important;
+}
+.app main .admin-dashboard .admin-tabs{
+  display:flex!important;gap:7px!important;overflow-x:auto!important;padding:5px 1px 10px!important;
+  scrollbar-width:thin;
+}
+.app main .admin-dashboard .admin-tabs button{
+  flex:0 0 auto!important;min-height:40px!important;padding:9px 13px!important;
+  border:1px solid #DCE3EF!important;border-radius:12px!important;
+  background:#FFFFFF!important;color:#34415A!important;
+  font-size:11px!important;font-weight:850!important;white-space:nowrap!important;
+}
+.app main .admin-dashboard .admin-tabs button.active{
+  border-color:#5146E5!important;background:#5146E5!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  box-shadow:0 5px 13px rgba(81,70,229,.2)!important;
+}
+.app main .admin-dashboard .admin-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+}
+.app main .admin-dashboard .admin-grid>div{
+  min-width:0!important;padding:15px!important;border:1px solid #DCE3EF!important;
+  border-radius:16px!important;background:#FFFFFF!important;
+  box-shadow:0 6px 18px rgba(28,42,78,.045)!important;
+}
+.app main .admin-dashboard .admin-grid>div small{
+  display:block!important;color:#53627A!important;font-size:10px!important;font-weight:750!important;line-height:1.45!important;
+}
+.app main .admin-dashboard .admin-grid>div strong{
+  display:block!important;margin-top:7px!important;color:#172033!important;
+  font-size:21px!important;font-weight:900!important;line-height:1.2!important;overflow-wrap:anywhere!important;
+}
+.app main .admin-dashboard h3,.app main .admin-dashboard h4{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+}
+.app main .admin-dashboard p,.app main .admin-dashboard label{
+  color:#53627A!important;-webkit-text-fill-color:#53627A!important;
+}
+.app main .admin-dashboard .balance{
+  padding:17px!important;border:1px solid #DCE3EF!important;border-radius:18px!important;
+  background:#FFFFFF!important;color:#172033!important;
+  box-shadow:0 7px 20px rgba(28,42,78,.045)!important;
+}
+.app main .admin-dashboard .balance:before,.app main .admin-dashboard .balance:after{
+  display:none!important;
+}
+.app main .admin-dashboard .balance p,.app main .admin-dashboard .balance small{
+  color:#53627A!important;-webkit-text-fill-color:#53627A!important;
+}
+.app main .admin-dashboard .balance strong,
+.app main .admin-dashboard .balance h3,
+.app main .admin-dashboard .balance h4{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+}
+.app main .admin-dashboard input,
+.app main .admin-dashboard textarea,
+.app main .admin-dashboard select{
+  min-height:46px!important;padding:12px 13px!important;
+  border:1px solid #CBD5E5!important;border-radius:12px!important;
+  background:#F8FAFF!important;color:#172033!important;
+  -webkit-text-fill-color:#172033!important;box-shadow:none!important;
+}
+.app main .admin-dashboard input::placeholder,
+.app main .admin-dashboard textarea::placeholder{
+  color:#718096!important;-webkit-text-fill-color:#718096!important;opacity:1!important;
+}
+.app main .admin-dashboard .action-button{
+  border:1px solid #4338CA!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#6257EE,#4338CA)!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  box-shadow:0 6px 15px rgba(81,70,229,.17)!important;
+}
+.app main .admin-dashboard .action-button:disabled{
+  opacity:.55!important;filter:saturate(.5)!important;
+}
+.app main .admin-dashboard .activity{
+  border:1px solid #DCE3EF!important;background:#FFFFFF!important;color:#172033!important;
+  box-shadow:0 5px 14px rgba(28,42,78,.04)!important;
+}
+.app main .admin-dashboard .activity-info strong,
+.app main .admin-dashboard .activity b{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;
+}
+.app main .admin-dashboard .activity-info small{
+  color:#53627A!important;-webkit-text-fill-color:#53627A!important;
+}
+.app main .admin-dashboard pre{
+  border:1px solid #DCE3EF!important;border-radius:12px!important;
+  background:#F3F6FC!important;color:#172033!important;
+}
+.app main .admin-dashboard .notice{
+  border:1px solid #DCE3EF!important;border-radius:15px!important;background:#F2F5FC!important;
+}
+.app main .admin-dashboard .notice p{
+  color:#34415A!important;-webkit-text-fill-color:#34415A!important;
+}
+.app main .admin-dashboard button:focus-visible,
+.app main .admin-dashboard input:focus-visible,
+.app main .admin-dashboard textarea:focus-visible,
+.app main .admin-dashboard select:focus-visible{
+  outline:3px solid rgba(81,70,229,.35)!important;outline-offset:2px!important;
+}
+.app main .admin-dashboard button[style*="b42318"],
+.app main .admin-dashboard button[style*="a52a22"]{
+  background:#B42318!important;border-color:#912018!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+.app main .admin-dashboard button[style*="667085"]{
+  background:#53627A!important;border-color:#53627A!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+@media(max-width:360px){
+  .app main .admin-dashboard .admin-hero{padding:17px!important}
+  .app main .admin-dashboard .admin-hero h2{font-size:22px!important}
+  .app main .admin-dashboard .admin-grid{gap:8px!important}
+  .app main .admin-dashboard .admin-grid>div{padding:12px!important}
+  .app main .admin-dashboard .admin-grid>div strong{font-size:18px!important}
+}
