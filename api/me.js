@@ -107,14 +107,15 @@ export default async function handler(req, res) {
       const { data, error } = await supabase.from("platform_announcements")
         .select("id,title,message,created_at,expires_at")
         .eq("is_active", true)
-        .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
         .order("created_at", { ascending: false })
         .limit(20);
       if (error) {
         console.error("Pocketly announcements:", error.message);
         return res.status(500).json({ success: false, error: "Could not load announcements" });
       }
-      return res.status(200).json({ success: true, announcements: data || [] });
+      const now = Date.now();
+      const active = (data || []).filter(item => !item.expires_at || new Date(item.expires_at).getTime() > now);
+      return res.status(200).json({ success: true, announcements: active });
     }
 
     if (req.body?.action === "achievements") {
@@ -377,14 +378,14 @@ export default async function handler(req, res) {
       };
     });
 
-    const { data: activeAnnouncements, error: announcementsError } = await supabase
+    const { data: announcementRows, error: announcementsError } = await supabase
       .from("platform_announcements")
       .select("id,title,message,created_at,expires_at")
       .eq("is_active", true)
-      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
       .order("created_at", { ascending: false })
       .limit(20);
     if (announcementsError) console.error("Pocketly member announcements:", announcementsError.message);
+    const activeAnnouncements = (announcementRows || []).filter(item => !item.expires_at || new Date(item.expires_at).getTime() > Date.now());
 
     return res.status(200).json({
       success: true,
