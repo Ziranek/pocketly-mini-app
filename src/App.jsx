@@ -558,8 +558,10 @@ function App() {
 
     const confirmation =
       action === "approve"
-        ? "Confirm that you have already sent the bank transfer. Mark this request as approved?"
-        : "Reject this withdrawal? The user's points will be refunded automatically.";
+        ? "Approve this withdrawal request? This does not confirm that the transfer has been sent."
+        : action === "mark-paid"
+          ? "Confirm that the transfer has been completed successfully. Mark this withdrawal as paid?"
+          : "Reject this withdrawal? The user's points will be refunded automatically.";
 
     if (!window.confirm(confirmation)) return;
 
@@ -932,10 +934,20 @@ function App() {
     return (
     <section className="section admin-dashboard">
       <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
-      <div className="admin-tabs">{[["overview","Overview"],["wallet","Wallet"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
-      {adminSection === "overview" && <div className="admin-grid"><div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div><div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div><div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div></div>}
-      {adminSection === "wallet" && <div style={{marginTop:18}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>Wallet overview</h3><p style={{color:"#66748C",fontSize:13}}>Read-only financial monitoring across Pocketly.</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
+      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet audit"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
+      {adminSection === "overview" && <div style={{marginTop:18}}>
+        <div className="admin-grid">
+          <div><small>Total members</small><strong>{walletOverview?.metrics?.users ?? "—"}</strong></div>
+          <div><small>Points in circulation</small><strong>{walletOverview?.metrics ? Number(walletOverview.metrics.pointsInCirculation).toLocaleString() : "—"}</strong></div>
+          <div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div>
+          <div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div>
+          <div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div>
+          <div><small>Approved awaiting payment</small><strong>{walletOverview?.metrics?.approvedWithdrawals ?? "—"}</strong></div>
+        </div>
+        <button className="action-button" style={{marginTop:14}} onClick={()=>{loadAdminRequests();loadWalletOverview("");loadAdminTasks();loadTaskSubmissions();}} disabled={adminLoading||walletLoading||taskLoading}>Refresh dashboard</button>
+      </div>}
+      {(adminSection === "wallet" || adminSection === "members") && <div style={{marginTop:18}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>{adminSection === "members" ? "Member directory" : "Wallet audit"}</h3><p style={{color:"#66748C",fontSize:13}}>{adminSection === "members" ? "Search members and inspect their account and wallet history. Read-only access." : "Read-only financial monitoring and balance reconciliation."}</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
         {walletOverview?.metrics && <div className="admin-grid" style={{marginTop:14}}>
           <div><small>Points in circulation</small><strong>{Number(walletOverview.metrics.pointsInCirculation).toLocaleString()} PTS</strong></div>
           <div><small>Total rewards credited</small><strong>{Number(walletOverview.metrics.rewardsCredited).toLocaleString()} PTS</strong></div>
@@ -945,7 +957,7 @@ function App() {
           <div style={{border:walletOverview.metrics.discrepancies?"1px solid #54D9E8":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
         </div>}
         <div className="balance" style={{marginTop:16}}>
-          <h3>Find a member wallet</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
+          <h3>{adminSection === "members" ? "Find a member" : "Find a member wallet"}</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
           <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search members</button>
         </div>
         {walletLoading && <p>Loading wallet records…</p>}
@@ -953,7 +965,7 @@ function App() {
           <div className="activity-info"><strong>{user.name} {user.username?("@"+user.username):""}</strong><small>ID: {user.telegram_id} · Balance: {user.points.toLocaleString()} PTS</small></div><b>{user.difference===0?"Balanced":(user.difference>0?"+":"")+user.difference.toLocaleString()+" PTS"}</b>
         </button>)}
         {selectedWalletUser && <div className="balance" style={{marginTop:14}}>
-          <h3>Wallet details</h3><p>{selectedWalletUser.name} · {selectedWalletUser.telegram_id}</p><p>Profile balance: <strong>{selectedWalletUser.points.toLocaleString()} PTS</strong></p><p>Ledger balance: <strong>{selectedWalletUser.ledger_balance.toLocaleString()} PTS</strong></p><p>Difference: <strong>{selectedWalletUser.difference.toLocaleString()} PTS</strong></p>
+          <h3>Member account</h3><p><strong>{selectedWalletUser.name}</strong> {selectedWalletUser.username ? "@"+selectedWalletUser.username : ""}</p><p>Telegram ID: <strong>{selectedWalletUser.telegram_id}</strong></p><p>Joined: <strong>{selectedWalletUser.created_at ? new Date(selectedWalletUser.created_at).toLocaleDateString() : "Not available"}</strong></p><p>Profile balance: <strong>{selectedWalletUser.points.toLocaleString()} PTS</strong></p><p>Ledger balance: <strong>{selectedWalletUser.ledger_balance.toLocaleString()} PTS</strong></p><p>Difference: <strong>{selectedWalletUser.difference.toLocaleString()} PTS</strong></p>
           <h4 style={{marginTop:14}}>Recent transactions</h4>
           {(walletOverview?.transactions||[]).length===0?<small>No ledger transactions found.</small>:(walletOverview.transactions||[]).map((tx,i)=><div key={tx.id||i} className="activity"><div className="activity-info"><strong>{tx.transaction_type.replace(/_/g," ")}</strong><small>{new Date(tx.created_at).toLocaleString()}</small></div><b>{Number(tx.points)>0?"+":""}{Number(tx.points).toLocaleString()} PTS</b></div>)}
         </div>}
@@ -1007,7 +1019,7 @@ function App() {
       </div>
 
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "15px" }}>
-        {["all", "pending", "approved", "rejected"].map((status) => (
+        {["all", "pending", "approved", "paid", "rejected"].map((status) => (
           <button
             key={status}
             onClick={() => setAdminFilter(status)}
@@ -1086,7 +1098,7 @@ function App() {
             onClick={() => processAdminRequest(request.id, "approve")}
             style={{ marginTop: "15px" }}
           >
-            Confirm payment sent
+            Approve withdrawal
           </button>
 
           <button
@@ -1101,6 +1113,8 @@ function App() {
             Reject and refund points
           </button>
           </>}
+        {request.status === "approved" && <button className="action-button" disabled={adminActionLoading} onClick={() => processAdminRequest(request.id, "mark-paid")} style={{marginTop:15}}>Mark as paid</button>}
+        {request.status === "paid" && <p style={{color:"#16803c",fontWeight:700,marginTop:12}}>Payment completed</p>}
         </div>
       ))}
       </>}
