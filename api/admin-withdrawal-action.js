@@ -1,11 +1,6 @@
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
 function verifyTelegram(initData) {
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
@@ -57,6 +52,8 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.TELEGRAM_BOT_TOKEN) return res.status(503).json({ error: "Withdrawal service is temporarily unavailable" });
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
     const { initData, requestId, action } = req.body || {};
     const admin = verifyTelegram(initData || "");
 
