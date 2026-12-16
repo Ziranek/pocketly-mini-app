@@ -103,6 +103,20 @@ export default async function handler(req, res) {
       }
     );
 
+    if (req.body?.action === "announcements") {
+      const { data, error } = await supabase.from("platform_announcements")
+        .select("id,title,message,created_at,expires_at")
+        .eq("is_active", true)
+        .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+        .order("created_at", { ascending: false })
+        .limit(20);
+      if (error) {
+        console.error("Pocketly announcements:", error.message);
+        return res.status(500).json({ success: false, error: "Could not load announcements" });
+      }
+      return res.status(200).json({ success: true, announcements: data || [] });
+    }
+
     if (req.body?.action === "achievements") {
       const [ads, tasks, checkins, referrals, withdrawals] = await Promise.all([
         supabase.from("reward_events").select("id", { count: "exact", head: true }).eq("telegram_id", user.id).eq("status", "credited"),
