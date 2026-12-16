@@ -719,6 +719,7 @@ function App() {
         }
 
         if (active) {
+          setAnnouncements(result.announcements || []);
           setPoints(Number(result.profile.points) || 0);
           setAdsUsedToday(Number(result.adsUsedToday) || 0);
           updateReferralData(result);
