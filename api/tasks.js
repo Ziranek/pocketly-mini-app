@@ -22,7 +22,17 @@ export default async function handler(req,res) {
     const admin=Boolean(process.env.ADMIN_TELEGRAM_ID) && String(user.id)===String(process.env.ADMIN_TELEGRAM_ID);
     const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
     const {action}=req.body||{};
+    const [profileResult, settingsResult] = await Promise.all([
+      db.from("profiles").select("is_suspended").eq("telegram_id",user.id).maybeSingle(),
+      db.from("platform_settings").select("key,value")
+    ]);
+    if(profileResult.error) throw profileResult.error;
+    if(profileResult.data?.is_suspended && !admin) return res.status(403).json({success:false,error:"Your Pocketly account is suspended. Contact customer care for assistance."});
+    if(settingsResult.error) throw settingsResult.error;
+    const settings=Object.fromEntries((settingsResult.data||[]).map(x=>[x.key,x.value]));
+    const setting=(key,fallback)=>settings[key]===undefined?fallback:settings[key];
     if(action==="list"){
+      if(setting("community_tasks_enabled",true)===false || setting("maintenance_mode",false)===true) return res.status(200).json({success:true,tasks:[]});
       const {data,error}=await db.from("tasks").select("id,title,platform,description,task_url,reward_points,task_limit,created_at").eq("is_active",true).eq("is_archived",false).order("created_at",{ascending:false});
       if(error) throw error;
       const {data:mine,error:e}=await db.from("task_submissions").select("task_id,status,created_at").eq("telegram_id",user.id).order("created_at",{ascending:false});
@@ -45,6 +55,7 @@ export default async function handler(req,res) {
       return res.status(200).json({success:true,tasks:available});
     }
     if(action==="submit"){
+      if(setting("community_tasks_enabled",true)===false || setting("maintenance_mode",false)===true) return res.status(403).json({success:false,error:"Community tasks are temporarily unavailable."});
       const taskId=Number(req.body?.taskId),proof=typeof req.body?.proof==="string"?req.body.proof.trim():"",imageData=req.body?.imageData;
       const hasImage=typeof imageData==="string" && imageData.length>0;
       if(!Number.isSafeInteger(taskId)||taskId<1||(!proof && !hasImage)||(proof.length>0 && proof.length<3 && !hasImage)||proof.length>2000) return res.status(400).json({error:"Add at least 3 characters of written proof or upload a screenshot."});
