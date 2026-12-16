@@ -1918,7 +1918,7 @@ function App() {
         <div className="editorial-routine-list">
           <button onClick={() => setTab("Watch")} disabled={adLoading}>
             <span className="editorial-routine-icon"><PocketIcon name="play" size={19}/></span>
-            <span><strong>Watch & earn</strong><small>Verified ads · 10 PTS each</small></span>
+            <span><strong>Watch & earn</strong><small>Verified ads</small></span>
             <span className="editorial-routine-arrow">↗</span>
           </button>
           <button onClick={() => { loadCheckin(); setTab("Check-in"); }}>
