@@ -144,9 +144,9 @@ function App() {
     let active = true;
     (async () => {
       try {
-        const response = await fetch("/api/bank-details", {
+        const response = await fetch("/api/withdraw", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ initData, action: "load" })
+          body: JSON.stringify({ initData, action: "bank-details", operation: "load" })
         });
         const result = await response.json();
         if (!response.ok || !result.success || !active || !result.details) return;
@@ -871,7 +871,8 @@ function App() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               initData: tg.initData,
-              action: "save",
+              action: "bank-details",
+              operation: "save",
               bankName: bankName.trim(),
               accountName: accountName.trim(),
               accountNumber: accountNumber.trim()
