@@ -1,0 +1,77 @@
+
+/* Pocketly premium refresh — consistent member and admin experience */
+:root{
+ --pk-brand:#5146e5;--pk-brand-deep:#3930a8;--pk-brand-soft:#f0efff;
+ --pk-ink:#20243a;--pk-muted:#737b91;--pk-line:#e6e8f1;
+ --pk-surface:#fff;--pk-canvas:#f7f7fc;--pk-radius:20px;
+}
+.app{background:var(--pk-canvas)!important;color:var(--pk-ink)!important}
+.app main{max-width:760px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+.app .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(255,255,255,.94)!important;border-bottom:1px solid rgba(230,232,241,.9)!important;box-shadow:0 4px 18px rgba(30,35,75,.035)!important}
+.app .topbar h2{color:var(--pk-ink)!important;font-weight:900!important;letter-spacing:-.4px}
+.app .topbar small{color:var(--pk-muted)!important}
+.app .section{width:100%;box-sizing:border-box}
+.app .editorial-home{padding-top:18px!important}
+.app .editorial-greeting h1{color:var(--pk-ink)!important;letter-spacing:-1.1px!important;font-weight:900!important}
+.app .editorial-greeting p{color:var(--pk-muted)!important}
+.app .editorial-profile-button{border:1px solid #dedcff!important;background:var(--pk-brand-soft)!important;color:var(--pk-brand)!important;box-shadow:0 5px 14px rgba(81,70,229,.08)!important}
+.app .editorial-balance-card{border:1px solid rgba(255,255,255,.18)!important;border-radius:26px!important;background:radial-gradient(circle at 92% 8%,rgba(255,255,255,.2),transparent 30%),linear-gradient(135deg,#6258ef 0%,#5146e5 55%,#3930a8 100%)!important;box-shadow:0 16px 32px rgba(72,61,198,.2)!important}
+.app .editorial-balance-card :is(span,small){color:rgba(255,255,255,.82)!important}
+.app .editorial-balance-value{color:#fff!important;letter-spacing:-1.5px!important}
+.app .editorial-balance-bottom button{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:12px!important;color:#fff!important;padding:9px 12px!important}
+.app .editorial-home-actions{gap:12px!important}
+.app .editorial-home-actions>button{border:1px solid var(--pk-line)!important;border-radius:19px!important;box-shadow:0 7px 20px rgba(31,39,84,.045)!important;transition:transform .18s ease,box-shadow .18s ease}
+.app .editorial-primary-action{background:#fff!important;color:var(--pk-ink)!important}
+.app .editorial-secondary-action{background:#fff!important;color:var(--pk-ink)!important}
+.app .editorial-home-actions button :is(strong,small){color:inherit!important}
+.app .editorial-home-actions button>span{background:var(--pk-brand-soft)!important;color:var(--pk-brand)!important;border:1px solid #e2e0ff!important}
+.app .editorial-section-heading h2{color:var(--pk-ink)!important;letter-spacing:-.5px!important}
+.app .editorial-section-heading button{color:var(--pk-brand)!important;font-weight:800!important}
+.app .editorial-routine-list{gap:9px!important}
+.app .editorial-routine-list>button{min-height:72px!important;padding:13px 14px!important;background:#fff!important;border:1px solid var(--pk-line)!important;border-radius:17px!important;box-shadow:0 5px 15px rgba(31,39,84,.035)!important;transition:transform .18s ease,border-color .18s ease}
+.app .editorial-routine-list>button:active{transform:scale(.99)}
+.app .editorial-routine-list>button :is(strong,small){color:var(--pk-ink)!important}
+.app .editorial-routine-list>button small{color:var(--pk-muted)!important}
+.app .editorial-routine-icon{background:var(--pk-brand-soft)!important;color:var(--pk-brand)!important;border:1px solid #e2e0ff!important}
+.app .editorial-routine-arrow{color:var(--pk-brand)!important}
+.app .editorial-daily-card{border:1px solid #dedcff!important;border-radius:21px!important;background:linear-gradient(135deg,#f4f3ff,#fff 72%)!important;box-shadow:0 8px 22px rgba(81,70,229,.06)!important}
+.app .editorial-daily-copy h3{color:var(--pk-ink)!important}
+.app .editorial-daily-copy p{color:var(--pk-muted)!important}
+.app .editorial-goal-ring{border-color:#dedcff!important;color:var(--pk-brand)!important}
+.app .editorial-daily-card>button{background:var(--pk-brand)!important;color:#fff!important;border-radius:12px!important;padding:11px 14px!important}
+.app .editorial-home-footer{border-top:1px solid var(--pk-line)!important;color:var(--pk-muted)!important}
+.app footer{background:rgba(255,255,255,.97)!important;backdrop-filter:blur(18px);border-top:1px solid var(--pk-line)!important;box-shadow:0 -6px 24px rgba(30,35,75,.045)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
+.app footer button{min-height:62px!important;gap:5px!important}
+.app footer button.active .nav-icon{background:var(--pk-brand-soft)!important;color:var(--pk-brand)!important;border:1px solid #e2e0ff!important}
+.app footer button.active small{color:var(--pk-brand)!important;font-weight:850!important}
+.app .admin-dashboard{max-width:920px!important;padding:18px 16px 36px!important}
+.app .admin-dashboard .admin-hero{border-radius:25px!important;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.19),transparent 28%),linear-gradient(135deg,#6258ef,#3930a8)!important;box-shadow:0 15px 34px rgba(72,61,198,.18)!important}
+.app .admin-dashboard .admin-hero h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.app .admin-dashboard .admin-hero p{color:#eeedff!important;-webkit-text-fill-color:#eeedff!important}
+.app .admin-dashboard .admin-tabs{position:sticky;top:68px;z-index:20;padding:8px!important;border:1px solid var(--pk-line)!important;border-radius:18px!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);box-shadow:0 7px 20px rgba(31,39,84,.06)!important}
+.app .admin-dashboard .admin-tabs button{border-radius:12px!important;min-height:44px!important;font-weight:800!important}
+.app .admin-dashboard .admin-tabs button.active{background:var(--pk-brand)!important;border-color:var(--pk-brand)!important}
+.app .admin-dashboard .admin-grid>div,.app .admin-dashboard .balance,.app .admin-dashboard .activity{border-radius:18px!important;border-color:var(--pk-line)!important;box-shadow:0 6px 18px rgba(31,39,84,.045)!important}
+.app .admin-dashboard .admin-grid strong{color:var(--pk-brand-deep)!important}
+.app .admin-dashboard .balance :is(input,select,textarea){border-radius:12px!important;min-height:46px!important}
+.app .admin-dashboard button.action-button,.app .admin-dashboard .balance button{border-radius:12px!important;min-height:44px!important}
+.app :is(.profile-hero-card,.profile-details-card,.profile-security-note,.achievement-section,.achievement-badge-card,.activity-history-list,.withdraw-form,.withdraw-history,.tasks-community-card,.tasks-provider-card,.watch-progress-card,.watch-how,.checkin-streak-card,.invite-link-panel,.invite-person-card){
+ border-radius:20px!important;
+}
+.app :is(.profile-details-card,.activity-history-list,.withdraw-form,.withdraw-history,.watch-progress-card,.watch-how,.invite-link-panel,.invite-person-card){
+ border-color:var(--pk-line)!important;box-shadow:0 6px 18px rgba(31,39,84,.04)!important;
+}
+.app :is(input,select,textarea){max-width:100%;box-sizing:border-box}
+.app :is(button,input,select,textarea):focus-visible{outline:3px solid rgba(81,70,229,.28)!important;outline-offset:2px!important}
+@media(hover:hover){
+ .app .editorial-home-actions>button:hover,.app .editorial-routine-list>button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,39,84,.08)!important;border-color:#d8d5ff!important}
+}
+@media(max-width:420px){
+ .app .editorial-home{padding:14px 14px 28px!important}
+ .app .editorial-balance-card{padding:20px!important}
+ .app .editorial-home-actions{gap:9px!important}
+ .app .editorial-home-actions>button{padding:14px 12px!important}
+ .app .admin-dashboard{padding:14px 12px 30px!important}
+ .app .admin-dashboard .admin-tabs{top:62px!important;gap:6px!important}
+}
+@media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
