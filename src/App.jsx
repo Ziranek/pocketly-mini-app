@@ -257,12 +257,36 @@ function App() {
     }
   };
 
+  const resetTaskForm = () => {
+    setEditingTaskId(null);
+    setTaskTitle("");
+    setTaskDescription("");
+    setTaskUrl("");
+    setTaskPlatform("Instagram");
+    setTaskReward("50");
+    setTaskLimit("0");
+  };
+
+  const beginTaskEdit = (task) => {
+    setEditingTaskId(task.id);
+    setTaskTitle(task.title || "");
+    setTaskPlatform(task.platform || "Instagram");
+    setTaskDescription(task.description || "");
+    setTaskUrl(task.task_url || "");
+    setTaskReward(String(task.reward_points ?? 50));
+    setTaskLimit(String(task.task_limit ?? 0));
+    setAdminSection("tasks");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const createTask = async (event) => {
     event.preventDefault();
     if (taskActionLoading) return;
     setTaskActionLoading(true);
+    const isEditing = editingTaskId !== null;
     try {
-      await taskRequest("create", {
+      await taskRequest(isEditing ? "update" : "create", {
+        ...(isEditing ? { taskId: editingTaskId, isActive: adminTasks.find(t => String(t.id) === String(editingTaskId))?.is_active !== false } : {}),
         title: taskTitle,
         platform: taskPlatform,
         description: taskDescription,
@@ -270,16 +294,13 @@ function App() {
         rewardPoints: taskReward,
         taskLimit: taskLimit
       });
-      setTaskTitle("");
-      setTaskDescription("");
-      setTaskUrl("");
-      setTaskReward("50");
-      setTaskLimit("0");
-      notify("Task published successfully.");
+      resetTaskForm();
+      notify(isEditing ? "Task updated successfully." : "Task published successfully.");
+      await loadAdminTasks();
       await loadTaskSubmissions();
     } catch (error) {
-      console.error("Pocketly task creation error:", error);
-      notify(error.message || "Unable to publish task.");
+      console.error("Pocketly task save error:", error);
+      notify(error.message || (isEditing ? "Unable to update task." : "Unable to publish task."));
     } finally {
       setTaskActionLoading(false);
     }
@@ -940,7 +961,10 @@ function App() {
       </div>}
       {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
-        <h3>Publish a social task</h3>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
+          <h3>{editingTaskId !== null ? "Edit task" : "Publish a social task"}</h3>
+          {editingTaskId !== null && <button type="button" className="action-button" onClick={resetTaskForm} disabled={taskActionLoading}>Cancel edit</button>}
+        </div>
         <form onSubmit={createTask}>
           <label style={formLabel}>Task title</label><input style={formInput} value={taskTitle} onChange={e=>setTaskTitle(e.target.value)} placeholder="e.g. Follow our Instagram page" required maxLength="120"/>
           <label style={formLabel}>Platform</label><select style={formInput} value={taskPlatform} onChange={e=>setTaskPlatform(e.target.value)}><option>Instagram</option><option>X (Twitter)</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Telegram</option><option>Other</option></select>
@@ -948,7 +972,7 @@ function App() {
           <label style={formLabel}>Task URL (optional)</label><input style={formInput} type="url" value={taskUrl} onChange={e=>setTaskUrl(e.target.value)} placeholder="https://..."/>
           <label style={formLabel}>Reward points</label><input style={formInput} type="number" min="1" max="100000" step="1" value={taskReward} onChange={e=>setTaskReward(e.target.value)} required/>
           <label style={formLabel}>Submission limit (0 = unlimited)</label><input style={formInput} type="number" min="0" step="1" value={taskLimit} onChange={e=>setTaskLimit(e.target.value)} required/>
-          <button className="action-button" type="submit" disabled={taskActionLoading} style={{marginTop:16}}>{taskActionLoading ? "Publishing…" : "Publish task"}</button>
+          <button className="action-button" type="submit" disabled={taskActionLoading} style={{marginTop:16}}>{taskActionLoading ? (editingTaskId !== null ? "Saving…" : "Publishing…") : (editingTaskId !== null ? "Save task changes" : "Publish task")}</button>
         </form>
       </div>
       <div style={{marginTop:22}}>
@@ -961,6 +985,7 @@ function App() {
           <strong>{task.title}</strong>
           <p>{task.platform} · {Number(task.reward_points).toLocaleString()} PTS · {task.is_active ? "Live" : "Paused"}</p>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>
+            <button className="action-button" disabled={taskActionLoading} onClick={()=>beginTaskEdit(task)}>Edit task</button>
             <button className="action-button" disabled={taskActionLoading} onClick={()=>setTaskLiveState(task,!task.is_active)} style={{background:task.is_active?"#667085":"#5146E5",color:"#fff"}}>{task.is_active?"Pause task":"Make live"}</button>
             <button className="action-button" disabled={taskActionLoading || task.is_active} onClick={()=>permanentlyDeleteTask(task)} style={{background:"#b42318",color:"#fff"}}>Permanently delete</button>
           </div>
