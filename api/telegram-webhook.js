@@ -5,8 +5,26 @@ const APP_URL = "https://pocketly-mini-app.vercel.app/";
 export default async function handler(req, res) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
 
-  if (req.method !== "POST") return res.status(405).send("Method not allowed");
   if (!token) return res.status(500).send("Bot token is not configured");
+
+  if (req.method === "GET" && req.query?.setup === "1") {
+    try {
+      const webhookUrl = "https://pocketly-mini-app.vercel.app/api/telegram-webhook";
+      const payload = { url: webhookUrl, allowed_updates: ["message", "callback_query"], drop_pending_updates: false };
+      if (process.env.TELEGRAM_WEBHOOK_SECRET) payload.secret_token = process.env.TELEGRAM_WEBHOOK_SECRET;
+      const response = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(10000)
+      });
+      const result = await response.json();
+      return res.status(result.ok ? 200 : 502).json(result);
+    } catch (error) {
+      console.error("Pocketly webhook setup failed:", error?.message || error);
+      return res.status(502).json({ ok: false, error: "Webhook registration failed." });
+    }
+  }
+  if (req.method === "GET") return res.status(200).send("Pocketly Telegram webhook is online.");
+  if (req.method !== "POST") return res.status(405).send("Method not allowed");
 
   // Enforce Telegram's webhook secret only when an explicit secret is configured.
   // This preserves compatibility with the existing webhook registration while allowing
