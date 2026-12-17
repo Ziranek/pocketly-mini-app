@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     };
     const messageText = typeof message?.text === "string" ? message.text.trim() : "";
     const startParts = messageText.split(/\\s+/);
-    if (message?.chat?.id && startParts[0]?.toLowerCase() === "/start") {
+    if (message?.chat?.id && /^\/start(?:@[^\s]+)?$/i.test(startParts[0] || "")) {
       const chatId = message.chat.id;
       const referralCode = /^ref_\\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
       await sendTelegram("sendMessage", {
