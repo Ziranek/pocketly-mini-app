@@ -54,14 +54,38 @@ export default async function handler(req, res) {
       const referralCode = /^ref_\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
       const sent = await sendTelegram("sendMessage", {
         chat_id: chatId,
-        text: "👋 Welcome to Pocketly!\n\nYour pocket-sized hustle starts here. Open the app to explore tasks, earn points and track your rewards.\n\n😂 Naija joke: In Nigeria, even NEPA knows how to keep people in suspense… but your rewards shouldn't be a cliffhanger!\n\nTap below to get started. No long story!",
+        text: "🔒 Welcome to Pocketly!\n\nTo unlock the app and start exploring earning opportunities, please join our official Telegram channel first. It only takes a moment!\n\n1. Tap Join Channel below.\n2. Join @Pocketly Earn.\n3. Return here and tap I've Joined — Verify.\n\nDon't worry, this isn't NEPA bill payment — just one quick step. 😄",
         reply_markup: { inline_keyboard: [
-          [{ text: "🚀 Open Pocketly", web_app: { url: referralCode !== "none" ? `${APP_URL}?ref=${encodeURIComponent(referralCode)}` : APP_URL } }],
-          [{ text: "💬 Online Customer Care", url: "https://t.me/Ziranek_op" }]
+          [{ text: "📢 Join @Pocketly Earn", url: "https://t.me/pocketlyearn" }],
+          [{ text: "✅ I've Joined — Verify", callback_data: `verify_channel:${referralCode}` }],
+          [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
         ] },
         disable_web_page_preview: true
       });
       if (!sent.ok) console.error("Pocketly /start reply failed:", sent.description || "Unknown Telegram API error");
+    }
+    if (callback?.data?.startsWith("verify_channel:")) {
+      const chatId = callback.message?.chat?.id;
+      const userId = callback.from?.id;
+      const referralCode = callback.data.split(":")[1] || "none";
+      const memberResponse = await fetch(`https://api.telegram.org/bot${token}/getChatMember?chat_id=@pocketlyearn&user_id=${userId}`, { signal: AbortSignal.timeout(10000) });
+      const memberData = await memberResponse.json();
+      const status = memberData.result?.status;
+      const isMember = memberData.ok && (["member", "administrator", "creator"].includes(status) || (status === "restricted" && memberData.result?.is_member === true));
+      if (isMember) {
+        await sendTelegram("answerCallbackQuery", { callback_query_id: callback.id, text: "Membership verified! Pocketly is unlocked." });
+        const appUrl = referralCode !== "none" ? `${APP_URL}?ref=${encodeURIComponent(referralCode)}` : APP_URL;
+        await sendTelegram("editMessageText", {
+          chat_id: chatId, message_id: callback.message.message_id,
+          text: "✅ You're in! Your membership in @Pocketly Earn has been verified. Tap below to open Pocketly.",
+          reply_markup: { inline_keyboard: [
+            [{ text: "🚀 Open Pocketly", web_app: { url: appUrl } }],
+            [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
+          ] }
+        });
+      } else {
+        await sendTelegram("answerCallbackQuery", { callback_query_id: callback.id, text: "We couldn't find you in @Pocketly Earn. Join the channel first, then verify again.", show_alert: true });
+      }
     }
     return res.status(200).send("OK");
   } catch (error) {
