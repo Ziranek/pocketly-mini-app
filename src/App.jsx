@@ -52,6 +52,8 @@ function App() {
   const adProgressPercent = dailyAdLimit > 0 ? Math.round(Math.min(adsUsedToday / dailyAdLimit, 1) * 100) : 0;
   const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, claimedDays: [], loading: false });
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
+  const [channelMembership, setChannelMembership] = useState("checking");
+  const [channelChecking, setChannelChecking] = useState(false);
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
   const [qualifiedReferrals, setQualifiedReferrals] = useState(0);
@@ -759,6 +761,11 @@ function App() {
       }
 
       try {
+        const membershipResponse = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "channel-status" }) });
+        const membership = await membershipResponse.json();
+        if (!membershipResponse.ok || !membership.success) throw new Error(membership.error || "Could not verify channel membership.");
+        if (!membership.isMember) { if (active) { setChannelMembership("required"); setConnectionStatus("Join the Pocketly channel to continue"); } return; }
+        if (active) setChannelMembership("verified");
         const response = await fetch("/api/me", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -2038,6 +2045,24 @@ function App() {
         { name: "Profile", icon: "user" }
       ];
 
+  const verifyChannelMembership = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData || channelChecking) return;
+    setChannelChecking(true);
+    try {
+      const response = await fetch("/api/me", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,action:"channel-status"}) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Verification failed.");
+      if (!result.isMember) { notify("You haven't joined the Pocketly channel yet. Join first, then try again."); return; }
+      setChannelMembership("verified");
+      window.location.reload();
+    } catch (error) { notify(error.message || "Unable to verify channel membership."); }
+    finally { setChannelChecking(false); }
+  };
+
+  if (channelMembership === "checking") return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><h1>Welcome to Pocketly</h1><p>Checking your channel membership…</p><div className="channel-gate-spinner" /></div></div>;
+  if (channelMembership === "required") return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><div className="channel-gate-kicker">ONE QUICK STEP</div><h1>Join our Telegram channel</h1><p>To access Pocketly and start earning rewards, you must first join our official channel.</p><a className="channel-gate-join" href="https://t.me/pocketlyearn" target="_blank" rel="noreferrer">Join @Pocketly Earn <span>↗</span></a><button className="channel-gate-verify" onClick={verifyChannelMembership} disabled={channelChecking}>{channelChecking ? "Checking membership…" : "I've Joined — Verify"}</button><small>Already joined? Tap verify. If access is not granted immediately, wait a moment and try again.</small></div></div>;
+
   return (
     <div className={`app${taskProvider === "offerwall" || taskProvider === "clix" ? " tasks-wall-open" : ""}`}>
       <header className="topbar">
@@ -2127,3 +2152,6 @@ function App() {
 }
 
 export default App;
+
+
+.channel-gate-screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#f7f5ff,#fff 55%,#f0edff);font-family:inherit;color:#211b35}.channel-gate-card{width:100%;max-width:430px;background:#fff;border:1px solid #ece7fb;border-radius:28px;padding:34px 26px;box-shadow:0 18px 55px rgba(69,45,130,.12);text-align:center}.channel-gate-logo{width:64px;height:64px;margin:0 auto 20px;border-radius:20px;background:linear-gradient(135deg,#8055e8,#5630b7);display:grid;place-items:center;color:#fff;font-size:32px;font-weight:900}.channel-gate-kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#7954d5;margin-bottom:10px}.channel-gate-card h1{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:850}.channel-gate-card p{font-size:15px;line-height:1.6;color:#716b80;margin:0 0 25px}.channel-gate-join,.channel-gate-verify{width:100%;min-height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:800;text-decoration:none}.channel-gate-join{background:#7650d5;color:#fff;margin-bottom:12px}.channel-gate-verify{border:1px solid #ded5f6;background:#f7f4ff;color:#6240bd;cursor:pointer}.channel-gate-verify:disabled{opacity:.6}.channel-gate-card small{display:block;margin-top:19px;color:#8b8598;font-size:12px;line-height:1.5}.channel-gate-spinner{width:25px;height:25px;border:3px solid #e9e2fb;border-top-color:#7650d5;border-radius:50%;margin:22px auto 0;animation:channelSpin .8s linear infinite}@keyframes channelSpin{to{transform:rotate(360deg)}}
