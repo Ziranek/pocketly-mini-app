@@ -29,18 +29,20 @@ export default async function handler(req, res) {
       if (!response.ok || !result.ok) console.error("Telegram API error:", result.description || response.status);
       return result;
     };
-    if (message?.chat?.id && /^\\/start(?:\\s|$)/i.test(message.text || "")) {
+    const messageText = typeof message?.text === "string" ? message.text.trim() : "";
+    const startParts = messageText.split(/\\s+/);
+    if (message?.chat?.id && startParts[0]?.toLowerCase() === "/start") {
       const chatId = message.chat.id;
-      const startMatch = (message.text || "").match(/^\\/start(?:\\s+(ref_\\d+))?/i);
-      const referralCode = startMatch?.[1] || "none";
+      const referralCode = /^ref_\\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
       await sendTelegram("sendMessage", {
-        chat_id:chatId,
-        text:"🔒 Welcome to Pocketly!\n\nTo unlock the app and access earning features, you must first join our official Telegram channel.\n\n1. Tap Join Channel below.\n2. Join @Pocketly Earn.\n3. Return here and tap I've Joined — Verify.",
-        reply_markup:{inline_keyboard:[
-          [{text:"📢 Join @Pocketly Earn",url:"https://t.me/pocketlyearn"}],
-          [{text:"✅ I've Joined — Verify",callback_data:`verify_channel:${referralCode}`}],
-          [{text:"💬 Customer Care",url:"https://t.me/Ziranek_op"}]
-        ]},disable_web_page_preview:true
+        chat_id: chatId,
+        text: "🔒 Welcome to Pocketly!\\n\\nTo unlock the app and access earning features, you must first join our official Telegram channel.\\n\\n1. Tap Join Channel below.\\n2. Join @Pocketly Earn.\\n3. Return here and tap I've Joined — Verify.",
+        reply_markup: { inline_keyboard: [
+          [{ text: "📢 Join @Pocketly Earn", url: "https://t.me/pocketlyearn" }],
+          [{ text: "✅ I've Joined — Verify", callback_data: `verify_channel:${referralCode}` }],
+          [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
+        ] },
+        disable_web_page_preview: true
       });
     }
     if (callback?.data?.startsWith("verify_channel:")) {
