@@ -54,8 +54,8 @@ async function handleOfferwallApiPostback(req, res) {
       return res.status(503).send("Server configuration missing");
     }
     const params = getOfferwallParams(req);
-    const subId = params.get("subid") || params.get("sub_id") || params.get("userid") || params.get("user_id");
-    const transactionId = params.get("transid") || params.get("transaction_id") || params.get("transactionid");
+    const subId = params.get("subId") || params.get("subid") || params.get("sub_id") || params.get("userid") || params.get("user_id");
+    const transactionId = params.get("transId") || params.get("transid") || params.get("transaction_id") || params.get("transactionid");
     const rewardRaw = params.get("reward");
     const signature = params.get("signature") || params.get("hash");
     const status = params.get("status") || "1";
