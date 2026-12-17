@@ -1122,8 +1122,8 @@ function App() {
           <div style={{border:walletOverview.metrics.discrepancies?"1px solid #54D9E8":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
         </div>}
         <div className="balance" style={{marginTop:16}}>
-          <h3>{adminSection === "members" ? "Find a member" : "Find a member wallet"}</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
-          <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search members</button>
+          <h3>Member directory search</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
+          <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search directory</button>
         </div>
         {walletLoading && <p>Loading wallet records…</p>}
         {(walletOverview?.users||[]).map(user=><button key={user.telegram_id} className="activity" onClick={()=>{setSelectedWalletUser(user);loadWalletOverview(walletSearch,user.telegram_id);}} style={{width:"100%",textAlign:"left",marginTop:8,border: user.difference!==0?"1px solid #54D9E8":undefined}}>
@@ -1138,7 +1138,7 @@ function App() {
       </div>}
 
       {adminSection === "members" && <div style={{marginTop:18}}>
-        <div className="balance"><h3>Member investigation</h3><label style={formLabel}>Telegram ID</label><input style={formInput} value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Enter exact Telegram ID"/><button className="action-button" style={{marginTop:10}} onClick={()=>loadSuperMember()} disabled={superAdminLoading}>Find member</button></div>
+        <div className="balance member-investigation-search"><h3>Member investigation search</h3><p style={{color:"#66748C",fontSize:13}}>Search a member by their exact Telegram ID to inspect account status, referrals, withdrawals, rewards and wallet activity.</p><form onSubmit={e=>{e.preventDefault();loadSuperMember();}} style={{display:"flex",gap:8,alignItems:"stretch",flexWrap:"wrap"}}><input style={{...formInput,flex:"1 1 190px",minWidth:0}} inputMode="numeric" value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Enter member Telegram ID" aria-label="Member Telegram ID"/><button className="action-button" type="submit" style={{marginTop:0,flex:"0 0 auto"}} disabled={superAdminLoading||!superMemberId.trim()}>{superAdminLoading?"Searching…":"Investigate"}</button></form></div>
         {superMember && <div className="balance" style={{marginTop:12}}>
           <h3>{[superMember.member.first_name,superMember.member.last_name].filter(Boolean).join(" ")||"Pocketly member"} {superMember.member.username?"@"+superMember.member.username:""}</h3>
           <p>Telegram ID: {superMember.member.telegram_id}</p><p>Balance: <b>{Number(superMember.member.points).toLocaleString()} PTS</b></p><p>Joined: {new Date(superMember.member.created_at).toLocaleString()}</p><p>Account: <b>{superMember.member.is_suspended?"Suspended":"Active"}</b></p>
