@@ -60,7 +60,7 @@ async function handleOfferwallApiPostback(req, res) {
     const signature = params.get("signature") || params.get("hash");
     const status = params.get("status") || "1";
     if (!subId || !transactionId || !rewardRaw || !signature) return res.status(400).send("Missing required postback fields");
-    if (!/^[0-9]+(?:\\.[0-9]+)?$/.test(rewardRaw) || transactionId.length > 200 || subId.length > 200) return res.status(400).send("Invalid postback values");
+    if (!/^[0-9]+(?:\.[0-9]+)?$/.test(rewardRaw) || transactionId.length > 200 || subId.length > 200) return res.status(400).send("Invalid postback values");
 
     // Signature format shown in the OfferwallAPI publisher dashboard.
     const expected = crypto.createHash("md5").update(subId + transactionId + rewardRaw + secret).digest("hex");
@@ -69,7 +69,7 @@ async function handleOfferwallApiPostback(req, res) {
     // OfferwallAPI's dashboard test uses test_user and must never credit a wallet.
     if (subId === "test_user" || transactionId.startsWith("test-")) return res.status(200).send("ok");
 
-    if (!/^\\d{1,20}$/.test(subId)) return res.status(400).send("Invalid user ID");
+    if (!/^\d{1,20}$/.test(subId)) return res.status(400).send("Invalid user ID");
     const telegramId = Number(subId);
     if (!Number.isSafeInteger(telegramId) || telegramId <= 0) return res.status(400).send("Invalid user ID");
     if (!["1", "2"].includes(status)) return res.status(400).send("Invalid status");
