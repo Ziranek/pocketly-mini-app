@@ -763,7 +763,11 @@ function App() {
       try {
         const membershipResponse = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "channel-status" }) });
         const membership = await membershipResponse.json();
-        if (!membershipResponse.ok || !membership.success) throw new Error(membership.error || "Could not verify channel membership.");
+        if (!membershipResponse.ok || !membership.success) {
+          console.error("Pocketly channel check:", membership.error || membershipResponse.status);
+          if (active) { setChannelMembership("required"); setConnectionStatus("Join the Pocketly channel to continue"); }
+          return;
+        }
         if (!membership.isMember) { if (active) { setChannelMembership("required"); setConnectionStatus("Join the Pocketly channel to continue"); } return; }
         if (active) setChannelMembership("verified");
         const response = await fetch("/api/me", {
@@ -791,7 +795,8 @@ function App() {
         console.error("Pocketly connection error:", error);
 
         if (active) {
-          setConnectionStatus("Verification failed");
+          setChannelMembership("required");
+          setConnectionStatus("Join the Pocketly channel to continue");
           setMessage(
             "We couldn't verify your account. Please reopen Pocketly and try again."
           );
