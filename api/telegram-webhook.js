@@ -54,11 +54,9 @@ export default async function handler(req, res) {
       const referralCode = /^ref_\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
       const sent = await sendTelegram("sendMessage", {
         chat_id: chatId,
-        text: "🔒 Welcome to Pocketly!\n\nTo unlock the app and start exploring earning opportunities, please join our official Telegram channel first. It only takes a moment!\n\n1. Tap Join Channel below.\n2. Join @Pocketly Earn.\n3. Return here and tap I've Joined — Verify.\n\nDon't worry, this isn't NEPA bill payment — just one quick step. 😄",
+        text: "Hey Ziranek! 👋 Welcome to Pocketly.\n\nPocketly is a rewards platform where you can earn points by completing community tasks and inviting friends:\n📲 Completing community tasks\n🤝 Inviting friends to join\n\nComplete activities, collect points and request a withdrawal once you reach the minimum requirement.\n\nTap the button below to open Pocketly and get started. 🚀",
         reply_markup: { inline_keyboard: [
-          [{ text: "📢 Join @Pocketly Earn", url: "https://t.me/pocketlyearn" }],
-          [{ text: "✅ I've Joined — Verify", callback_data: `verify_channel:${referralCode}` }],
-          [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
+          [{ text: "🚀 Open Pocketly", web_app: { url: referralCode !== "none" ? `${APP_URL}?ref=${encodeURIComponent(referralCode)}` : APP_URL } }]
         ] },
         disable_web_page_preview: true
       });
