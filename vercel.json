@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/offerwallapi-postback",
+      "destination": "/api/withdraw?action=offerwallapi-postback"
+    }
+  ]
+}
