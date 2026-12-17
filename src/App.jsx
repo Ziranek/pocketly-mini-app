@@ -692,6 +692,11 @@ function App() {
           ? "Confirm that the transfer has been completed successfully. Mark this withdrawal as paid?"
           : "Reject this withdrawal? The user's points will be refunded automatically.";
 
+    let rejectionReason = "";
+    if (action === "reject") {
+      rejectionReason = window.prompt("Enter the reason for rejecting this withdrawal (at least 5 characters):") || "";
+      if (rejectionReason.trim().length < 5) { notify("A clear rejection reason is required."); return; }
+    }
     if (!window.confirm(confirmation)) return;
 
     setAdminActionLoading(true);
@@ -703,7 +708,8 @@ function App() {
         body: JSON.stringify({
           initData: tg.initData,
           requestId,
-          action
+          action,
+          reason: rejectionReason.trim()
         })
       });
 
@@ -1271,10 +1277,11 @@ function App() {
           }}
         >
           <h3>Request #{request.id}</h3>
+          <p><strong>Member:</strong> {[request.member?.first_name,request.member?.last_name].filter(Boolean).join(" ") || "Pocketly member"} {request.member?.username ? "(@" + request.member.username + ")" : ""}</p>
           <p><strong>Telegram ID:</strong> {request.telegram_id}</p>
           <p><strong>Points:</strong> {Number(request.points).toLocaleString()}</p>
           <p><strong>Method:</strong> {request.payout_method}</p>
-          <p><strong>Bank details:</strong></p>
+          <p><strong>{request.payout_method === "Bank Transfer" ? "Bank account details:" : "USDT wallet address:"}</strong></p>
 
           <pre style={{
             whiteSpace: "pre-wrap",
