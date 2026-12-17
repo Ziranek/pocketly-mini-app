@@ -761,15 +761,8 @@ function App() {
       }
 
       try {
-        const membershipResponse = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: tg.initData, action: "channel-status" }) });
-        const membership = await membershipResponse.json();
-        if (!membershipResponse.ok || !membership.success) {
-          console.error("Pocketly channel check:", membership.error || membershipResponse.status);
-          if (active) { setChannelMembership("required"); setConnectionStatus("Join the Pocketly channel to continue"); }
-          return;
-        }
-        if (!membership.isMember) { if (active) { setChannelMembership("required"); setConnectionStatus("Join the Pocketly channel to continue"); } return; }
         if (active) setChannelMembership("verified");
+
         const response = await fetch("/api/me", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -2064,9 +2057,6 @@ function App() {
     } catch (error) { notify(error.message || "Unable to verify channel membership."); }
     finally { setChannelChecking(false); }
   };
-
-  if (channelMembership === "checking") return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><h1>Welcome to Pocketly</h1><p>Checking your channel membership…</p><div className="channel-gate-spinner" /></div></div>;
-  if (channelMembership === "required") return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><div className="channel-gate-kicker">WELCOME TO POCKETLY</div><h1>One quick join. Then you’re in.</h1><p>Join our official channel to unlock Pocketly, catch important updates and stay connected with the community. Think of it as your entry pass — minus the velvet rope. 😄</p><a className="channel-gate-join" href="https://t.me/pocketlyearn" target="_blank" rel="noreferrer">Join @Pocketly Earn <span>↗</span></a><button className="channel-gate-verify" onClick={verifyChannelMembership} disabled={channelChecking}>{channelChecking ? "Checking membership…" : "I've Joined — Verify"}</button><small>Already a member? Tap verify and we’ll check your access.</small></div></div>;
 
   return (
     <div className={`app${taskProvider === "offerwall" || taskProvider === "clix" ? " tasks-wall-open" : ""}`}>
