@@ -761,6 +761,20 @@ function App() {
       }
 
       try {
+        const membershipResponse = await fetch("/api/me", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ initData: tg.initData, action: "channel-status" })
+        });
+        const membership = await membershipResponse.json();
+        if (!membershipResponse.ok || !membership.success) {
+          if (active) setChannelMembership("required");
+          return;
+        }
+        if (!membership.isMember) {
+          if (active) setChannelMembership("required");
+          return;
+        }
         if (active) setChannelMembership("verified");
 
         const response = await fetch("/api/me", {
@@ -2057,6 +2071,13 @@ function App() {
     } catch (error) { notify(error.message || "Unable to verify channel membership."); }
     finally { setChannelChecking(false); }
   };
+
+  if (channelMembership === "checking") {
+    return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><h1>Welcome to Pocketly</h1><p>Checking your channel membership…</p><div className="channel-gate-spinner" /></div></div>;
+  }
+  if (channelMembership === "required") {
+    return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><div className="channel-gate-kicker">ONE QUICK STEP</div><h1>Join our Telegram channel</h1><p>To access Pocketly and start earning rewards, you must first join our official channel.</p><a className="channel-gate-join" href="https://t.me/pocketlyearn" target="_blank" rel="noreferrer">Join @Pocketly Earn <span>↗</span></a><button className="channel-gate-verify" onClick={verifyChannelMembership} disabled={channelChecking}>{channelChecking ? "Checking membership…" : "I've Joined — Verify"}</button><small>Already joined? Tap verify. If access is not granted immediately, wait a moment and try again.</small></div></div>;
+  }
 
   return (
     <div className={`app${taskProvider === "offerwall" || taskProvider === "clix" ? " tasks-wall-open" : ""}`}>
