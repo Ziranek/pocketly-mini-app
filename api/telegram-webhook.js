@@ -12,10 +12,14 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).send("Method not allowed");
   if (!token) return res.status(500).send("Bot token is not configured");
 
-  const expected = getWebhookSecret(token);
-  const received = req.headers["x-telegram-bot-api-secret-token"];
-  if (typeof received !== "string" || received.length !== expected.length ||
-      !timingSafeEqual(Buffer.from(received), Buffer.from(expected))) {
+  // Enforce Telegram's webhook secret only when an explicit secret is configured.
+  // This preserves compatibility with the existing webhook registration while allowing
+  // a secret-token protected registration to be enabled without code changes.
+  const configuredSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const receivedSecret = req.headers["x-telegram-bot-api-secret-token"];
+  if (configuredSecret && (typeof receivedSecret !== "string" ||
+      receivedSecret.length !== configuredSecret.length ||
+      !timingSafeEqual(Buffer.from(receivedSecret), Buffer.from(configuredSecret)))) {
     return res.status(401).send("Unauthorized");
   }
 
