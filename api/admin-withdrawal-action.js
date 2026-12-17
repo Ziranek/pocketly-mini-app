@@ -53,7 +53,7 @@ export default async function handler(req, res) {
   try {
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.TELEGRAM_BOT_TOKEN) return res.status(503).json({ error: "Withdrawal service is temporarily unavailable" });
     const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { initData, requestId, action } = req.body || {};
+    const { initData, requestId, action, reason } = req.body || {};
     const admin = verifyTelegram(initData || "");
 
     if (!admin) {
@@ -73,6 +73,8 @@ export default async function handler(req, res) {
     if (!["approve", "reject", "mark-paid"].includes(action)) {
       return res.status(400).json({ error: "Invalid action" });
     }
+
+    if (action === "reject" && (typeof reason !== "string" || reason.trim().length < 5 || reason.trim().length > 500)) return res.status(400).json({ success: false, error: "A rejection reason of 5-500 characters is required." });
 
     if (action === "mark-paid") {
       // Conditional update makes this transition one-way and prevents duplicate processing.
@@ -104,6 +106,15 @@ export default async function handler(req, res) {
     if (error) {
       console.error("Withdrawal action failed:", error.message);
       return res.status(400).json({ error: error.message });
+    }
+    if (action === "reject") {
+      const { error: auditError } = await supabase.from("admin_action_logs").insert({
+        admin_telegram_id: admin.id,
+        action: "withdrawal_rejected",
+        target_telegram_id: null,
+        details: { requestId: id, reason: reason.trim() }
+      });
+      if (auditError) console.error("Withdrawal rejection audit failed:", auditError.message);
     }
 
     return res.status(200).json({
