@@ -54,7 +54,7 @@ export default async function handler(req, res) {
       const referralCode = /^ref_\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
       const sent = await sendTelegram("sendMessage", {
         chat_id: chatId,
-        text: "🔒 Welcome to Pocketly!\n\nTo unlock the app and access earning features, first join our official Telegram channel.\n\n1. Tap Join Channel.\n2. Join @Pocketly Earn.\n3. Return here and tap I've Joined — Verify.",
+        text: "👋 Welcome to Pocketly!\n\nYour next step is a tiny one: join our official channel to unlock the app, get updates and stay in the loop. No secret handshake required. 😄\n\n1. Join @Pocketly Earn below.\n2. Come back here and tap Verify.\n3. Once confirmed, Pocketly is yours to explore!",
         reply_markup: { inline_keyboard: [
           [{ text: "📢 Join @Pocketly Earn", url: "https://t.me/pocketlyearn" }],
           [{ text: "✅ I've Joined — Verify", callback_data: `verify_channel:${referralCode}` }],
