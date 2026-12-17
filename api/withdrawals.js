@@ -48,7 +48,12 @@ export default async function handler(req, res) {
         console.error("Admin withdrawal query error:", error);
         return res.status(500).json({ success: false, error: "Unable to retrieve withdrawal requests" });
       }
-      return res.status(200).json({ success: true, requests: data || [] });
+      const ids=[...new Set((data||[]).map(x=>String(x.telegram_id)))];
+      const {data:members,error:memberError}=ids.length?await supabase.from("profiles").select("telegram_id,first_name,last_name,username").in("telegram_id",ids):{data:[],error:null};
+      if(memberError) throw memberError;
+      const memberMap=new Map((members||[]).map(m=>[String(m.telegram_id),m]));
+      const requests=(data||[]).map(x=>({...x,member:memberMap.get(String(x.telegram_id))||null}));
+      return res.status(200).json({ success: true, requests });
     }
 
     if (scope !== "member") {
