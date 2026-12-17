@@ -30,13 +30,13 @@ export default async function handler(req, res) {
       return result;
     };
     const messageText = typeof message?.text === "string" ? message.text.trim() : "";
-    const startParts = messageText.split(/\\s+/);
-    if (message?.chat?.id && /^\/start(?:@[^\s]+)?$/i.test(startParts[0] || "")) {
+    const startParts = messageText.split(/\s+/);
+    if (message?.chat?.id && /^\/start(?:@[^ \t\r\n]+)?$/i.test(startParts[0] || "")) {
       const chatId = message.chat.id;
-      const referralCode = /^ref_\\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
-      await sendTelegram("sendMessage", {
+      const referralCode = /^ref_\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
+      const sent = await sendTelegram("sendMessage", {
         chat_id: chatId,
-        text: "🔒 Welcome to Pocketly!\\n\\nTo unlock the app and access earning features, you must first join our official Telegram channel.\\n\\n1. Tap Join Channel below.\\n2. Join @Pocketly Earn.\\n3. Return here and tap I've Joined — Verify.",
+        text: "🔒 Welcome to Pocketly!\n\nTo unlock the app and access earning features, first join our official Telegram channel.\n\n1. Tap Join Channel.\n2. Join @Pocketly Earn.\n3. Return here and tap I've Joined — Verify.",
         reply_markup: { inline_keyboard: [
           [{ text: "📢 Join @Pocketly Earn", url: "https://t.me/pocketlyearn" }],
           [{ text: "✅ I've Joined — Verify", callback_data: `verify_channel:${referralCode}` }],
@@ -44,6 +44,7 @@ export default async function handler(req, res) {
         ] },
         disable_web_page_preview: true
       });
+      if (!sent.ok) console.error("Pocketly /start reply failed:", sent.description || "Unknown Telegram API error");
     }
     if (callback?.data?.startsWith("verify_channel:")) {
       const chatId=callback.message?.chat?.id, userId=callback.from?.id, referralCode=callback.data.split(":")[1] || "none";
