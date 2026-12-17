@@ -1,10 +1,6 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
 
 const APP_URL = "https://pocketly-mini-app.vercel.app/";
-
-function getWebhookSecret(token) {
-  return createHmac("sha256", token).update("pocketly-telegram-webhook-v1").digest("hex");
-}
 
 export default async function handler(req, res) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
