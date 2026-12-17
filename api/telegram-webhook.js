@@ -22,41 +22,42 @@ export default async function handler(req, res) {
   try {
     const update = req.body || {};
     const message = update.message;
-    const messageText = message?.text || "";
-    if (message?.chat?.id && /^\/start(?:\s|$)/i.test(messageText)) {
+    const callback = update.callback_query;
+    const sendTelegram = async (method, payload) => {
+      const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(payload), signal:AbortSignal.timeout(10000) });
+      const result = await response.json();
+      if (!response.ok || !result.ok) console.error("Telegram API error:", result.description || response.status);
+      return result;
+    };
+    if (message?.chat?.id && /^\\/start(?:\\s|$)/i.test(message.text || "")) {
       const chatId = message.chat.id;
-      const startMatch = messageText.match(/^\/start(?:\s+(ref_\d+))?/i);
-      const referralCode = startMatch?.[1] || "";
-      const name = (message.from?.first_name || "there").replace(/[<>]/g, "");
-      const welcome = [
-        `Hey ${name}! 👋 Welcome to Pocketly.`,
-        "",
-        "Pocketly is a rewards platform where you can earn points by completing community tasks and inviting friends:",
-        "📲 Completing community tasks",
-        "🤝 Inviting friends to join",
-        "",
-        "Complete activities, collect points and request a withdrawal once you reach the minimum requirement.",
-        "",
-        "Tap the button below to open Pocketly and get started. 🚀"
-      ].join("\n");
-
-      const reply = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: welcome,
-          reply_markup: {
-            inline_keyboard: [
-              [{ text: "🚀 Open Pocketly", web_app: { url: referralCode ? `${APP_URL}?ref=${encodeURIComponent(referralCode)}` : APP_URL } }],
-              [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
-            ]
-          },
-          disable_web_page_preview: true
-        }),
-        signal: AbortSignal.timeout(10000)
+      const startMatch = (message.text || "").match(/^\\/start(?:\\s+(ref_\\d+))?/i);
+      const referralCode = startMatch?.[1] || "none";
+      await sendTelegram("sendMessage", {
+        chat_id:chatId,
+        text:"🔒 Welcome to Pocketly!\n\nTo unlock the app and access earning features, you must first join our official Telegram channel.\n\n1. Tap Join Channel below.\n2. Join @Pocketly Earn.\n3. Return here and tap I've Joined — Verify.",
+        reply_markup:{inline_keyboard:[
+          [{text:"📢 Join @Pocketly Earn",url:"https://t.me/pocketlyearn"}],
+          [{text:"✅ I've Joined — Verify",callback_data:`verify_channel:${referralCode}`}],
+          [{text:"💬 Customer Care",url:"https://t.me/Ziranek_op"}]
+        ]},disable_web_page_preview:true
       });
-      if (!reply.ok) console.error("Telegram sendMessage HTTP error:", reply.status);
+    }
+    if (callback?.data?.startsWith("verify_channel:")) {
+      const chatId=callback.message?.chat?.id, userId=callback.from?.id, referralCode=callback.data.split(":")[1] || "none";
+      const memberResponse=await fetch(`https://api.telegram.org/bot${token}/getChatMember?chat_id=@pocketlyearn&user_id=${userId}`,{signal:AbortSignal.timeout(10000)});
+      const memberData=await memberResponse.json(), status=memberData.result?.status;
+      const isMember=memberData.ok && (["member","administrator","creator"].includes(status)||(status==="restricted"&&memberData.result?.is_member===true));
+      if(isMember){
+        await sendTelegram("answerCallbackQuery",{callback_query_id:callback.id,text:"Membership verified! Pocketly is unlocked."});
+        const appUrl=referralCode!=="none"?`${APP_URL}?ref=${encodeURIComponent(referralCode)}`:APP_URL;
+        await sendTelegram("editMessageText",{chat_id:chatId,message_id:callback.message.message_id,text:"✅ You're in! Your membership in @Pocketly Earn has been verified. Tap below to open Pocketly.",reply_markup:{inline_keyboard:[
+          [{text:"🚀 Open Pocketly",web_app:{url:appUrl}}],
+          [{text:"💬 Customer Care",url:"https://t.me/Ziranek_op"}]
+        ]}});
+      }else{
+        await sendTelegram("answerCallbackQuery",{callback_query_id:callback.id,text:"We couldn't find you in @Pocketly Earn. Join the channel first, then verify again.",show_alert:true});
+      }
     }
     return res.status(200).send("OK");
   } catch (error) {
