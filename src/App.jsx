@@ -1112,32 +1112,6 @@ function App() {
         <button className="action-button" style={{marginTop:14}} onClick={()=>{loadSuperAdminOverview();loadAdminRequests();loadWalletOverview("");loadAdminTasks();loadTaskSubmissions();}} disabled={adminLoading||walletLoading||taskLoading||superAdminLoading}>Refresh dashboard</button>
       </div>}
       {adminSection === "members" && <div style={{marginTop:18}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>{adminSection === "members" ? "Member directory" : "Wallet audit"}</h3><p style={{color:"#66748C",fontSize:13}}>{adminSection === "members" ? "Search members and inspect their account and wallet history. Read-only access." : "Read-only financial monitoring and balance reconciliation."}</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
-        {walletOverview?.metrics && <div className="admin-grid" style={{marginTop:14}}>
-          <div><small>Points in circulation</small><strong>{Number(walletOverview.metrics.pointsInCirculation).toLocaleString()} PTS</strong></div>
-          <div><small>Total rewards credited</small><strong>{Number(walletOverview.metrics.rewardsCredited).toLocaleString()} PTS</strong></div>
-          <div><small>Pending withdrawals</small><strong>{walletOverview.metrics.pendingWithdrawals} · {Number(walletOverview.metrics.pendingPoints).toLocaleString()} PTS</strong></div>
-          <div><small>Approved withdrawals</small><strong>{walletOverview.metrics.approvedWithdrawals} · {Number(walletOverview.metrics.approvedPoints).toLocaleString()} PTS</strong></div>
-          <div><small>Paid withdrawals</small><strong>{walletOverview.metrics.paidWithdrawals} · {Number(walletOverview.metrics.paidPoints).toLocaleString()} PTS</strong></div>
-          <div style={{border:walletOverview.metrics.discrepancies?"1px solid #54D9E8":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
-        </div>}
-        <div className="balance" style={{marginTop:16}}>
-          <h3>Member directory search</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
-          <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search directory</button>
-        </div>
-        {walletLoading && <p>Loading wallet records…</p>}
-        {(walletOverview?.users||[]).map(user=><button key={user.telegram_id} className="activity" onClick={()=>{setSelectedWalletUser(user);loadWalletOverview(walletSearch,user.telegram_id);}} style={{width:"100%",textAlign:"left",marginTop:8,border: user.difference!==0?"1px solid #54D9E8":undefined}}>
-          <div className="activity-info"><strong>{user.name} {user.username?("@"+user.username):""}</strong><small>ID: {user.telegram_id} · Balance: {user.points.toLocaleString()} PTS</small></div><b>{user.difference===0?"Balanced":(user.difference>0?"+":"")+user.difference.toLocaleString()+" PTS"}</b>
-        </button>)}
-        {selectedWalletUser && <div className="balance" style={{marginTop:14}}>
-          <h3>Member account</h3><p><strong>{selectedWalletUser.name}</strong> {selectedWalletUser.username ? "@"+selectedWalletUser.username : ""}</p><p>Telegram ID: <strong>{selectedWalletUser.telegram_id}</strong></p><p>Joined: <strong>{selectedWalletUser.created_at ? new Date(selectedWalletUser.created_at).toLocaleDateString() : "Not available"}</strong></p><p>Profile balance: <strong>{selectedWalletUser.points.toLocaleString()} PTS</strong></p><p>Ledger balance: <strong>{selectedWalletUser.ledger_balance.toLocaleString()} PTS</strong></p><p>Difference: <strong>{selectedWalletUser.difference.toLocaleString()} PTS</strong></p>
-          <h4 style={{marginTop:14}}>Recent transactions</h4>
-          {(walletOverview?.transactions||[]).length===0?<small>No ledger transactions found.</small>:(walletOverview.transactions||[]).map((tx,i)=><div key={tx.id||i} className="activity"><div className="activity-info"><strong>{tx.transaction_type.replace(/_/g," ")}</strong><small>{new Date(tx.created_at).toLocaleString()}</small></div><b>{Number(tx.points)>0?"+":""}{Number(tx.points).toLocaleString()} PTS</b></div>)}
-        </div>}
-        <p style={{fontSize:12,color:"#66748C",marginTop:12}}>This dashboard is read-only. It does not change member balances or transaction records.</p>
-      </div>}
-
-      {adminSection === "members" && <div style={{marginTop:18}}>
         <div className="balance member-investigation-search"><h3>Member investigation search</h3><p style={{color:"#66748C",fontSize:13}}>Search a member by their exact Telegram ID to inspect account status, referrals, withdrawals, rewards and wallet activity.</p><form onSubmit={e=>{e.preventDefault();loadSuperMember();}} style={{display:"flex",gap:8,alignItems:"stretch",flexWrap:"wrap"}}><input style={{...formInput,flex:"1 1 190px",minWidth:0}} inputMode="numeric" value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Enter member Telegram ID" aria-label="Member Telegram ID"/><button className="action-button" type="submit" style={{marginTop:0,flex:"0 0 auto"}} disabled={superAdminLoading||!superMemberId.trim()}>{superAdminLoading?"Searching…":"Investigate"}</button></form></div>
         {superMember && <div className="balance" style={{marginTop:12}}>
           <h3>{[superMember.member.first_name,superMember.member.last_name].filter(Boolean).join(" ")||"Pocketly member"} {superMember.member.username?"@"+superMember.member.username:""}</h3>
@@ -1162,6 +1136,33 @@ function App() {
           <button className="action-button" style={{marginTop:10}} disabled={superAdminLoading||!superMemberId.trim()||!Number.isSafeInteger(Number(walletAdjustPoints))||Number(walletAdjustPoints)===0||walletAdjustReason.trim().length<5} onClick={()=>runSuperAdminAction("adjust-wallet",{telegramId:superMemberId.trim(),points:Number(walletAdjustPoints),reason:walletAdjustReason.trim()},"Confirm this wallet credit/debit? This creates a permanent ledger entry and audit record.")}>Confirm wallet adjustment</button>
         </div>
         <div className="balance" style={{marginTop:12}}><h3>Inspect wallet history</h3><p>Enter the member’s Telegram ID to view their current balance and full recent transaction history.</p><input style={formInput} value={superMemberId} onChange={e=>setSuperMemberId(e.target.value)} placeholder="Telegram ID"/><button className="action-button" style={{marginTop:10}} onClick={()=>loadSuperMember()} disabled={superAdminLoading}>{superAdminLoading?"Loading member…":"Load member ledger"}</button>{superMember?.member && <div className="activity" style={{marginTop:12}}><div className="activity-info"><strong>{[superMember.member.first_name,superMember.member.last_name].filter(Boolean).join(" ")||"Pocketly member"}</strong><small>{superMember.member.username?"@"+superMember.member.username+" · ":""}ID: {superMember.member.telegram_id}</small></div><strong>{Number(superMember.member.points).toLocaleString()} PTS</strong></div>}{superMember?.transactions?.length===0 && <p>No wallet transactions found for this member.</p>}{superMember?.transactions?.map(t=><div className="activity" key={t.id}><div className="activity-info"><b>{t.transaction_type}</b><small>{t.reference_id||"No reference"} · {new Date(t.created_at).toLocaleString()}</small></div><strong>{Number(t.points)>0?"+":""}{t.points} PTS</strong></div>)}</div>
+      </div>}
+
+      
+{adminSection === "members" && <div style={{marginTop:18}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>{adminSection === "members" ? "Member directory" : "Wallet audit"}</h3><p style={{color:"#66748C",fontSize:13}}>{adminSection === "members" ? "Search members and inspect their account and wallet history. Read-only access." : "Read-only financial monitoring and balance reconciliation."}</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
+        {walletOverview?.metrics && <div className="admin-grid" style={{marginTop:14}}>
+          <div><small>Points in circulation</small><strong>{Number(walletOverview.metrics.pointsInCirculation).toLocaleString()} PTS</strong></div>
+          <div><small>Total rewards credited</small><strong>{Number(walletOverview.metrics.rewardsCredited).toLocaleString()} PTS</strong></div>
+          <div><small>Pending withdrawals</small><strong>{walletOverview.metrics.pendingWithdrawals} · {Number(walletOverview.metrics.pendingPoints).toLocaleString()} PTS</strong></div>
+          <div><small>Approved withdrawals</small><strong>{walletOverview.metrics.approvedWithdrawals} · {Number(walletOverview.metrics.approvedPoints).toLocaleString()} PTS</strong></div>
+          <div><small>Paid withdrawals</small><strong>{walletOverview.metrics.paidWithdrawals} · {Number(walletOverview.metrics.paidPoints).toLocaleString()} PTS</strong></div>
+          <div style={{border:walletOverview.metrics.discrepancies?"1px solid #54D9E8":undefined}}><small>Wallet discrepancies</small><strong>{walletOverview.metrics.discrepancies}</strong></div>
+        </div>}
+        <div className="balance" style={{marginTop:16}}>
+          <h3>Member directory search</h3><input style={formInput} value={walletSearch} onChange={e=>setWalletSearch(e.target.value)} placeholder="Search name, @username or Telegram ID"/>
+          <button className="action-button" style={{marginTop:10}} onClick={()=>{setSelectedWalletUser(null);loadWalletOverview(walletSearch);}}>Search directory</button>
+        </div>
+        {walletLoading && <p>Loading wallet records…</p>}
+        {(walletOverview?.users||[]).map(user=><button key={user.telegram_id} className="activity" onClick={()=>{setSelectedWalletUser(user);loadWalletOverview(walletSearch,user.telegram_id);}} style={{width:"100%",textAlign:"left",marginTop:8,border: user.difference!==0?"1px solid #54D9E8":undefined}}>
+          <div className="activity-info"><strong>{user.name} {user.username?("@"+user.username):""}</strong><small>ID: {user.telegram_id} · Balance: {user.points.toLocaleString()} PTS</small></div><b>{user.difference===0?"Balanced":(user.difference>0?"+":"")+user.difference.toLocaleString()+" PTS"}</b>
+        </button>)}
+        {selectedWalletUser && <div className="balance" style={{marginTop:14}}>
+          <h3>Member account</h3><p><strong>{selectedWalletUser.name}</strong> {selectedWalletUser.username ? "@"+selectedWalletUser.username : ""}</p><p>Telegram ID: <strong>{selectedWalletUser.telegram_id}</strong></p><p>Joined: <strong>{selectedWalletUser.created_at ? new Date(selectedWalletUser.created_at).toLocaleDateString() : "Not available"}</strong></p><p>Profile balance: <strong>{selectedWalletUser.points.toLocaleString()} PTS</strong></p><p>Ledger balance: <strong>{selectedWalletUser.ledger_balance.toLocaleString()} PTS</strong></p><p>Difference: <strong>{selectedWalletUser.difference.toLocaleString()} PTS</strong></p>
+          <h4 style={{marginTop:14}}>Recent transactions</h4>
+          {(walletOverview?.transactions||[]).length===0?<small>No ledger transactions found.</small>:(walletOverview.transactions||[]).map((tx,i)=><div key={tx.id||i} className="activity"><div className="activity-info"><strong>{tx.transaction_type.replace(/_/g," ")}</strong><small>{new Date(tx.created_at).toLocaleString()}</small></div><b>{Number(tx.points)>0?"+":""}{Number(tx.points).toLocaleString()} PTS</b></div>)}
+        </div>}
+        <p style={{fontSize:12,color:"#66748C",marginTop:12}}>This dashboard is read-only. It does not change member balances or transaction records.</p>
       </div>}
 
       {adminSection === "earning" && <div style={{marginTop:18}}>
