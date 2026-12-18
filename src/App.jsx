@@ -88,7 +88,7 @@ function App() {
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
-  useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); if (tab === "Admin") loadCheckinSettings(); }, [tab]);
+  useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); if (tab === "Admin" && isAdmin) loadCheckinSettings(); }, [tab, isAdmin]);
 
   useEffect(() => {
     if (!copySuccess) return;
