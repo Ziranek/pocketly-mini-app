@@ -1487,34 +1487,19 @@ function App() {
             <div className="tasks-fullscreen-wall">
               <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
               {taskProvider === "offerwallapi" && (
-                <div className="tasks-fullscreen-loading" style={{alignItems:"stretch",textAlign:"left",padding:"18px",overflowY:"auto"}}>
-                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
-                    <div><strong style={{fontSize:19}}>OfferwallAPI Tasks</strong><p style={{margin:"5px 0 0",fontSize:12,color:"#718096"}}>Complete the instructions and submit proof. Points are credited after advertiser approval.</p></div>
-                    <button className="action-button" onClick={loadOfferwallApiTasks} disabled={offerwallApiLoading}>{offerwallApiLoading?"Loading…":"Refresh"}</button>
-                  </div>
-                  {offerwallApiLoading && <p>Loading available tasks…</p>}
-                  {offerwallApiError && <p style={{color:"#c04455"}}>{offerwallApiError}</p>}
-                  {!offerwallApiLoading && !offerwallApiError && offerwallApiTasks.length===0 && <p>No tasks are available for your account right now. Check again later.</p>}
-                  {offerwallApiTasks.map(task=>(
-                    <div key={task.id} className="balance" style={{marginTop:12,padding:14}}>
-                      <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"flex-start"}}>
-                        <strong>{task.title}</strong><b style={{whiteSpace:"nowrap",color:"#6b4de6"}}>{task.reward} PTS</b>
-                      </div>
-                      <p style={{fontSize:13,color:"#718096",margin:"8px 0"}}>{task.description}</p>
-                      {task.instructions && <p style={{fontSize:13,lineHeight:1.5,whiteSpace:"pre-wrap"}}>{task.instructions}</p>}
-                      {task.targetUrl && <a href={task.targetUrl} target="_blank" rel="noreferrer" className="action-button" style={{display:"inline-block",marginTop:10}}>Open task ↗</a>}
-                      {task.url && !task.targetUrl && <a href={task.url} target="_blank" rel="noreferrer" className="action-button" style={{display:"inline-block",marginTop:10}}>Open task ↗</a>}
-                      {task.status==="pending" || task.status==="approved" ? <p style={{fontSize:12,color:"#6b4de6",marginTop:10}}> {task.status==="approved"?"Completed":"Proof submitted · Awaiting review"}</p> : (
-                        <>
-                          <label style={{...formLabel,display:"block",marginTop:12}}>{task.proofType==="URL"||task.proofType==="IMAGE_URL"?"Proof URL":"Your proof"}</label>
-                          <textarea style={{...formInput,minHeight:88,resize:"vertical"}} maxLength={task.proofType==="TEXT"?2000:2048} placeholder={task.proofType==="TEXT"?"Enter the requested proof…":"Paste your proof link…"} value={offerwallApiProofs[task.id]||""} onChange={e=>setOfferwallApiProofs(v=>({...v,[task.id]:e.target.value}))}/>
-                          <button className="action-button" style={{marginTop:10}} disabled={!!offerwallApiSubmitting[task.id]} onClick={()=>submitOfferwallApiProof(task)}>{offerwallApiSubmitting[task.id]?"Submitting…":"Submit proof"}</button>
-                          {offerwallApiNotice[task.id] && <p style={{fontSize:12,marginTop:8,color:"#6b4de6"}}>{offerwallApiNotice[task.id]}</p>}
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                telegramUser?.id ? (
+                  <iframe
+                    className="tasks-fullscreen-frame"
+                    title="OfferwallAPI tasks"
+                    src={"https://offerwallapi.com/offerwall/1c9cba94915c6c7c002629ffda7ca579/" + encodeURIComponent(String(telegramUser.id))}
+                    allow="notifications; clipboard-write"
+                    loading="eager"
+                    scrolling="yes"
+                    style={{width:"100%",height:"100%",minHeight:"700px",border:0}}
+                  />
+                ) : (
+                  <div className="tasks-fullscreen-loading"><strong>Verifying your Pocketly account…</strong></div>
+                )
               )}
               {taskProvider === "offerwall" && (
                 offerwallUrl ? (
@@ -2145,7 +2130,7 @@ function App() {
   }
 
   return (
-    <div className={`app${taskProvider === "offerwall" || taskProvider === "clix" ? " tasks-wall-open" : ""}`}>
+    <div className={`app${taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "offerwallapi" ? " tasks-wall-open" : ""}`}>
       <header className="topbar">
         <div className="logo">P</div>
         <div>
