@@ -61,7 +61,7 @@ async function handleOfferwallApiPostback(req, res) {
     const signature2 = params.get("signature2");
     const status = params.get("status") || "1";
     if (!subId || !transactionId || !rewardRaw || (!signature && !signature2)) return res.status(400).send("Missing required postback fields");
-    if (!/^[0-9]+(?:\\.[0-9]+)?$/.test(rewardRaw) || transactionId.length > 200 || subId.length > 200) return res.status(400).send("Invalid postback values");
+    if (!/^[0-9]+(?:\.[0-9]+)?$/.test(rewardRaw) || transactionId.length > 200 || subId.length > 200) return res.status(400).send("Invalid postback values");
 
     // Prefer HMAC-SHA256; retain MD5 fallback for legacy OfferwallAPI deliveries.
     const signedPayload = subId + transactionId + rewardRaw;
@@ -75,7 +75,7 @@ async function handleOfferwallApiPostback(req, res) {
     // Test deliveries must never credit a real wallet.
     if (params.get("debug") === "1" || subId === "test_user" || transactionId.startsWith("test-")) return res.status(200).send("ok");
 
-    if (!/^\\d{1,20}$/.test(subId)) return res.status(400).send("Invalid user ID");
+    if (!/^[0-9]{1,20}$/.test(subId)) return res.status(400).send("Invalid user ID");
     const telegramId = Number(subId);
     if (!Number.isSafeInteger(telegramId) || telegramId <= 0) return res.status(400).send("Invalid user ID");
     const payoutUsd = Number(params.get("payout") || params.get("payout_usd") || "0");
@@ -150,7 +150,7 @@ export default async function handler(req, res) {
       if (member?.is_suspended) return res.status(403).json({ success: false, error: "Your account is suspended." });
       const forwarded = req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] || "";
       const userIp = String(Array.isArray(forwarded) ? forwarded[0] : forwarded).split(",")[0].trim();
-      if (!/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(userIp)) return res.status(400).json({ success: false, error: "We could not verify your network address. Please try again." });
+      if (!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(userIp)) return res.status(400).json({ success: false, error: "We could not verify your network address. Please try again." });
       const endpoint = `https://offerwallapi.com/task-api/${encodeURIComponent(apiKey)}/${encodeURIComponent(String(user.id))}/${encodeURIComponent(userIp)}`;
       if (req.body.action === "offerwallapi-task-feed") {
         const response = await fetch(endpoint, { headers: { Authorization: `Bearer ${bearer}` }, signal: AbortSignal.timeout(15000) });
