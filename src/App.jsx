@@ -279,9 +279,7 @@ function App() {
     if (!tg?.initData || !isAdmin) return;
     setCheckinSettingsLoading(true);
     try {
-      const response = await fetch("/api/admin-checkin", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,action:"get"}) });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load check-in rewards.");
+      const result = await taskRequest("checkin-settings-get");
       setCheckinRewardsDraft(result.dayRewards);
       setCheckin(v => ({...v, dayRewards:result.dayRewards}));
     } catch(error) { notify(error.message || "Unable to load check-in rewards."); }
@@ -297,9 +295,7 @@ function App() {
     }
     setCheckinSettingsSaving(true);
     try {
-      const response = await fetch("/api/admin-checkin", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,action:"save",dayRewards:values}) });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Unable to save rewards.");
+      const result = await taskRequest("checkin-settings-save", {dayRewards:values});
       setCheckinRewardsDraft(result.dayRewards);
       setCheckin(v => ({...v, dayRewards:result.dayRewards}));
       notify("Seven daily check-in rewards saved. New claims will use these amounts.");
