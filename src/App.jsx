@@ -86,6 +86,9 @@ function App() {
   const [walletLoading, setWalletLoading] = useState(false);
   const [adminFilter, setAdminFilter] = useState("all");
   const [adminSection, setAdminSection] = useState("overview");
+  const [creatorBadgeNote, setCreatorBadgeNote] = useState("");
+  const [creatorBadgeHolders, setCreatorBadgeHolders] = useState([]);
+  const [creatorBadgeLoading, setCreatorBadgeLoading] = useState(false);
   const [myWithdrawals, setMyWithdrawals] = useState([]);
   const [myWithdrawalsLoading, setMyWithdrawalsLoading] = useState(false);
   const [activityItems, setActivityItems] = useState([]);
@@ -237,6 +240,7 @@ function App() {
     catch (error) { notify(error.message); }
     finally { setSuperAdminLoading(false); }
   };
+  const loadCreatorBadges = async () => { setCreatorBadgeLoading(true); try { const result=await superAdminRequest("creator-badges"); setCreatorBadgeHolders(result.badges||[]); } catch(error){notify(error.message);} finally{setCreatorBadgeLoading(false);} };
   const loadSuperMember = async (id = superMemberId) => {
     if (!id.trim()) { notify("Enter a Telegram ID first."); return; }
     setSuperAdminLoading(true);
@@ -1161,7 +1165,7 @@ function App() {
     return (
     <section className="section admin-dashboard">
       <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
-      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet"],["earning","Earning controls"],["withdrawals","Withdrawals"],["platform","Platform"],["broadcast","Broadcast"],["audit","Audit log"],["tasks","Tasks"],["submissions","Submissions"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>{setAdminSection(key);if(["overview","platform","earning","withdrawals"].includes(key))loadSuperAdminOverview();if(key==="audit")superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message));}}>{label}</button>)}</div>
+      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet"],["earning","Earning controls"],["withdrawals","Withdrawals"],["platform","Platform"],["broadcast","Broadcast"],["creator-badges","Creator badges"],["audit","Audit log"],["tasks","Tasks"],["submissions","Submissions"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>{setAdminSection(key);if(["overview","platform","earning","withdrawals"].includes(key))loadSuperAdminOverview();if(key==="audit")superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message));if(key==="creator-badges")loadCreatorBadges();}}>{label}</button>)}</div>
       {adminSection === "overview" && <div style={{marginTop:18}}>
         <div className="admin-grid">
           <div><small>Total members</small><strong>{superAdminData?.metrics?.members ?? "—"}</strong></div>
@@ -1186,6 +1190,7 @@ function App() {
           <h4>Withdrawals</h4>{superMember.withdrawals.map(w=><p key={w.id}>#{w.id} · {w.points} PTS · {w.status} · {w.payout_method}</p>)}
           <h4>Reward events</h4>{superMember.rewardEvents.slice(0,15).map(e=><p key={e.event_id}>{e.event_id} · {e.points} PTS · {e.status}</p>)}
           <h4>Recent wallet activity</h4>{superMember.transactions.slice(0,20).map(t=><p key={t.id}>{t.transaction_type} · {Number(t.points)>0?"+":""}{t.points} PTS · {new Date(t.created_at).toLocaleString()}</p>)}
+          <div className="balance" style={{marginTop:14}}><h4>✦ Pocketly Creator Badge</h4><p style={{color:"#66748C",fontSize:13}}>Exclusive recognition only; no points or withdrawal privileges are attached.</p><label style={formLabel}>Recognition note (optional)</label><input style={formInput} value={creatorBadgeNote} onChange={e=>setCreatorBadgeNote(e.target.value)} maxLength={300} placeholder="e.g. Launch community partner"/>{superMember.creatorBadge?<><p><b style={{color:"#6338C8"}}>✦ POCKETLY CREATOR</b> · Since {new Date(superMember.creatorBadge.awarded_at).toLocaleDateString()}</p><button className="action-button" style={{background:"#B42318"}} disabled={superAdminLoading} onClick={()=>runSuperAdminAction("revoke-creator-badge",{telegramId:String(superMember.member.telegram_id)},"Revoke this member's Creator Badge?")}>Revoke Creator Badge</button></>:<button className="action-button" disabled={superAdminLoading} onClick={()=>runSuperAdminAction("award-creator-badge",{telegramId:String(superMember.member.telegram_id),note:creatorBadgeNote},"Award the exclusive Pocketly Creator Badge?")}>✦ Award Creator Badge</button>}</div>
           <label style={formLabel}>Reason for suspension (minimum 5 characters)</label><input style={formInput} value={suspensionReason} onChange={e=>setSuspensionReason(e.target.value)} placeholder="Explain the policy or risk issue"/>
           {superMember.member.is_suspended
             ? <button className="action-button" style={{marginTop:10}} disabled={superAdminLoading} onClick={()=>runSuperAdminAction("reactivate",{telegramId:String(superMember.member.telegram_id)},"Reactivate this member's Pocketly account?")}>Reactivate account</button>
@@ -1274,6 +1279,7 @@ function App() {
           {broadcastProgress && <p style={{marginTop:10}}>Processed: {broadcastProgress.processed} · Sent: {broadcastProgress.sent} · Failed: {broadcastProgress.failed}{broadcastRunning?" · In progress":""}</p>}
         </div>
       </div>}
+      {adminSection === "creator-badges" && <div style={{marginTop:18}}><div className="balance"><div style={{display:"flex",justifyContent:"space-between",gap:8}}><div><h3>✦ Pocketly Creator Badge holders</h3><p style={{color:"#66748C",fontSize:13}}>Manage selected creators and community partners.</p></div><button className="action-button" onClick={loadCreatorBadges} disabled={creatorBadgeLoading}>{creatorBadgeLoading?"Loading…":"Refresh"}</button></div><div style={{display:"inline-flex",padding:"7px 13px",borderRadius:20,background:"#F1EAFE",color:"#6338C8",fontWeight:800,marginTop:8}}>✦ POCKETLY CREATOR</div><h4>{creatorBadgeHolders.length} badge holder{creatorBadgeHolders.length===1?"":"s"}</h4>{creatorBadgeHolders.length===0?<p>No badges awarded yet. Search for a member in Members to award the first one.</p>:creatorBadgeHolders.map(b=><div className="activity" key={b.telegram_id} style={{marginTop:8}}><div className="activity-info"><strong>{b.profile?[b.profile.first_name,b.profile.last_name].filter(Boolean).join(" ")||"Pocketly member":"Pocketly member"} {b.profile?.username?"@"+b.profile.username:""}</strong><small>ID: {b.telegram_id} · {new Date(b.awarded_at).toLocaleDateString()}{b.note?" · "+b.note:""}</small></div><button className="action-button" style={{background:"#B42318"}} onClick={()=>runSuperAdminAction("revoke-creator-badge",{telegramId:String(b.telegram_id)},"Revoke this Creator Badge?").then(loadCreatorBadges)} disabled={superAdminLoading}>Revoke</button></div>)}</div></div>}
       {adminSection === "audit" && <div style={{marginTop:18}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Admin action log</h3><button className="action-button" onClick={()=>superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message))}>Refresh</button></div>{adminLogs.map(log=><div className="balance" key={log.id} style={{marginTop:8}}><b>{log.action.replace(/_/g," ")}</b><small>{new Date(log.created_at).toLocaleString()} · Admin {log.admin_telegram_id}</small><p>Target: {log.target_telegram_id||"Platform"}</p><pre>{JSON.stringify(log.details,null,2)}</pre></div>)}</div>}
       {adminSection === "tasks" && <>
       <div className="balance" style={{marginTop:18}}>
