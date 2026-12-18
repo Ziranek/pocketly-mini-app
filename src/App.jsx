@@ -111,7 +111,14 @@ function App() {
   const [offerwallUrl, setOfferwallUrl] = useState("");
   const [offerwallLoading, setOfferwallLoading] = useState(false);
   const [offerwallError, setOfferwallError] = useState("");
-  const [taskProvider, setTaskProvider] = useState(""); 
+  const [taskProvider, setTaskProvider] = useState("");
+  const [offerwallApiTasks, setOfferwallApiTasks] = useState([]);
+  const [offerwallApiLoading, setOfferwallApiLoading] = useState(false);
+  const [offerwallApiError, setOfferwallApiError] = useState("");
+  const [offerwallApiProofs, setOfferwallApiProofs] = useState({});
+  const [offerwallApiSubmitting, setOfferwallApiSubmitting] = useState({});
+  const [offerwallApiNotice, setOfferwallApiNotice] = useState({});
+ 
   const [superAdminData, setSuperAdminData] = useState(null);
   const [superAdminLoading, setSuperAdminLoading] = useState(false);
   const [superMember, setSuperMember] = useState(null);
@@ -359,6 +366,33 @@ function App() {
     } finally {
       setOfferwallLoading(false);
     }
+  };
+
+  const loadOfferwallApiTasks = async () => {
+    const initData = window.Telegram?.WebApp?.initData;
+    if (!initData) { setOfferwallApiError("Open Pocketly inside Telegram to view partner tasks."); return; }
+    setOfferwallApiLoading(true); setOfferwallApiError("");
+    try {
+      const response = await fetch("/api/withdraw", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData,action:"offerwallapi-task-feed"}) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load OfferwallAPI tasks.");
+      setOfferwallApiTasks(result.tasks || []);
+    } catch(error) { setOfferwallApiError(error.message || "Unable to load tasks."); }
+    finally { setOfferwallApiLoading(false); }
+  };
+
+  const submitOfferwallApiProof = async (task) => {
+    const proof = String(offerwallApiProofs[task.id] || "").trim();
+    if (!proof) { setOfferwallApiNotice(v=>({...v,[task.id]:"Please enter your proof first."})); return; }
+    setOfferwallApiSubmitting(v=>({...v,[task.id]:true})); setOfferwallApiNotice(v=>({...v,[task.id]:""}));
+    try {
+      const response = await fetch("/api/withdraw", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:window.Telegram?.WebApp?.initData,action:"offerwallapi-task-submit",taskId:task.id,proof,ticket:task.ticket}) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not submit proof.");
+      setOfferwallApiNotice(v=>({...v,[task.id]:"Submitted for review. Rewards are added only after approval."}));
+      setOfferwallApiTasks(items=>items.map(item=>item.id===task.id?{...item,status:"pending"}:item));
+    } catch(error) { setOfferwallApiNotice(v=>({...v,[task.id]:error.message || "Submission failed."})); }
+    finally { setOfferwallApiSubmitting(v=>({...v,[task.id]:false})); }
   };
 
   const loadTasks = async () => {
@@ -1405,11 +1439,12 @@ function App() {
         { id: "community", title: "Pocketly Community Tasks", description: "Complete community activities and submit proof for review.", icon: "target", tag: "POCKETLY TASKS" },
         { id: "offerwall", title: "Offerwall.me", description: "Discover surveys, apps, offers and other verified earning opportunities.", icon: "globe", tag: "PARTNER OFFERS" },
         { id: "clix", title: "ClixWall", description: "Explore more partner offers and earn when conversions are verified.", icon: "sparkles", tag: "OFFER PARTNER" },
+        { id: "offerwallapi", title: "OfferwallAPI", description: "Complete advertiser tasks and submit proof for review to earn points.", icon: "target", tag: "MICROTASKS" },
       ];
       const selectedProvider = providerCards.find(item => item.id === taskProvider);
       return (
         <section className="section rewards-page tasks-hub">
-          {!(taskProvider === "offerwall" || taskProvider === "clix") && (
+          {!(taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "offerwallapi") && (
             <>
           {!taskProvider && <button className="section-back-link" onClick={() => setTab("Earn")}>← Back to Earn</button>}
           <div className="tasks-heading">
@@ -1448,9 +1483,39 @@ function App() {
           )}
             </>
           )}
-          {(taskProvider === "offerwall" || taskProvider === "clix") && (
+          {(taskProvider === "offerwall" || taskProvider === "clix" || taskProvider === "offerwallapi") && (
             <div className="tasks-fullscreen-wall">
               <button type="button" className="tasks-fullscreen-back" onClick={() => setTaskProvider("")}>← Back</button>
+              {taskProvider === "offerwallapi" && (
+                <div className="tasks-fullscreen-loading" style={{alignItems:"stretch",textAlign:"left",padding:"18px",overflowY:"auto"}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
+                    <div><strong style={{fontSize:19}}>OfferwallAPI Tasks</strong><p style={{margin:"5px 0 0",fontSize:12,color:"#718096"}}>Complete the instructions and submit proof. Points are credited after advertiser approval.</p></div>
+                    <button className="action-button" onClick={loadOfferwallApiTasks} disabled={offerwallApiLoading}>{offerwallApiLoading?"Loading…":"Refresh"}</button>
+                  </div>
+                  {offerwallApiLoading && <p>Loading available tasks…</p>}
+                  {offerwallApiError && <p style={{color:"#c04455"}}>{offerwallApiError}</p>}
+                  {!offerwallApiLoading && !offerwallApiError && offerwallApiTasks.length===0 && <p>No tasks are available for your account right now. Check again later.</p>}
+                  {offerwallApiTasks.map(task=>(
+                    <div key={task.id} className="balance" style={{marginTop:12,padding:14}}>
+                      <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"flex-start"}}>
+                        <strong>{task.title}</strong><b style={{whiteSpace:"nowrap",color:"#6b4de6"}}>{task.reward} PTS</b>
+                      </div>
+                      <p style={{fontSize:13,color:"#718096",margin:"8px 0"}}>{task.description}</p>
+                      {task.instructions && <div style={{fontSize:13,lineHeight:1.5}} dangerouslySetInnerHTML={{__html:task.instructions}} />}
+                      {task.targetUrl && <a href={task.targetUrl} target="_blank" rel="noreferrer" className="action-button" style={{display:"inline-block",marginTop:10}}>Open task ↗</a>}
+                      {task.url && !task.targetUrl && <a href={task.url} target="_blank" rel="noreferrer" className="action-button" style={{display:"inline-block",marginTop:10}}>Open task ↗</a>}
+                      {task.status==="pending" || task.status==="approved" ? <p style={{fontSize:12,color:"#6b4de6",marginTop:10}}> {task.status==="approved"?"Completed":"Proof submitted · Awaiting review"}</p> : (
+                        <>
+                          <label style={{...formLabel,display:"block",marginTop:12}}>{task.proofType==="URL"||task.proofType==="IMAGE_URL"?"Proof URL":"Your proof"}</label>
+                          <textarea style={{...formInput,minHeight:88,resize:"vertical"}} maxLength={task.proofType==="TEXT"?2000:2048} placeholder={task.proofType==="TEXT"?"Enter the requested proof…":"Paste your proof link…"} value={offerwallApiProofs[task.id]||""} onChange={e=>setOfferwallApiProofs(v=>({...v,[task.id]:e.target.value}))}/>
+                          <button className="action-button" style={{marginTop:10}} disabled={!!offerwallApiSubmitting[task.id]} onClick={()=>submitOfferwallApiProof(task)}>{offerwallApiSubmitting[task.id]?"Submitting…":"Submit proof"}</button>
+                          {offerwallApiNotice[task.id] && <p style={{fontSize:12,marginTop:8,color:"#6b4de6"}}>{offerwallApiNotice[task.id]}</p>}
+                        </>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
               {taskProvider === "offerwall" && (
                 offerwallUrl ? (
                   <iframe className="tasks-fullscreen-frame" title="Offerwall.me earning offers" src={offerwallUrl} allow="clipboard-write" loading="eager" />
