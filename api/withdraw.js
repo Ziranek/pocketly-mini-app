@@ -137,6 +137,43 @@ export default async function handler(req, res) {
       });
     }
 
+    if (req.body?.action === "offerwallapi-task-feed" || req.body?.action === "offerwallapi-task-submit") {
+      const apiKey = process.env.OFFERWALLAPI_API_KEY;
+      const bearer = process.env.OFFERWALLAPI_BEARER_TOKEN;
+      if (!apiKey || !bearer) return res.status(503).json({ success: false, error: "OfferwallAPI is not fully configured." });
+      const { data: member, error: memberError } = await supabase.from("profiles").select("is_suspended").eq("telegram_id", user.id).maybeSingle();
+      if (memberError) throw memberError;
+      if (member?.is_suspended) return res.status(403).json({ success: false, error: "Your account is suspended." });
+      const forwarded = req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] || "";
+      const userIp = String(Array.isArray(forwarded) ? forwarded[0] : forwarded).split(",")[0].trim();
+      if (!/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(userIp)) return res.status(400).json({ success: false, error: "We could not verify your network address. Please try again." });
+      const endpoint = `https://offerwallapi.com/task-api/${encodeURIComponent(apiKey)}/${encodeURIComponent(String(user.id))}/${encodeURIComponent(userIp)}`;
+      if (req.body.action === "offerwallapi-task-feed") {
+        const response = await fetch(endpoint, { headers: { Authorization: `Bearer ${bearer}` }, signal: AbortSignal.timeout(15000) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.status) !== "200") {
+          console.error("OfferwallAPI task feed:", response.status, result.message || "Unknown response");
+          return res.status(response.status >= 400 && response.status < 600 ? response.status : 502).json({ success: false, error: result.message || "Could not load partner tasks." });
+        }
+        return res.status(200).json({ success: true, tasks: Array.isArray(result.data) ? result.data : [] });
+      }
+      const taskId = String(req.body.taskId || "").trim();
+      const proof = String(req.body.proof || "").trim();
+      const ticket = typeof req.body.ticket === "string" ? req.body.ticket : "";
+      if (!taskId || taskId.length > 200 || !proof || proof.length > 2000) return res.status(400).json({ success: false, error: "Enter the required proof before submitting." });
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${bearer}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ taskId, proof, ...(ticket ? { ticket } : {}) }),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.status) !== "200") {
+        return res.status(response.status >= 400 && response.status < 600 ? response.status : 400).json({ success: false, error: result.message || "Task proof could not be submitted." });
+      }
+      return res.status(200).json({ success: true, message: result.message || "Submitted for review." });
+    }
+
     if (req.body?.action === "bank-details") {
       const db = supabase;
       if (req.body.operation === "load") {
