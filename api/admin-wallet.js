@@ -87,6 +87,29 @@ export default async function handler(req,res){
        await audit(supabase,admin.id,"setting_updated",null,{key,before:before?.value??null,after:value});
        return res.status(200).json({success:true,key,value});
       }
+      if(action==="broadcast-batch") {
+       const message=String(req.body?.message||"").trim();
+       const offset=Number(req.body?.offset||0);
+       if(message.length<1||message.length>4096)return res.status(400).json({success:false,error:"Message must be between 1 and 4096 characters."});
+       if(!Number.isSafeInteger(offset)||offset<0)return res.status(400).json({success:false,error:"Invalid broadcast position."});
+       const {data:recipients,error:recipientError}=await supabase.from("profiles").select("telegram_id").order("telegram_id",{ascending:true}).range(offset,offset+9);
+       if(recipientError)throw recipientError;
+       const rows=recipients||[];
+       let sent=0,failed=0;
+       for(const recipient of rows) {
+        try {
+         const response=await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({chat_id:recipient.telegram_id,text:message,disable_web_page_preview:false}),
+          signal:AbortSignal.timeout(8000)
+         });
+         const result=await response.json().catch(()=>({}));
+         if(response.ok&&result.ok)sent++;else failed++;
+        } catch { failed++; }
+       }
+       await audit(supabase,admin.id,"telegram_broadcast_batch",null,{offset,processed:rows.length,sent,failed});
+       return res.status(200).json({success:true,processed:rows.length,sent,failed,nextOffset:offset+rows.length,hasMore:rows.length===10});
+      }
       if(action==="announce") {
        const title=String(req.body?.title||"").trim(),message=String(req.body?.message||"").trim();
        if(title.length<3||title.length>100||message.length<5||message.length>2000)return res.status(400).json({success:false,error:"Announcement title or message is invalid"});
