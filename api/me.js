@@ -141,7 +141,11 @@ export default async function handler(req, res) {
       const claimedToday = last?.checkin_date === today;
       const yesterday = new Date(Date.parse(today + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
       const streak = last && (claimedToday || last.checkin_date === yesterday) ? Number(last.streak_day) : 0;
-      return res.status(200).json({ success: true, streak, claimedToday });
+      const { data: rewardSetting } = await supabase.from("platform_settings").select("value").eq("key","checkin_day_rewards").maybeSingle();
+      const configuredRewards = Array.isArray(rewardSetting?.value) && rewardSetting.value.length === 7 && rewardSetting.value.every(v => Number.isSafeInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 100000)
+        ? rewardSetting.value.map(Number)
+        : [5,10,15,20,25,30,50];
+      return res.status(200).json({ success: true, streak, claimedToday, dayRewards: configuredRewards });
     }
 
     if (req.body?.action === "claim_checkin") {
