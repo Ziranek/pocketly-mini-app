@@ -58,26 +58,30 @@ async function handleOfferwallApiPostback(req, res) {
     const transactionId = params.get("transId") || params.get("transid") || params.get("transaction_id") || params.get("transactionid");
     const rewardRaw = params.get("reward");
     const signature = params.get("signature") || params.get("hash");
+    const signature2 = params.get("signature2");
     const status = params.get("status") || "1";
-    if (!subId || !transactionId || !rewardRaw || !signature) return res.status(400).send("Missing required postback fields");
-    if (!/^[0-9]+(?:\.[0-9]+)?$/.test(rewardRaw) || transactionId.length > 200 || subId.length > 200) return res.status(400).send("Invalid postback values");
+    if (!subId || !transactionId || !rewardRaw || (!signature && !signature2)) return res.status(400).send("Missing required postback fields");
+    if (!/^[0-9]+(?:\\.[0-9]+)?$/.test(rewardRaw) || transactionId.length > 200 || subId.length > 200) return res.status(400).send("Invalid postback values");
 
-    // Signature format shown in the OfferwallAPI publisher dashboard.
-    const expected = crypto.createHash("md5").update(subId + transactionId + rewardRaw + secret).digest("hex");
-    if (!safeEqual(signature, expected)) return res.status(403).send("Invalid signature");
-
-    // OfferwallAPI's dashboard test uses test_user and must never credit a wallet.
-    if (subId === "test_user" || transactionId.startsWith("test-")) return res.status(200).send("ok");
-
-    if (!/^\d{1,20}$/.test(subId)) return res.status(400).send("Invalid user ID");
-    const telegramId = Number(subId);
-    if (!Number.isSafeInteger(telegramId) || telegramId <= 0) return res.status(400).send("Invalid user ID");
+    // Prefer HMAC-SHA256; retain MD5 fallback for legacy OfferwallAPI deliveries.
+    const signedPayload = subId + transactionId + rewardRaw;
+    const expectedHmac = crypto.createHmac("sha256", secret).update(signedPayload).digest("hex");
+    const validHmac = signature2 && safeEqual(signature2, expectedHmac);
+    const expectedMd5 = crypto.createHash("md5").update(signedPayload + secret).digest("hex");
+    const validMd5 = signature && safeEqual(signature, expectedMd5);
+    if (!validHmac && !validMd5) return res.status(403).send("Invalid signature");
     if (!["1", "2"].includes(status)) return res.status(400).send("Invalid status");
 
+    // Test deliveries must never credit a real wallet.
+    if (params.get("debug") === "1" || subId === "test_user" || transactionId.startsWith("test-")) return res.status(200).send("ok");
+
+    if (!/^\\d{1,20}$/.test(subId)) return res.status(400).send("Invalid user ID");
+    const telegramId = Number(subId);
+    if (!Number.isSafeInteger(telegramId) || telegramId <= 0) return res.status(400).send("Invalid user ID");
     const payoutUsd = Number(params.get("payout") || params.get("payout_usd") || "0");
     if (!Number.isFinite(payoutUsd) || payoutUsd < 0) return res.status(400).send("Invalid payout");
-    const points = Math.round(Number(rewardRaw));
-    if (!Number.isSafeInteger(points) || points <= 0 || points > 100000000) return res.status(400).send("Invalid reward");
+    const points = Number(rewardRaw);
+    if (!Number.isFinite(points) || points <= 0 || points > 100000000 || !Number.isInteger(points * 100)) return res.status(400).send("Invalid reward");
 
     const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false }
