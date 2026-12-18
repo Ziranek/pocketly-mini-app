@@ -44,6 +44,7 @@ function App() {
   const [withdrawLoading, setWithdrawLoading] = useState(false);
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
+  const [creatorBadge, setCreatorBadge] = useState(null);
   const [adsUsedToday, setAdsUsedToday] = useState(0);
   const [earningSettings, setEarningSettings] = useState({ ad_reward_points: 10, daily_ad_limit: 20 });
   const adRewardPoints = Math.max(0, Number(earningSettings.ad_reward_points) || 0);
@@ -844,6 +845,7 @@ function App() {
           setAnnouncements(Array.isArray(result.announcements) ? result.announcements : []);
           setAnnouncementsLoading(false);
           setPoints(Number(result.profile.points) || 0);
+          setCreatorBadge(result.creatorBadge || null);
           setAdsUsedToday(Number(result.adsUsedToday) || 0);
           if (result.earningSettings) setEarningSettings({ ad_reward_points:Number(result.earningSettings.ad_reward_points ?? 10), daily_ad_limit:Number(result.earningSettings.daily_ad_limit ?? 20) });
           updateReferralData(result);
@@ -2009,6 +2011,7 @@ function App() {
             </div>
             <h2>{profileName}</h2>
             <p className="profile-username">{username ? `@${username}` : "Telegram username unavailable"}</p>
+            {creatorBadge && <div className="pocketly-creator-public-badge" title="Official Pocketly Creator recognition">✦ POCKETLY CREATOR</div>}
             <div className="profile-verified-line"><PocketIcon name="shield" size={14} /> Connected through Telegram</div>
           </div>
 
