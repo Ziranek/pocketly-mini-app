@@ -107,12 +107,22 @@ export default async function handler(req, res) {
       const membershipResponse = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getChatMember?chat_id=@pocketlyearn&user_id=${user.id}`, { signal: AbortSignal.timeout(10000) });
       const membershipResult = await membershipResponse.json();
       if (!membershipResponse.ok || !membershipResult.ok) {
-        console.error("Pocketly channel membership check:", membershipResult.description || membershipResponse.status);
-        return res.status(503).json({ success: false, error: "Channel verification is temporarily unavailable. Please try again shortly." });
+        const description = String(membershipResult.description || "Telegram membership lookup failed");
+        console.error("Pocketly channel membership check:", description);
+        const lower = description.toLowerCase();
+        let message = "Telegram could not check your membership. Please retry in a moment.";
+        if (lower.includes("chat_admin_required") || lower.includes("not enough rights")) {
+          message = "Pocketly's verification bot needs administrator access in @pocketlyearn. Contact support so the bot can be added as an admin.";
+        } else if (lower.includes("chat not found")) {
+          message = "Telegram cannot find @pocketlyearn. The channel username or bot access needs to be corrected.";
+        } else if (lower.includes("user not found") || lower.includes("user_id_invalid")) {
+          message = "Telegram could not find this account in the channel. Join @pocketlyearn using this same Telegram account, then retry.";
+        }
+        return res.status(503).json({ success: false, error: message });
       }
       const status = membershipResult.result?.status;
       const isMember = ["member", "administrator", "creator"].includes(status) || (status === "restricted" && membershipResult.result?.is_member === true);
-      return res.status(200).json({ success: true, isMember });
+      return res.status(200).json({ success: true, isMember, status: status || "unknown" });
     }
 
     if (req.body?.action === "announcements") {
