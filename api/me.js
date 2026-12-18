@@ -66,9 +66,9 @@ export default async function handler(req, res) {
       SUPABASE_SERVICE_ROLE_KEY
     } = process.env;
 
-    if (!TELEGRAM_BOT_TOKEN || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    if (!TELEGRAM_BOT_TOKEN) {
       return res.status(500).json({
-        error: "Server configuration is incomplete"
+        error: "Telegram bot configuration is incomplete"
       });
     }
 
@@ -92,17 +92,6 @@ export default async function handler(req, res) {
       });
     }
 
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_SERVICE_ROLE_KEY,
-      {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false
-        }
-      }
-    );
-
     if (req.body?.action === "channel-status") {
       const membershipResponse = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getChatMember?chat_id=@pocketlyearn&user_id=${user.id}`, { signal: AbortSignal.timeout(10000) });
       const membershipResult = await membershipResponse.json();
@@ -124,6 +113,23 @@ export default async function handler(req, res) {
       const isMember = ["member", "administrator", "creator"].includes(status) || (status === "restricted" && membershipResult.result?.is_member === true);
       return res.status(200).json({ success: true, isMember, status: status || "unknown" });
     }
+
+    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+      return res.status(500).json({
+        error: "Database configuration is incomplete"
+      });
+    }
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_SERVICE_ROLE_KEY,
+      {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false
+        }
+      }
+    );
 
     if (req.body?.action === "announcements") {
       const { data, error } = await supabase.from("platform_announcements")
