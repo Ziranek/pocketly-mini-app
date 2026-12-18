@@ -1501,7 +1501,7 @@ function App() {
                         <strong>{task.title}</strong><b style={{whiteSpace:"nowrap",color:"#6b4de6"}}>{task.reward} PTS</b>
                       </div>
                       <p style={{fontSize:13,color:"#718096",margin:"8px 0"}}>{task.description}</p>
-                      {task.instructions && <div style={{fontSize:13,lineHeight:1.5}} dangerouslySetInnerHTML={{__html:task.instructions}} />}
+                      {task.instructions && <p style={{fontSize:13,lineHeight:1.5,whiteSpace:"pre-wrap"}}>{task.instructions}</p>}
                       {task.targetUrl && <a href={task.targetUrl} target="_blank" rel="noreferrer" className="action-button" style={{display:"inline-block",marginTop:10}}>Open task ↗</a>}
                       {task.url && !task.targetUrl && <a href={task.url} target="_blank" rel="noreferrer" className="action-button" style={{display:"inline-block",marginTop:10}}>Open task ↗</a>}
                       {task.status==="pending" || task.status==="approved" ? <p style={{fontSize:12,color:"#6b4de6",marginTop:10}}> {task.status==="approved"?"Completed":"Proof submitted · Awaiting review"}</p> : (
