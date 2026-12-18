@@ -2011,7 +2011,7 @@ function App() {
             </div>
             <h2>{profileName}</h2>
             <p className="profile-username">{username ? `@${username}` : "Telegram username unavailable"}</p>
-            {creatorBadge && <div className="pocketly-creator-public-badge" title="Official Pocketly Creator recognition">✦ POCKETLY CREATOR</div>}
+            {creatorBadge && <div title="Official Pocketly Creator recognition" style={{display:"inline-flex",alignItems:"center",gap:6,marginTop:9,padding:"7px 12px",borderRadius:999,background:"linear-gradient(110deg,#F0E9FF,#E3D7FF)",border:"1px solid #CBB8FF",color:"#5931B5",fontSize:11,fontWeight:900,letterSpacing:".8px",boxShadow:"0 4px 14px rgba(89,49,181,.12)"}}>✦ POCKETLY CREATOR</div>}
             <div className="profile-verified-line"><PocketIcon name="shield" size={14} /> Connected through Telegram</div>
           </div>
 
