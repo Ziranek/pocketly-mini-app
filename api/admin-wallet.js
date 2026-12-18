@@ -54,7 +54,8 @@ export default async function handler(req,res){
        if(tx.length>=30){const recent=tx.filter(x=>Date.now()-new Date(x.created_at).getTime()<3600000);if(recent.length>=20)suspicious.push("20 or more wallet transactions in the last hour");}
        const duplicateRefs=tx.filter(x=>!x.reference_id);
        if(duplicateRefs.length)suspicious.push("Wallet transactions missing reference IDs");
-       return res.status(200).json({success:true,member:profile.data,transactions:tx,referrals:referrals.data||[],referredBy:referredBy||null,withdrawals:withdrawals.data||[],rewardEvents:events.data||[],submissions:submissions.data||[],suspicious});
+        const {data:creatorBadge,error:creatorBadgeError}=await supabase.from("pocketly_creator_badges").select("telegram_id,awarded_by,awarded_at,note").eq("telegram_id",id).maybeSingle();if(creatorBadgeError)throw creatorBadgeError;
+       return res.status(200).json({success:true,member:profile.data,creatorBadge:creatorBadge||null,transactions:tx,referrals:referrals.data||[],referredBy:referredBy||null,withdrawals:withdrawals.data||[],rewardEvents:events.data||[],submissions:submissions.data||[],suspicious});
       }
       if(action==="creator-badges") {
        const {data,error}=await supabase.from("pocketly_creator_badges").select("telegram_id,awarded_by,awarded_at,note").order("awarded_at",{ascending:false}).limit(500);if(error)throw error;
