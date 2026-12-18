@@ -22,6 +22,24 @@ export default async function handler(req,res) {
     const admin=Boolean(process.env.ADMIN_TELEGRAM_ID) && String(user.id)===String(process.env.ADMIN_TELEGRAM_ID);
     const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
     const {action}=req.body||{};
+    if(action==="checkin-settings-get"){
+      if(!admin)return res.status(403).json({success:false,error:"Admin access required"});
+      const {data,error}=await db.from("platform_settings").select("value").eq("key","checkin_day_rewards").maybeSingle();
+      if(error)throw error;
+      const values=Array.isArray(data?.value)&&data.value.length===7&&data.value.every(v=>Number.isSafeInteger(Number(v))&&Number(v)>=1&&Number(v)<=100000)
+        ? data.value.map(Number) : [5,10,15,20,25,30,50];
+      return res.status(200).json({success:true,dayRewards:values});
+    }
+    if(action==="checkin-settings-save"){
+      if(!admin)return res.status(403).json({success:false,error:"Admin access required"});
+      const values=req.body?.dayRewards;
+      if(!Array.isArray(values)||values.length!==7||values.some(v=>!Number.isSafeInteger(v)||v<1||v>100000))
+        return res.status(400).json({success:false,error:"Enter seven whole-number rewards between 1 and 100,000."});
+      const {error}=await db.from("platform_settings").upsert({key:"checkin_day_rewards",value:values,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:"key"});
+      if(error)throw error;
+      await db.from("admin_action_logs").insert({admin_telegram_id:user.id,action:"update_daily_checkin_rewards",details:{dayRewards:values}});
+      return res.status(200).json({success:true,dayRewards:values});
+    }
     if(action==="list"){
       const {data,error}=await db.from("tasks").select("id,title,platform,description,task_url,reward_points,task_limit,created_at").eq("is_active",true).eq("is_archived",false).order("created_at",{ascending:false});
       if(error) throw error;
