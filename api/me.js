@@ -425,9 +425,17 @@ export default async function handler(req, res) {
     }
     const earningSettings = Object.fromEntries((earningSettingRows || []).map(row => [row.key, Number(row.value)]));
 
+    const { data: creatorBadge, error: creatorBadgeError } = await supabase
+      .from("pocketly_creator_badges")
+      .select("awarded_at,note")
+      .eq("telegram_id", String(user.id))
+      .maybeSingle();
+    if (creatorBadgeError) console.error("Pocketly creator badge lookup:", creatorBadgeError.message);
+
     return res.status(200).json({
       success: true,
       profile,
+      creatorBadge: creatorBadge || null,
       announcements: activeAnnouncements || [],
       adsUsedToday: adsUsedToday || 0,
       earningSettings: {
