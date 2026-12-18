@@ -56,6 +56,22 @@ export default async function handler(req,res){
        if(duplicateRefs.length)suspicious.push("Wallet transactions missing reference IDs");
        return res.status(200).json({success:true,member:profile.data,transactions:tx,referrals:referrals.data||[],referredBy:referredBy||null,withdrawals:withdrawals.data||[],rewardEvents:events.data||[],submissions:submissions.data||[],suspicious});
       }
+      if(action==="creator-badges") {
+       const {data,error}=await supabase.from("pocketly_creator_badges").select("telegram_id,awarded_by,awarded_at,note").order("awarded_at",{ascending:false}).limit(500);if(error)throw error;
+       const ids=(data||[]).map(x=>x.telegram_id);let profiles=[];
+       if(ids.length){const result=await supabase.from("profiles").select("telegram_id,first_name,last_name,username").in("telegram_id",ids);if(result.error)throw result.error;profiles=result.data||[];}
+       const byId=new Map(profiles.map(p=>[String(p.telegram_id),p]));
+       return res.status(200).json({success:true,badges:(data||[]).map(b=>({...b,profile:byId.get(String(b.telegram_id))||null}))});
+      }
+      if(action==="award-creator-badge"||action==="revoke-creator-badge") {
+       const id=String(req.body?.telegramId||"").trim(),note=String(req.body?.note||"").trim().slice(0,300);
+       if(!/^\d{1,20}$/.test(id))return res.status(400).json({success:false,error:"Enter a valid Telegram ID."});
+       const {data:member,error:memberError}=await supabase.from("profiles").select("telegram_id").eq("telegram_id",id).maybeSingle();
+       if(memberError)throw memberError;if(!member)return res.status(404).json({success:false,error:"Pocketly member not found."});
+       if(action==="award-creator-badge"){const {data,error}=await supabase.from("pocketly_creator_badges").upsert({telegram_id:id,awarded_by:admin.id,awarded_at:new Date().toISOString(),note},{onConflict:"telegram_id"}).select().single();if(error)throw error;await audit(supabase,admin.id,"creator_badge_awarded",Number(id),{note});return res.status(200).json({success:true,badge:data,message:"Pocketly Creator Badge awarded."});}
+       const {data,error}=await supabase.from("pocketly_creator_badges").delete().eq("telegram_id",id).select("telegram_id").maybeSingle();if(error)throw error;if(!data)return res.status(404).json({success:false,error:"This member does not have a Creator Badge."});
+       await audit(supabase,admin.id,"creator_badge_revoked",Number(id),{});return res.status(200).json({success:true,message:"Pocketly Creator Badge revoked."});
+      }
       if(action==="suspend"||action==="reactivate") {
        const id=String(req.body?.telegramId||""),reason=String(req.body?.reason||"").trim();
        if(!/^\d{1,20}$/.test(id)||id===String(process.env.ADMIN_TELEGRAM_ID))return res.status(400).json({success:false,error:"Invalid target member"});
