@@ -14,7 +14,7 @@ function verifyTelegram(initData, token) {
   if(!authDate || authDate>Math.floor(Date.now()/1000)+60 || Math.floor(Date.now()/1000)-authDate>86400) return null;
   try{return JSON.parse(p.get("user"));}catch{return null;}
 }
-const allowedSettings=new Set(["watch_ads_enabled","community_tasks_enabled","offerwall_enabled","clixwall_enabled","checkin_enabled","referrals_enabled","maintenance_mode","ad_reward_points","checkin_reward_points","referral_reward_points","daily_ad_limit","bank_min_withdrawal_points","usdt_min_withdrawal_points","customer_care_url"]);
+const allowedSettings=new Set(["watch_ads_enabled","community_tasks_enabled","offerwall_enabled","clixwall_enabled","checkin_enabled","referrals_enabled","maintenance_mode","ad_reward_points","checkin_reward_points","referral_reward_points","daily_ad_limit","bank_min_withdrawal_points","usdt_min_withdrawal_points","customer_care_url","checkin_day_rewards"]);
 async function audit(db,adminId,action,targetId,details={}){const {error}=await db.from("admin_action_logs").insert({admin_telegram_id:adminId,action,target_telegram_id:targetId,details});if(error)throw error;}
 export default async function handler(req,res){
   if(req.method!=="POST") return res.status(405).json({success:false,error:"Method not allowed"});
@@ -80,7 +80,8 @@ export default async function handler(req,res){
        let value=req.body?.value;
        if(["watch_ads_enabled","community_tasks_enabled","offerwall_enabled","clixwall_enabled","checkin_enabled","referrals_enabled","maintenance_mode"].includes(key)&&typeof value!=="boolean")return res.status(400).json({success:false,error:"Choose enabled or disabled"});
        if(["ad_reward_points","checkin_reward_points","referral_reward_points","daily_ad_limit","bank_min_withdrawal_points","usdt_min_withdrawal_points"].includes(key)&&(!Number.isSafeInteger(Number(value))||Number(value)<0||Number(value)>100000))return res.status(400).json({success:false,error:"Enter a valid whole number"});
-       if(key==="customer_care_url"&&(typeof value!=="string"||!/^https:\/\//i.test(value)||value.length>500))return res.status(400).json({success:false,error:"Enter a valid HTTPS customer-care URL"});
+       if(key==="checkin_day_rewards"&&(!Array.isArray(value)||value.length!==7||value.some(x=>!Number.isSafeInteger(Number(x))||Number(x)<1||Number(x)>100000)))return res.status(400).json({success:false,error:"Enter seven whole-number daily rewards (1–100000)."});
+        if(key==="customer_care_url"&&(typeof value!=="string"||!/^https:\/\//i.test(value)||value.length>500))return res.status(400).json({success:false,error:"Enter a valid HTTPS customer-care URL"});
        const {data:before}=await supabase.from("platform_settings").select("value").eq("key",key).maybeSingle();
        const {error}=await supabase.from("platform_settings").upsert({key,value,updated_at:new Date().toISOString(),updated_by:admin.id},{onConflict:"key"});if(error)throw error;
        await audit(supabase,admin.id,"setting_updated",null,{key,before:before?.value??null,after:value});
