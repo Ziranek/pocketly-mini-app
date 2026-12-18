@@ -1473,7 +1473,7 @@ function App() {
           {taskProvider ? <button className="tasks-back-button" onClick={() => setTaskProvider("")}>← All task platforms</button> : (
             <div className="tasks-provider-list">
               {providerCards.map(provider => (
-                <button type="button" className={`tasks-provider-card tasks-provider-${provider.id}`} key={provider.id} onClick={() => setTaskProvider(provider.id)}>
+                <button type="button" className={`tasks-provider-card tasks-provider-${provider.id}`} key={provider.id} onClick={() => { setTaskProvider(provider.id); if (provider.id === "offerwallapi") loadOfferwallApiTasks(); }}>
                   <span className="tasks-provider-icon" aria-hidden="true"><PocketIcon name={provider.icon} size={25}/></span>
                   <span className="tasks-provider-copy"><small>{provider.tag}</small><strong>{provider.title}</strong><span>{provider.description}</span></span>
                   <span className="tasks-provider-arrow" aria-hidden="true">→</span>
