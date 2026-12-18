@@ -2011,7 +2011,30 @@ function App() {
             </div>
             <h2>{profileName}</h2>
             <p className="profile-username">{username ? `@${username}` : "Telegram username unavailable"}</p>
-            {creatorBadge && <div title="Official Pocketly Creator recognition" style={{display:"flex",justifyContent:"center",marginTop:12}}><img src="/creator-badge.jpg" alt="Pocketly Creator badge" style={{width:112,height:112,objectFit:"contain",filter:"drop-shadow(0 5px 12px rgba(91,35,190,.22))"}} /></div>}
+            {creatorBadge && <div title="Official Pocketly Creator recognition" style={{display:"flex",justifyContent:"center",alignItems:"center",marginTop:12,marginBottom:4}}>
+<svg viewBox="0 0 320 300" role="img" aria-label="Pocketly Creator badge" style={{width:148,height:138,overflow:"visible",filter:"drop-shadow(0 9px 13px rgba(91,35,190,.34))"}}>
+<defs>
+<linearGradient id="pc-silver" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".35" stopColor="#b9b6ff"/><stop offset=".58" stopColor="#fff"/><stop offset="1" stopColor="#7772c9"/></linearGradient>
+<linearGradient id="pc-purple" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f2c5ff"/><stop offset=".28" stopColor="#8d35ff"/><stop offset=".65" stopColor="#3500a8"/><stop offset="1" stopColor="#13004e"/></linearGradient>
+<linearGradient id="pc-ribbon" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#e6a8ff"/><stop offset=".3" stopColor="#7915e9"/><stop offset=".72" stopColor="#3c00a5"/><stop offset="1" stopColor="#bd7aff"/></linearGradient>
+<linearGradient id="pc-gold" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff7b0"/><stop offset="1" stopColor="#ffb83d"/></linearGradient>
+</defs>
+<path d="M63 118 30 83l17 72-18 39 42 4M257 118l33-35-17 72 18 39-42 4" fill="url(#pc-purple)" stroke="#d8b7ff" strokeWidth="5"/>
+<path d="M160 34 260 78 275 184 160 276 45 184 60 78Z" fill="url(#pc-silver)" stroke="#6e39d7" strokeWidth="5"/>
+<path d="M160 46 248 85 259 178 160 259 61 178 72 85Z" fill="url(#pc-purple)" stroke="#f2d7ff" strokeWidth="4"/>
+<path d="M75 176Q43 115 63 87l36 30 61-58 61 58 36-30q20 28-12 89" fill="none" stroke="#d8c4ff" strokeWidth="7"/>
+<path d="M86 69 76 22l39 28 45-43 45 43 39-28-10 47-69 22Z" fill="url(#pc-silver)" stroke="#5b21bd" strokeWidth="5" strokeLinejoin="round"/>
+<path d="m160 12 14 35-14 16-14-16Z" fill="#a43cff" stroke="#fff" strokeWidth="3"/>
+<path d="m78 25 26 23-17 10Z M242 25l-26 23 17 10Z" fill="#7130ed" stroke="#fff" strokeWidth="3"/>
+<path d="m160 102 15 31 34 5-25 24 6 34-30-16-30 16 6-34-25-24 34-5Z" fill="url(#pc-silver)" stroke="#f9e8ff" strokeWidth="4" strokeLinejoin="round"/>
+<path d="m160 112 8 25 26 4-19 18 4 25-19-13-19 13 4-25-19-18 26-4Z" fill="#8b28f5"/>
+<g fill="none" stroke="#d8c8ff" strokeWidth="5" strokeLinecap="round"><path d="M60 211q-26-23-24-53m24 53q-31-8-43-35m43 35q-23-33-15-58M260 211q26-23 24-53m-24 53q31-8 43-35m-43 35q23-33 15-58"/></g>
+<path d="M33 202 287 202 270 265Q160 296 50 265Z" fill="url(#pc-ribbon)" stroke="#f3ceff" strokeWidth="5"/>
+<path d="M47 210 20 231l30 34M273 210l27 21-30 34" fill="url(#pc-purple)" stroke="#d7a8ff" strokeWidth="4"/>
+<text x="160" y="239" textAnchor="middle" fontSize="17" fontWeight="800" fill="#fff" stroke="#3b087d" strokeWidth="1">Pocketly</text>
+<text x="160" y="262" textAnchor="middle" fontSize="25" fontWeight="1000" letterSpacing="1" fill="#fff" stroke="#351078" strokeWidth="1">CREATOR</text>
+<path d="M145 279h30" stroke="url(#pc-gold)" strokeWidth="4" strokeLinecap="round"/>
+</svg></div>}
             <div className="profile-verified-line"><PocketIcon name="shield" size={14} /> Connected through Telegram</div>
           </div>
 
