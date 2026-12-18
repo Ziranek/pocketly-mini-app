@@ -54,6 +54,7 @@ function App() {
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [channelMembership, setChannelMembership] = useState("checking");
   const [channelChecking, setChannelChecking] = useState(false);
+  const [channelError, setChannelError] = useState("");
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
   const [qualifiedReferrals, setQualifiedReferrals] = useState(0);
@@ -802,14 +803,23 @@ function App() {
         });
         const membership = await membershipResponse.json();
         if (!membershipResponse.ok || !membership.success) {
-          if (active) setChannelMembership("required");
+          if (active) {
+            setChannelError(membership.error || "Telegram could not confirm your channel membership. Please retry.");
+            setChannelMembership("required");
+          }
           return;
         }
         if (!membership.isMember) {
-          if (active) setChannelMembership("required");
+          if (active) {
+            setChannelError("Telegram reports this account has not joined @pocketlyearn. Join using this same Telegram account, then retry.");
+            setChannelMembership("required");
+          }
           return;
         }
-        if (active) setChannelMembership("verified");
+        if (active) {
+          setChannelError("");
+          setChannelMembership("verified");
+        }
 
         const response = await fetch("/api/me", {
           method: "POST",
@@ -836,11 +846,9 @@ function App() {
         console.error("Pocketly connection error:", error);
 
         if (active) {
-          setChannelMembership("required");
-          setConnectionStatus("Join the Pocketly channel to continue");
-          setMessage(
-            "We couldn't verify your account. Please reopen Pocketly and try again."
-          );
+          // A profile/API failure is not proof that channel membership failed.
+          setConnectionStatus("Verification failed — retry");
+          setMessage(error.message || "We couldn't verify your Pocketly account. Please retry.");
         }
       }
     };
@@ -2116,10 +2124,11 @@ function App() {
       const response = await fetch("/api/me", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,action:"channel-status"}) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Verification failed.");
-      if (!result.isMember) { notify("You haven't joined the Pocketly channel yet. Join first, then try again."); return; }
+      if (!result.isMember) { setChannelError("Telegram still reports that this account has not joined @pocketlyearn. Make sure you joined with this same account."); notify("Telegram still cannot see your channel membership."); return; }
+      setChannelError("");
       setChannelMembership("verified");
       window.location.reload();
-    } catch (error) { notify(error.message || "Unable to verify channel membership."); }
+    } catch (error) { setChannelError(error.message || "Unable to verify channel membership."); notify(error.message || "Unable to verify channel membership."); }
     finally { setChannelChecking(false); }
   };
 
@@ -2127,7 +2136,7 @@ function App() {
     return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><h1>Welcome to Pocketly</h1><p>Checking your channel membership…</p><div className="channel-gate-spinner" /></div></div>;
   }
   if (channelMembership === "required") {
-    return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><div className="channel-gate-kicker">ONE QUICK STEP</div><h1>Join our Telegram channel</h1><p>To access Pocketly and start earning rewards, you must first join our official channel.</p><a className="channel-gate-join" href="https://t.me/pocketlyearn" target="_blank" rel="noreferrer">Join @Pocketly Earn <span>↗</span></a><button className="channel-gate-verify" onClick={verifyChannelMembership} disabled={channelChecking}>{channelChecking ? "Checking membership…" : "I've Joined — Verify"}</button><small>Already joined? Tap verify. If access is not granted immediately, wait a moment and try again.</small></div></div>;
+    return <div className="channel-gate-screen"><div className="channel-gate-card"><div className="channel-gate-logo">P</div><div className="channel-gate-kicker">ONE QUICK STEP</div><h1>Join our Telegram channel</h1><p>To access Pocketly and start earning rewards, you must first join our official channel.</p><a className="channel-gate-join" href="https://t.me/pocketlyearn" target="_blank" rel="noreferrer">Join @Pocketly Earn <span>↗</span></a><button className="channel-gate-verify" onClick={verifyChannelMembership} disabled={channelChecking}>{channelChecking ? "Checking membership…" : "I've Joined — Verify"}</button>{channelError && <p className="channel-gate-error" role="alert">{channelError}</p>}<small>Already joined? Tap verify again. Make sure you joined using this same Telegram account.</small></div></div>;
   }
 
   return (
