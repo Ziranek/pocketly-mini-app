@@ -31,7 +31,10 @@ function App() {
   const [telegramUser, setTelegramUser] = useState(null);
   const [points, setPoints] = useState(0);
   const [adsUsedToday, setAdsUsedToday] = useState(0);
-  const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, loading: false });
+  const [checkin, setCheckin] = useState({ streak: 0, claimedToday: false, loading: false, dayRewards: [5,10,15,20,25,30,50] });
+  const [checkinRewardsDraft, setCheckinRewardsDraft] = useState([5,10,15,20,25,30,50]);
+  const [checkinSettingsLoading, setCheckinSettingsLoading] = useState(false);
+  const [checkinSettingsSaving, setCheckinSettingsSaving] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [referrals, setReferrals] = useState([]);
   const [referralCount, setReferralCount] = useState(0);
@@ -85,7 +88,7 @@ function App() {
 
   const isAdmin = String(telegramUser?.id) === "8746260958";
 
-  useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); }, [tab]);
+  useEffect(() => { if (tab === "Check-in") loadCheckin(); if (tab === "Profile") loadAchievements(); if (tab === "Admin") loadCheckinSettings(); }, [tab]);
 
   useEffect(() => {
     if (!copySuccess) return;
@@ -269,6 +272,39 @@ function App() {
     } finally {
       setTaskActionLoading(false);
     }
+  };
+
+  const loadCheckinSettings = async () => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData || !isAdmin) return;
+    setCheckinSettingsLoading(true);
+    try {
+      const response = await fetch("/api/admin-checkin", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,action:"get"}) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to load check-in rewards.");
+      setCheckinRewardsDraft(result.dayRewards);
+      setCheckin(v => ({...v, dayRewards:result.dayRewards}));
+    } catch(error) { notify(error.message || "Unable to load check-in rewards."); }
+    finally { setCheckinSettingsLoading(false); }
+  };
+
+  const saveCheckinSettings = async () => {
+    const tg = window.Telegram?.WebApp;
+    const values = checkinRewardsDraft.map(Number);
+    if (!tg?.initData || values.length !== 7 || values.some(v => !Number.isSafeInteger(v) || v < 1 || v > 100000)) {
+      notify("Enter a whole-number reward from 1 to 100,000 for every day.");
+      return;
+    }
+    setCheckinSettingsSaving(true);
+    try {
+      const response = await fetch("/api/admin-checkin", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData:tg.initData,action:"save",dayRewards:values}) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to save rewards.");
+      setCheckinRewardsDraft(result.dayRewards);
+      setCheckin(v => ({...v, dayRewards:result.dayRewards}));
+      notify("Seven daily check-in rewards saved. New claims will use these amounts.");
+    } catch(error) { notify(error.message || "Unable to save rewards."); }
+    finally { setCheckinSettingsSaving(false); }
   };
 
   const loadAdminTasks = async () => { try { const result=await taskRequest("admin-tasks"); setAdminTasks(result.tasks||[]); } catch(error) { notify(error.message||"Unable to load tasks."); } };
@@ -848,7 +884,19 @@ function App() {
     return (
     <section className="section admin-dashboard">
       <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
-      <div className="admin-tabs">{[["overview","Overview"],["wallet","Wallet"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
+      <div className="admin-tabs">{[["overview","Overview"],["wallet","Wallet"],["tasks","Tasks"],["submissions","Submissions"],["withdrawals","Withdrawals"],["checkin","Daily rewards"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>setAdminSection(key)}>{label}</button>)}</div>
+      {adminSection === "checkin" && <div className="balance" style={{marginTop:18}}>
+        <h3>Daily check-in rewards</h3>
+        <p style={{fontSize:13,color:"#718078"}}>Set the points paid for each consecutive check-in day. Missing a day resets the streak to Day 1; after Day 7 it cycles back to Day 1. Changes apply to future claims only.</p>
+        {checkinSettingsLoading ? <p>Loading reward settings…</p> : <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+          {checkinRewardsDraft.map((reward,index)=><div key={index}>
+            <label style={formLabel}>Day {index+1} reward (PTS)</label>
+            <input style={formInput} type="number" min="1" max="100000" step="1" value={reward} onChange={e=>setCheckinRewardsDraft(values=>values.map((v,i)=>i===index?e.target.value:v))}/>
+          </div>)}
+        </div>}
+        <button className="action-button" onClick={saveCheckinSettings} disabled={checkinSettingsLoading||checkinSettingsSaving} style={{marginTop:16}}>{checkinSettingsSaving?"Saving…":"Save seven daily rewards"}</button>
+        <button className="action-button" onClick={loadCheckinSettings} disabled={checkinSettingsLoading||checkinSettingsSaving} style={{marginTop:9,background:"#555"}}>Reload saved rewards</button>
+      </div>}
       {adminSection === "overview" && <div className="admin-grid"><div><small>Published tasks</small><strong>{adminTasks.filter(t=>t.is_active).length}</strong></div><div><small>Pending reviews</small><strong>{taskSubmissions.filter(s=>s.status==="pending").length}</strong></div><div><small>Pending withdrawals</small><strong>{pendingCount}</strong></div></div>}
       {adminSection === "wallet" && <div style={{marginTop:18}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><div><h3>Wallet overview</h3><p style={{color:"#718078",fontSize:13}}>Read-only financial monitoring across Pocketly.</p></div><button className="action-button" onClick={()=>loadWalletOverview(walletSearch,selectedWalletUser?.telegram_id)} disabled={walletLoading}>{walletLoading?"Loading…":"Refresh"}</button></div>
@@ -1106,7 +1154,7 @@ function App() {
     }
 
 
-    if (tab === "Check-in") { return ( <section className="section checkin-page"><div className="watch-intro"><span className="watch-kicker">POCKETLY DAILY BONUS</span><h2>Show up. Earn more.</h2><p>Claim once each day. Keep your streak alive to unlock bigger rewards.</p></div><div className="checkin-streak-card"><h2>{checkin.streak} day streak</h2><div className="checkin-reward-grid">{[5,10,15,20,25,30,50].map((n,i)=><div className="checkin-reward-day" key={i}><small>DAY {i+1}</small><strong>{n} PTS</strong></div>)}</div><button className="action-button" onClick={claimCheckin} disabled={checkin.loading||checkin.claimedToday}>{checkin.loading?"Claiming…":checkin.claimedToday?"Today’s reward claimed ✓":"Claim today’s reward"}</button><small className="checkin-footnote">Miss a day and your streak resets. After Day 7, the cycle repeats.</small></div></section> ); }
+    if (tab === "Check-in") { return ( <section className="section checkin-page"><div className="watch-intro"><span className="watch-kicker">POCKETLY DAILY BONUS</span><h2>Show up. Earn more.</h2><p>Claim once each day. Keep your streak alive to unlock bigger rewards.</p></div><div className="checkin-streak-card"><h2>{checkin.streak} day streak</h2><div className="checkin-reward-grid">{(checkin.dayRewards || [5,10,15,20,25,30,50]).map((n,i)=><div className="checkin-reward-day" key={i}><small>DAY {i+1}</small><strong>{Number(n).toLocaleString()} PTS</strong></div>)}</div><button className="action-button" onClick={claimCheckin} disabled={checkin.loading||checkin.claimedToday}>{checkin.loading?"Claiming…":checkin.claimedToday?"Today’s reward claimed ✓":"Claim today’s reward"}</button><small className="checkin-footnote">Miss a day and your streak resets. After Day 7, the cycle repeats.</small></div></section> ); }
 
     if (tab === "Watch") {
       return (
