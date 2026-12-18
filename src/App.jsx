@@ -129,6 +129,9 @@ function App() {
   const [suspensionReason, setSuspensionReason] = useState("");
   const [announcementTitle, setAnnouncementTitle] = useState("");
   const [announcementMessage, setAnnouncementMessage] = useState("");
+  const [broadcastMessage, setBroadcastMessage] = useState("");
+  const [broadcastRunning, setBroadcastRunning] = useState(false);
+  const [broadcastProgress, setBroadcastProgress] = useState(null);
   const [adminLogs, setAdminLogs] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
   const [announcementsExpanded, setAnnouncementsExpanded] = useState(false);
@@ -1158,7 +1161,7 @@ function App() {
     return (
     <section className="section admin-dashboard">
       <div className="admin-hero"><span>POCKETLY • CONTROL CENTRE</span><h2>Admin workspace</h2><p>Your platform at a glance. Manage tasks, member submissions and payouts in one place.</p></div>
-      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet"],["earning","Earning controls"],["withdrawals","Withdrawals"],["platform","Platform"],["audit","Audit log"],["tasks","Tasks"],["submissions","Submissions"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>{setAdminSection(key);if(["overview","platform","earning","withdrawals"].includes(key))loadSuperAdminOverview();if(key==="audit")superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message));}}>{label}</button>)}</div>
+      <div className="admin-tabs">{[["overview","Overview"],["members","Members"],["wallet","Wallet"],["earning","Earning controls"],["withdrawals","Withdrawals"],["platform","Platform"],["broadcast","Broadcast"],["audit","Audit log"],["tasks","Tasks"],["submissions","Submissions"]].map(([key,label])=><button key={key} className={adminSection===key?"active":""} onClick={()=>{setAdminSection(key);if(["overview","platform","earning","withdrawals"].includes(key))loadSuperAdminOverview();if(key==="audit")superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message));}}>{label}</button>)}</div>
       {adminSection === "overview" && <div style={{marginTop:18}}>
         <div className="admin-grid">
           <div><small>Total members</small><strong>{superAdminData?.metrics?.members ?? "—"}</strong></div>
@@ -1243,6 +1246,33 @@ function App() {
         <div className="balance" style={{marginTop:10}}><label style={formLabel}>Customer-care HTTPS URL</label><input style={formInput} id="customer-care-url" defaultValue={superAdminData?.settings?.customer_care_url||"https://t.me/Ziranek_op"}/><button className="action-button" style={{marginTop:8}} onClick={()=>saveAdminSetting("customer_care_url",document.getElementById("customer-care-url").value)}>Save customer care</button></div>
         <div className="balance" style={{marginTop:10}}><h3>Member announcement</h3><label style={formLabel}>Title</label><input style={formInput} value={announcementTitle} onChange={e=>setAnnouncementTitle(e.target.value)} maxLength="100"/><label style={formLabel}>Message</label><textarea style={formInput} value={announcementMessage} onChange={e=>setAnnouncementMessage(e.target.value)} maxLength="2000"/><button className="action-button" style={{marginTop:8}} disabled={superAdminLoading||announcementTitle.trim().length<3||announcementMessage.trim().length<5} onClick={async()=>{const result=await runSuperAdminAction("announce",{title:announcementTitle,message:announcementMessage},"Publish this announcement to Pocketly members?");if(result){setAnnouncementTitle("");setAnnouncementMessage("");}}}>Publish announcement</button></div>
         <h3 style={{marginTop:16}}>Recent announcements</h3>{(superAdminData?.announcements||[]).filter(a=>a.is_active).map(a=><div className="balance" key={a.id}><b>{a.title}</b><small>{new Date(a.created_at).toLocaleString()} · Active</small><button className="action-button" style={{marginTop:8}} onClick={()=>runSuperAdminAction("deactivate-announcement",{announcementId:a.id},"Deactivate this announcement?")}>Deactivate</button></div>)}
+      </div>}
+      {adminSection === "broadcast" && <div style={{marginTop:18}}>
+        <div className="balance">
+          <h3>Telegram broadcast</h3>
+          <p>Send a direct Telegram message to Pocketly members, even when they are not currently using the Mini App. Recipients must have started the Pocketly bot and must not have blocked it.</p>
+          <label style={formLabel}>Message</label>
+          <textarea style={{...formInput,minHeight:150}} value={broadcastMessage} onChange={e=>setBroadcastMessage(e.target.value)} maxLength={4096} placeholder="Write your update for Pocketly members…"/>
+          <small>{broadcastMessage.length}/4096 characters · Plain text</small>
+          <button className="action-button" style={{marginTop:12}} disabled={broadcastRunning||broadcastMessage.trim().length<1} onClick={async()=>{
+            if(!window.confirm("Send this Telegram message to all Pocketly members? This will message every eligible member and cannot be undone."))return;
+            setBroadcastRunning(true);setBroadcastProgress({sent:0,failed:0,processed:0});
+            let offset=0,totalSent=0,totalFailed=0,totalProcessed=0,more=true;
+            try {
+              while(more) {
+                const batch=await superAdminRequest("broadcast-batch",{message:broadcastMessage.trim(),offset});
+                totalSent+=Number(batch.sent||0);totalFailed+=Number(batch.failed||0);totalProcessed+=Number(batch.processed||0);
+                offset=Number(batch.nextOffset||offset);more=Boolean(batch.hasMore);
+                setBroadcastProgress({sent:totalSent,failed:totalFailed,processed:totalProcessed});
+                if(batch.processed===0)more=false;
+              }
+              notify("Broadcast finished. Sent: "+totalSent+" · Failed: "+totalFailed);
+              setBroadcastMessage("");
+            } catch(error) { notify("Broadcast paused after "+totalProcessed+" recipients: "+error.message); }
+            finally { setBroadcastRunning(false); }
+          }}>{broadcastRunning?"Sending broadcast…":"Send to all Pocketly members"}</button>
+          {broadcastProgress && <p style={{marginTop:10}}>Processed: {broadcastProgress.processed} · Sent: {broadcastProgress.sent} · Failed: {broadcastProgress.failed}{broadcastRunning?" · In progress":""}</p>}
+        </div>
       </div>}
       {adminSection === "audit" && <div style={{marginTop:18}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Admin action log</h3><button className="action-button" onClick={()=>superAdminRequest("logs").then(r=>setAdminLogs(r.logs||[])).catch(e=>notify(e.message))}>Refresh</button></div>{adminLogs.map(log=><div className="balance" key={log.id} style={{marginTop:8}}><b>{log.action.replace(/_/g," ")}</b><small>{new Date(log.created_at).toLocaleString()} · Admin {log.admin_telegram_id}</small><p>Target: {log.target_telegram_id||"Platform"}</p><pre>{JSON.stringify(log.details,null,2)}</pre></div>)}</div>}
       {adminSection === "tasks" && <>
