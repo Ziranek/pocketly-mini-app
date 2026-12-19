@@ -52,9 +52,10 @@ export default async function handler(req, res) {
     if (message?.chat?.id && /^\/start(?:@[^ \t\r\n]+)?$/i.test(startParts[0] || "")) {
       const chatId = message.chat.id;
       const referralCode = /^ref_\d+$/.test(startParts[1] || "") ? startParts[1] : "none";
+      const displayName = message.from?.username ? `@${message.from.username}` : (message.from?.first_name || "there");
       const sent = await sendTelegram("sendMessage", {
         chat_id: chatId,
-        text: "Hey Ziranek! 👋 Welcome to Pocketly.\n\nPocketly is a rewards platform where you can earn points by completing community tasks and inviting friends:\n📲 Completing community tasks\n🤝 Inviting friends to join\n\nComplete activities, collect points and request a withdrawal once you reach the minimum requirement.\n\nTap the button below to open Pocketly and get started. 🚀",
+        text: `Hey ${displayName}! 👋 Welcome to Pocketly.\n\nPocketly is a rewards platform where you can earn points by completing community tasks and inviting friends:\n📲 Completing community tasks\n🤝 Inviting friends to join\n\nComplete activities, collect points and request a withdrawal once you reach the minimum requirement.\n\nTap the button below to open Pocketly and get started. 🚀",
         reply_markup: { inline_keyboard: [
           [{ text: "🚀 Open Pocketly", web_app: { url: referralCode !== "none" ? `${APP_URL}?ref=${encodeURIComponent(referralCode)}` : APP_URL } }],
           [{ text: "💬 Customer Care", url: "https://t.me/Ziranek_op" }]
