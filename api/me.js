@@ -245,7 +245,8 @@ export default async function handler(req, res) {
       profile = data;
 
       // Recover a referral when the member already registered before opening the Mini App.
-      const incomingReferralCode = verified.startParam || referralCode;\n      if (!existingProfile.referred_by_telegram_id && /^ref_\d+$/.test(incomingReferralCode || "")) {
+      const incomingReferralCode = verified.startParam || referralCode;
+      if (!existingProfile.referred_by_telegram_id && /^ref_\d+$/.test(incomingReferralCode || "")) {
         const candidate = Number(incomingReferralCode.slice(4));
         if (Number.isSafeInteger(candidate) && candidate !== user.id) {
           const { data: inviter, error: inviterError } = await supabase
