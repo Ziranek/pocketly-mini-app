@@ -245,8 +245,8 @@ export default async function handler(req, res) {
       profile = data;
 
       // Recover a referral when the member already registered before opening the Mini App.
-      if (!existingProfile.referred_by_telegram_id && /^ref_\d+$/.test(referralCode || "")) {
-        const candidate = Number(referralCode.slice(4));
+      const incomingReferralCode = verified.startParam || referralCode;\n      if (!existingProfile.referred_by_telegram_id && /^ref_\d+$/.test(incomingReferralCode || "")) {
+        const candidate = Number(incomingReferralCode.slice(4));
         if (Number.isSafeInteger(candidate) && candidate !== user.id) {
           const { data: inviter, error: inviterError } = await supabase
             .from("profiles").select("telegram_id").eq("telegram_id", candidate).maybeSingle();
@@ -267,7 +267,7 @@ export default async function handler(req, res) {
       }
     } else {
       let referrerId = null;
-      const startParam = verified.startParam || referralCode;
+      const startParam = incomingReferralCode;
 
       if (
         typeof startParam === "string" &&
@@ -442,7 +442,7 @@ export default async function handler(req, res) {
         ad_reward_points: Number.isFinite(earningSettings.ad_reward_points) ? earningSettings.ad_reward_points : 10,
         daily_ad_limit: Number.isFinite(earningSettings.daily_ad_limit) ? earningSettings.daily_ad_limit : 20
       },
-      referralLink: `https://t.me/Pocketlyearnbot?start=ref_${user.id}`,
+      referralLink: `https://t.me/Pocketlyearnbot?startapp=ref_${user.id}`,
       referrals: referralList,
       referralCount: referralList.length,
       qualifiedReferrals: referralList.filter(item => item.qualified).length
