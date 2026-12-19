@@ -29,6 +29,34 @@ footer{background:var(--dark);color:white;padding:55px 0}.foot{display:flex;just
 
 .pocketly-stage{isolation:isolate;perspective:1100px;min-height:470px}.threeCanvas{position:absolute;inset:0;z-index:1;cursor:grab;touch-action:pan-y}.threeCanvas:active{cursor:grabbing}.threeCanvas canvas{display:block;width:100%;height:100%}.stageGlow{position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8c6be855 0%,#6241b422 42%,transparent 72%);filter:blur(18px);z-index:0}.stageLabel{position:absolute;z-index:2;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#cfc7e6;border:1px solid #ffffff30;background:#17132c99;backdrop-filter:blur(12px);padding:9px 12px}.stageLabelA{top:12%;left:0}.stageLabelA i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:8px;box-shadow:0 0 12px var(--lime)}.stageLabelB{right:0;bottom:17%}.artCaption{z-index:2}
 @media(max-width:850px){.pocketly-stage{min-height:340px}.stageLabelA{left:2%}.stageLabelB{right:2%}}
+
+/* Pocketly immersive design layer */
+:root{--violet:#8060e8;--violet2:#b6a0ff;--lime:#dff59b;--glass:rgba(255,255,255,.68)}
+body{background:radial-gradient(ellipse at 12% 18%,#e9e2ff 0,transparent 28%),radial-gradient(ellipse at 88% 62%,#e9e5f8 0,transparent 30%),var(--paper)}
+.button,.navcta,.textLink,.footlinks a{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.button{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:15px 23px;background:linear-gradient(145deg,#edffbd,#cce78b);box-shadow:0 7px 0 #9fb96b,0 13px 28px #c5d99a88,inset 0 1px 0 #fff;font-weight:800}
+.button:hover{transform:translateY(-4px);box-shadow:0 10px 0 #9fb96b,0 20px 35px #b8ce8b99}
+.button:active{transform:translateY(2px);box-shadow:0 3px 0 #9fb96b}
+.navcta{border-radius:999px;background:#ffffff12;box-shadow:inset 0 1px #ffffff30}.navcta:hover{background:#ffffff25;transform:translateY(-2px)}
+.textLink{border:1px solid #ffffff32;border-radius:999px}.textLink:hover{background:#ffffff12;transform:translateY(-2px)}
+.hero{background:radial-gradient(ellipse at 78% 55%,#694dc1 0%,#302451 32%,#17132c 70%);isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:23px 23px;mask-image:linear-gradient(90deg,transparent,#000)}
+.art{filter:drop-shadow(0 28px 40px #0b082b55)}
+.pocketly-stage{min-height:480px;position:relative;isolation:isolate;perspective:1100px;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:radial-gradient(ellipse,#6d52bd33,transparent 67%)}
+.threeCanvas{position:absolute;inset:0;z-index:1;cursor:grab;touch-action:pan-y}.threeCanvas canvas{width:100%;height:100%;display:block}.threeCanvas:active{cursor:grabbing}
+.stageGlow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#a88cff55,transparent 68%);filter:blur(30px)}
+.stageLabel{position:absolute;z-index:3;padding:10px 15px;border:1px solid #ffffff35;border-radius:999px;background:#21183eaa;backdrop-filter:blur(16px);color:#e5def8;font:9px 'DM Mono',monospace;letter-spacing:.13em;box-shadow:0 12px 30px #09051c55}.stageLabelA{top:13%;left:0}.stageLabelB{right:0;bottom:18%}
+.featureGrid{gap:14px;background:transparent;border:0}.feature{border:1px solid #e5e0ee;border-radius:22px;background:linear-gradient(145deg,#fffefa,#f0edf8);box-shadow:0 9px 24px #32235b0a,inset 0 1px #fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.feature:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 22px 42px #38245e18,inset 0 1px #fff}.feature:after{content:"";position:absolute;width:150px;height:150px;right:-65px;bottom:-90px;border-radius:50%;background:radial-gradient(circle,#a58bf033,transparent 70%);pointer-events:none}
+.economics{border-radius:26px;overflow:hidden;box-shadow:0 25px 55px #21153d30;border:1px solid #ffffff25;background:radial-gradient(ellipse at 90% 10%,#6546a8,#17132c 65%)}
+.economics>div{position:relative}.economics strong{text-shadow:0 4px 25px #9e80ff55}
+.flowStep{padding:18px 12px;border:1px solid #e4dfec;border-radius:16px;margin-right:8px;background:linear-gradient(145deg,#fffefa,#f1eef8);box-shadow:0 8px 18px #26164d0a}.flowStep:before{margin-bottom:18px}
+.roadmap{border:0;padding:0;margin:35px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.phase{padding:24px;border:1px solid #e4dfec;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f0edf7);box-shadow:0 10px 25px #2414470c}.phase:before{display:none}
+.disclaimer{border-radius:18px;border:1px solid #ded8e9;background:linear-gradient(145deg,#f2eff8,#eae6f2)}
+.table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #e2ddec;border-radius:18px;background:#fffefa}.table th,.table td{border-bottom:1px solid #eeeaf3}.table tr:last-child td{border-bottom:0}
+.section{position:relative}.section:before{content:"";position:absolute;left:-5vw;top:24%;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#a58bf015,transparent 70%);pointer-events:none}
+footer{background:radial-gradient(ellipse at 85% 10%,#5b438e,#17132c 65%)}
+@media(max-width:850px){.pocketly-stage{min-height:350px}.roadmap{grid-template-columns:1fr}.flowStep{margin:0}.featureGrid{gap:10px}}
+@media(prefers-reduced-motion:reduce){.feature,.button,.navcta,.textLink{transition:none}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">POCKET<span>LY</span></a><nav class="navright"><a href="#model">THE MODEL</a><a href="#economics">REWARDS</a><a href="#roadmap">ROADMAP</a><a class="navcta" href="https://pocketly-mini-app.vercel.app/">OPEN POCKETLY ↗</a></nav></div></header>
