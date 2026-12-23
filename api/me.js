@@ -221,6 +221,8 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: "Could not check profile" });
     }
 
+    // Resolve the incoming referral code before branching so both existing and new profiles can use it.
+    const incomingReferralCode = verified.startParam || referralCode;
     let profile;
 
     if (existingProfile) {
@@ -245,7 +247,6 @@ export default async function handler(req, res) {
       profile = data;
 
       // Recover a referral when the member already registered before opening the Mini App.
-      const incomingReferralCode = verified.startParam || referralCode;
       if (!existingProfile.referred_by_telegram_id && /^ref_\d+$/.test(incomingReferralCode || "")) {
         const candidate = Number(incomingReferralCode.slice(4));
         if (Number.isSafeInteger(candidate) && candidate !== user.id) {
