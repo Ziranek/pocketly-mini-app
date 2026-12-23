@@ -364,8 +364,7 @@ export default async function handler(req, res) {
         .from("reward_events")
         .select("telegram_id, event_id")
         .in("telegram_id", referredIds)
-        .eq("status", "credited")
-        .eq("points", 10);
+        .eq("status", "credited");
 
       if (eventsError) {
         console.error("Pocketly referral ad counts:", eventsError.message);
@@ -444,7 +443,7 @@ export default async function handler(req, res) {
         ad_reward_points: Number.isFinite(earningSettings.ad_reward_points) ? earningSettings.ad_reward_points : 10,
         daily_ad_limit: Number.isFinite(earningSettings.daily_ad_limit) ? earningSettings.daily_ad_limit : 20
       },
-      referralLink: `https://t.me/Pocketlyearnbot?startapp=ref_${user.id}`,
+      referralLink: `https://t.me/Pocketlyearnbot?start=ref_${user.id}`,
       referrals: referralList,
       referralCount: referralList.length,
       qualifiedReferrals: referralList.filter(item => item.qualified).length
