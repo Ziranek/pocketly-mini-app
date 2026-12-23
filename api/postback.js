@@ -60,9 +60,9 @@ export default async function handler(req, res) {
     }
 
     if (referralData === true) {
-      return res.status(200).send("10 points credited; inviter received 50 referral points");
+      return res.status(200).send("Ad reward credited; inviter received 50 referral points after the referred member completed 20 credited ads");
     }
-    return res.status(200).send(data ? "10 points credited" : "Duplicate or daily limit reached");
+    return res.status(200).send(data ? "Ad reward credited" : "Duplicate or daily limit reached");
   } catch (error) {
     console.error("Pocketly postback error:", error.message);
     return res.status(500).send("Server error");
